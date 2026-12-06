@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --burgundy: #71313f;
+  --burgundy-dark: #54222e;
+  --cream: #fbf7f2;
+  --blush: #f4e5e3;
+  --blush-light: #faf1ef;
+  --plum: #32222a;
+  --muted: #735c65;
+  --border: #e7d7d8;
+  --surface: #ffffff;
+  --success: #356149;
+  --danger: #982d3b;
+  --warning: #80520f;
+}
+
+@theme inline {
+  --color-primary: var(--burgundy);
+  --color-primary-dark: var(--burgundy-dark);
+  --color-cream: var(--cream);
+  --color-blush: var(--blush);
+  --color-blush-light: var(--blush-light);
+  --color-plum: var(--plum);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+}
+
+html {
+  font-family: "Inter Variable", system-ui, sans-serif;
+  background: var(--cream);
+  color: var(--plum);
+}
+
+html[lang="ar"], :lang(ar) {
+  font-family: "Cairo Variable", "Inter Variable", system-ui, sans-serif;
+}
+
+html[lang="en"], :lang(en) {
+  font-family: "Inter Variable", system-ui, sans-serif;
+}
+
+body {
+  min-height: 100dvh;
+  font-size: 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--burgundy-dark);
+  background: var(--blush);
+}
