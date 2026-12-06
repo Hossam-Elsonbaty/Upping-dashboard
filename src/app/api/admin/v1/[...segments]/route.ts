@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { mockSessionCookie } from "@/lib/session";
 import { endSession, getSession, sessionSeconds, startSession, updatePassword } from "@/lib/mock/auth";
 import { mockDashboard } from "@/lib/mock/dashboard";
+import { handleCatalog } from "@/lib/mock/catalog-handlers";
 import { forbidden, notFound, problem } from "@/lib/mock/http";
 import { hasPermission } from "@/lib/permissions";
 
@@ -58,7 +59,7 @@ async function handle(request: NextRequest, context: RouteContext<"/api/admin/v1
     return hasPermission(user, ["dashboard.view"]) ? NextResponse.json(mockDashboard(user)) : forbidden();
   }
 
-  return notFound();
+  return handleCatalog(request, user, segments);
 }
 
 export { handle as GET, handle as POST, handle as PATCH, handle as DELETE };

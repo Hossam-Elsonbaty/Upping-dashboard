@@ -42,7 +42,7 @@ function Home() {
   const orders: Column<Order>[] = [
     { id: "order", heading: t("order"), cell: (order) => <bdi className="font-semibold">{order.orderNumber}</bdi> },
     { id: "date", heading: t("date"), cell: (order) => <span className="whitespace-nowrap text-muted">{formatDate(order.placedAt, locale)}</span> },
-    { id: "status", heading: t("status"), cell: (order) => <span className={"inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold " + statusStyles[order.status]}>{t(order.status)}</span> },
+    { id: "status", heading: t("status"), cell: (order) => <span className={"inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-sm font-semibold " + statusStyles[order.status]}>{t(order.status)}</span> },
     { id: "total", heading: t("total"), cell: (order) => <bdi className="font-semibold whitespace-nowrap">{formatCurrency(order.total, locale)}</bdi> },
   ];
 

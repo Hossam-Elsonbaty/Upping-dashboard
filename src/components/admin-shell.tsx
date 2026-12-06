@@ -65,7 +65,7 @@ function Shell({ children }: { children: ReactNode }) {
   const { user, signOut } = useAuth();
   const { t, locale } = useLanguage();
   const path = usePathname();
-  const { navigate } = useNavigationGuard();
+  const { navigate, guardAction } = useNavigationGuard();
   const [compact, setCompact] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const item = navigation.flatMap((group) => [...group.items]).find((entry) => entry.path === (path === "/" ? path : "/" + path.split("/")[1]));
@@ -83,9 +83,11 @@ function Shell({ children }: { children: ReactNode }) {
       <div className="min-w-0">
         <header className="flex min-h-[70px] items-center justify-between gap-2 border-b border-border bg-surface px-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-2">
-            <button type="button" className={iconButton + " hidden lg:inline-grid"} aria-label={t(compact ? "expand" : "collapse")} onClick={() => setCompact(!compact)}>
-              {compact ? <PanelLeftOpen size={19} className="rtl:scale-x-[-1]" /> : <PanelLeftClose size={19} className="rtl:scale-x-[-1]" />}
-            </button>
+            <div className="hidden lg:block">
+              <button type="button" className={iconButton} aria-label={t(compact ? "expand" : "collapse")} onClick={() => setCompact(!compact)}>
+                {compact ? <PanelLeftOpen size={19} className="rtl:scale-x-[-1]" /> : <PanelLeftClose size={19} className="rtl:scale-x-[-1]" />}
+              </button>
+            </div>
             <Dialog.Root open={drawer} onOpenChange={setDrawer}>
               <Dialog.Trigger aria-label={t("menu")} className={iconButton + " lg:hidden"}><Menu size={21} /></Dialog.Trigger>
               <Dialog.Portal>
@@ -113,7 +115,7 @@ function Shell({ children }: { children: ReactNode }) {
                 <Dropdown.Content align="end" sideOffset={8} className="z-30 min-w-44 rounded-xl border border-border bg-surface p-1.5 shadow-lg">
                   <Dropdown.Item onSelect={() => navigate("/profile")} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-2 text-sm outline-none data-highlighted:bg-blush-light"><UserCircle size={16} />{t("profile")}</Dropdown.Item>
                   <Dropdown.Item onSelect={() => navigate("/profile#password")} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-2 text-sm outline-none data-highlighted:bg-blush-light"><Settings size={16} />{t("changePassword")}</Dropdown.Item>
-                  <Dropdown.Item onSelect={() => void signOut()} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-2 text-sm text-danger outline-none data-highlighted:bg-blush-light"><LogOut size={16} />{t("signOut")}</Dropdown.Item>
+                  <Dropdown.Item onSelect={() => guardAction(() => void signOut())} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-2 text-sm text-danger outline-none data-highlighted:bg-blush-light"><LogOut size={16} />{t("signOut")}</Dropdown.Item>
                 </Dropdown.Content>
               </Dropdown.Portal>
             </Dropdown.Root>

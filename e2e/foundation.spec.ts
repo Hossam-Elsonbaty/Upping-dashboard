@@ -14,7 +14,10 @@ for (const language of languages) {
       await page.locator('input[name="password"]').fill("Upping123!");
       await page.getByRole("button", { name: english ? "Sign in" : "تسجيل الدخول", exact: true }).click();
       await expect(page.getByRole("heading", { name: english ? "Access denied" : "الوصول مرفوض" })).toBeVisible();
-      if (width < 1024) await page.getByRole("button", { name: english ? "Open navigation" : "فتح التنقل" }).click();
+      if (width < 1024) {
+        await expect(page.getByRole("button", { name: english ? "Collapse sidebar" : "طي القائمة الجانبية" })).toHaveCount(0);
+        await page.getByRole("button", { name: english ? "Open navigation" : "فتح التنقل" }).click();
+      }
       const nav = page.getByRole("navigation", { name: english ? "Admin dashboard" : "لوحة الإدارة" });
       await expect(nav.getByRole("link", { name: english ? "Products" : "المنتجات", exact: true })).toBeVisible();
       await expect(nav.getByRole("link", { name: english ? "Orders" : "الطلبات", exact: true })).toHaveCount(0);
