@@ -10,6 +10,8 @@ import type { BulkProductAction, ProductFilters, ProductRow } from "@/lib/api/ca
 import type { ApiError } from "@/lib/api/client";
 import { formatCurrency } from "@/lib/i18n";
 import { hasPermission } from "@/lib/permissions";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { rowsToggled, selectRows, tableSelectionCleared } from "@/store/table-selection";
 import { useAuth } from "../auth-provider";
 import { DataTable, type Column } from "../data-table";
 import { useLanguage, useToast } from "../providers";
@@ -56,7 +58,10 @@ export function ProductsPage() {
   const url = useListUrl();
   const { categories, brands } = useTaxonomies();
   const canEdit = hasPermission(user, ["catalog.write"]);
-  const [selected, select] = useState<string[]>([]);
+  const dispatch = useAppDispatch();
+  const selected = useAppSelector((state) => selectRows(state, "products"));
+  const toggleRows = (ids: string[]) => dispatch(rowsToggled({ table: "products", ids }));
+  const clearSelection = () => dispatch(tableSelectionCleared("products"));
   const [pending, setPending] = useState<Pending | null>(null);
   const filters: ProductFilters = {
     limit: 12, page: url.page, q: url.query || undefined,
@@ -88,7 +93,7 @@ export function ProductsPage() {
   });
   const save = useMutation({
     mutationFn: (operation: string | BulkProductAction) => typeof operation === "string" ? archiveProduct(operation) : bulkUpdateProducts(operation),
-    onSuccess: () => { refresh(); setPending(null); select([]); notify(t("saved")); },
+    onSuccess: () => { refresh(); setPending(null); clearSelection(); notify(t("saved")); },
     onError: (error: ApiError) => notify(t(apiMessage(error))),
   });
   const add = canEdit ? <Link href="/products/new" className={primaryButton}><Plus size={17} />{t("addProduct")}</Link> : null;
@@ -96,8 +101,8 @@ export function ProductsPage() {
   const columns: Column<ProductRow>[] = [
     ...(canEdit ? [{
       id: "select",
-      heading: <label className="flex size-11 cursor-pointer items-center justify-center"><input type="checkbox" className="size-4 accent-primary" aria-label={t("selectAll")} checked={allSelected} onChange={() => select((items) => allSelected ? items.filter((id) => !visible.includes(id)) : [...new Set([...items, ...visible])])} /></label>,
-      cell: (row: ProductRow) => <label className="flex size-11 cursor-pointer items-center justify-center"><input type="checkbox" className="size-4 accent-primary" aria-label={t("selectProduct") + " · " + row.name[locale]} checked={selected.includes(row.id)} onChange={() => select((items) => items.includes(row.id) ? items.filter((id) => id !== row.id) : [...items, row.id])} /></label>,
+      heading: <label className="flex size-11 cursor-pointer items-center justify-center"><input type="checkbox" className="size-4 accent-primary" aria-label={t("selectAll")} checked={allSelected} onChange={() => toggleRows(visible)} /></label>,
+      cell: (row: ProductRow) => <label className="flex size-11 cursor-pointer items-center justify-center"><input type="checkbox" className="size-4 accent-primary" aria-label={t("selectProduct") + " · " + row.name[locale]} checked={selected.includes(row.id)} onChange={() => toggleRows([row.id])} /></label>,
     }] : []),
     { id: "product", heading: t("product"), cell: (row) => <div className="flex min-w-[11rem] items-center gap-3">
       <CatalogImage src={row.thumbnailUrl} />
@@ -134,7 +139,7 @@ export function ProductsPage() {
       <div className="flex flex-wrap items-center gap-3">
         <div className="min-w-0 grow sm:max-w-md"><SearchBox label={t("productSearch")} value={url.search} onChange={url.setSearch} /></div>
         <label className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-border px-3 text-sm font-semibold"><input type="checkbox" className="size-4 accent-primary" checked={!!filters.onOffer} onChange={(event) => url.update({ onOffer: event.target.checked ? "true" : null })} />{t("onOffer")}</label>
-        {isFiltered && <button className={secondaryButton} onClick={() => { url.reset(); select([]); }}>{t("resetFilters")}</button>}
+        {isFiltered && <button className={secondaryButton} onClick={() => { url.reset(); clearSelection(); }}>{t("resetFilters")}</button>}
       </div>
       <div className="grid gap-2 sm:grid-cols-3 2xl:grid-cols-5">
         <select className={fieldStyles + " text-sm"} aria-label={t("category")} value={filters.categoryId ?? ""} onChange={(event) => url.update({ categoryId: event.target.value })}>

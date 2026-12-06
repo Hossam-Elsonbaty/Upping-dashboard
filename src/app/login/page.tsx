@@ -6,7 +6,8 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { login, type LoginInput } from "@/lib/api/auth";
 import type { ApiError } from "@/lib/api/client";
-import type { StaffUser } from "@/lib/permissions";
+import { useAppDispatch } from "@/store/hooks";
+import { sessionStarted } from "@/store/auth";
 import { safeReturnPath } from "@/lib/session";
 import { LanguageSwitch, Wordmark } from "@/components/admin-shell";
 import { useLanguage } from "@/components/providers";
@@ -15,14 +16,14 @@ import { fieldStyles, FormField, iconButton, panelStyles, primaryButton } from "
 export default function LoginPage() {
   const router = useRouter();
   const query = useQueryClient();
-  const { t, identify } = useLanguage();
+  const { t } = useLanguage();
+  const dispatch = useAppDispatch();
   const [visible, setVisible] = useState(false);
-  const mutation = useMutation<StaffUser, ApiError, LoginInput>({
+  const mutation = useMutation<void, ApiError, LoginInput>({
     mutationFn: login,
-    onSuccess: (user) => {
+    onSuccess: () => {
       query.clear();
-      query.setQueryData(["staff", "me"], user);
-      identify(user.id);
+      dispatch(sessionStarted());
       router.replace(safeReturnPath(new URLSearchParams(window.location.search).get("returnTo")));
     },
   });

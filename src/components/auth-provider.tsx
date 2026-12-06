@@ -1,82 +1,109 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useCallback, useEffect, useRef, type ReactNode } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ShieldAlert } from "lucide-react";
 import { getMe, logout } from "@/lib/api/auth";
 import { sessionExpiredEvent, type ApiError } from "@/lib/api/client";
-import { hasPermission, type Permission, type StaffUser } from "@/lib/permissions";
+import type { Permission } from "@/lib/permissions";
+import { useAppDispatch, useAppSelector, useAppStore } from "@/store/hooks";
+import { selectAuthStatus, selectPermissions, selectUser, sessionCheckFailed, sessionCleared, sessionExpired, sessionLoaded } from "@/store/auth";
+import { localeChanged, resolveStaffLocale, selectLocale, writeLocaleCookie } from "@/store/preferences";
 import { safeReturnPath } from "@/lib/session";
 import { useLanguage, useToast } from "./providers";
 import { Dialog, ErrorState, LoadingState, primaryButton, secondaryButton } from "./ui";
 
-const AuthContext = createContext<{ user: StaffUser; signOut: () => Promise<void> } | null>(null);
 export const useAuth = () => {
-  const auth = useContext(AuthContext);
-  if (!auth) throw new Error("Auth provider missing");
-  return auth;
+  const user = useAppSelector(selectUser);
+  if (!user) throw new Error("A signed-in staff member is required");
+  return { user };
 };
 
-export function AuthProvider({ children }: { children: ReactNode }) {
+function loginRedirect() {
+  return "/login?returnTo=" + encodeURIComponent(safeReturnPath(location.pathname + location.search));
+}
+
+export function useSignOut() {
   const queryClient = useQueryClient();
-  const query = useQuery<StaffUser, ApiError>({ queryKey: ["staff", "me"], queryFn: getMe, refetchOnMount: "always", refetchOnWindowFocus: "always" });
+  const dispatch = useAppDispatch();
   const router = useRouter();
-  const { t, identify } = useLanguage();
+  const { t } = useLanguage();
   const notify = useToast();
-  const ready = useRef(false);
-  const [expired, setExpired] = useState(false);
-
-  function loginRedirect() {
-    return "/login?returnTo=" + encodeURIComponent(safeReturnPath(location.pathname + location.search));
-  }
-
-  useEffect(() => {
-    if (query.data) {
-      ready.current = true;
-      identify(query.data.id);
-    }
-  }, [query.data, identify]);
-
-  useEffect(() => {
-    const onExpiry = () => {
-      if (ready.current) setExpired(true);
-      else router.replace(loginRedirect());
-    };
-    window.addEventListener(sessionExpiredEvent, onExpiry);
-    return () => window.removeEventListener(sessionExpiredEvent, onExpiry);
-  }, [router]);
-
-  if (query.isLoading) return <main><LoadingState /></main>;
-  if (!query.data) {
-    if (query.error?.status === 401) return <main><LoadingState /></main>;
-    return <main><ErrorState retry={() => void query.refetch()} /></main>;
-  }
-
-  const signOut = async () => {
+  return async () => {
     try {
       await logout();
-      identify(null);
-      ready.current = false;
+      dispatch(sessionCleared());
       queryClient.clear();
       router.replace("/login");
     } catch {
       notify(t("requestError"));
     }
   };
+}
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const queryClient = useQueryClient();
+  const router = useRouter();
+  const store = useAppStore();
+  const dispatch = useAppDispatch();
+  const user = useAppSelector(selectUser);
+  const status = useAppSelector(selectAuthStatus);
+  const { t } = useLanguage();
+  const request = useRef<AbortController | null>(null);
+
+  const check = useCallback(async () => {
+    if (request.current) return;
+    const controller = new AbortController();
+    request.current = controller;
+    try {
+      const user = await getMe(controller.signal);
+      if (controller.signal.aborted || ["signedOut", "expired"].includes(selectAuthStatus(store.getState()))) return;
+      if (selectUser(store.getState())?.id !== user.id) {
+        const preference = await resolveStaffLocale(user.id, selectLocale(store.getState()));
+        if (controller.signal.aborted) return;
+        dispatch(localeChanged(preference));
+        writeLocaleCookie(preference);
+      }
+      if (!["signedOut", "expired"].includes(selectAuthStatus(store.getState()))) dispatch(sessionLoaded(user));
+    } catch (error) {
+      if (!controller.signal.aborted && (error as ApiError).status !== 401) dispatch(sessionCheckFailed());
+    } finally {
+      if (request.current === controller) request.current = null;
+    }
+  }, [dispatch, store]);
+
+  useEffect(() => {
+    const onExpiry = () => {
+      dispatch(sessionExpired());
+      if (!selectUser(store.getState())) router.replace(loginRedirect());
+    };
+    const onVisibility = () => { if (document.visibilityState === "visible") void check(); };
+    window.addEventListener(sessionExpiredEvent, onExpiry);
+    window.addEventListener("visibilitychange", onVisibility);
+    void check();
+    return () => {
+      request.current?.abort();
+      request.current = null;
+      window.removeEventListener(sessionExpiredEvent, onExpiry);
+      window.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [check, dispatch, router, store]);
+
+  if (!user) return status === "error" ? <main><ErrorState retry={() => void check()} /></main> : <main><LoadingState /></main>;
 
   return (
-    <AuthContext.Provider value={{ user: query.data, signOut }}>
+    <>
       {children}
-      <Dialog open={expired} onOpenChange={() => {}} title={t("sessionExpired")} description={t("sessionBody")}>
+      <Dialog open={status === "expired"} onOpenChange={() => {}} title={t("sessionExpired")} description={t("sessionBody")}>
         <button className={primaryButton} onClick={() => {
-          ready.current = false;
+          dispatch(sessionCleared());
           queryClient.clear();
           router.replace(loginRedirect());
         }}>{t("signIn")}</button>
       </Dialog>
-    </AuthContext.Provider>
+    </>
   );
 }
 
@@ -94,6 +121,6 @@ export function Forbidden() {
 }
 
 export function RequirePermission({ permissions, children }: { permissions: readonly Permission[]; children: ReactNode }) {
-  const { user } = useAuth();
-  return hasPermission(user, permissions) ? children : <Forbidden />;
+  const granted = useAppSelector(selectPermissions);
+  return permissions.some((permission) => granted.includes(permission)) ? children : <Forbidden />;
 }

@@ -7,6 +7,8 @@ import { listMedia, uploadMedia } from "@/lib/api/media";
 import type { MediaAsset } from "@/lib/api/catalog-types";
 import type { ApiError } from "@/lib/api/client";
 import { imageTypes, validateImage } from "@/lib/catalog-validation";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { pickerAssetToggled, pickerClosed, pickerOpened, selectPickedIds, selectPickerOwner } from "@/store/media-picker";
 import { useLanguage, useToast } from "../providers";
 import { Dialog, EmptyState, ErrorState, LoadingState, primaryButton, secondaryButton } from "../ui";
 import { apiMessage, CatalogImage, PageControls, SearchBox } from "./common";
@@ -56,16 +58,32 @@ export function MediaUpload({ onUploaded, primary = false, multiple = false }: {
   </div>;
 }
 
+export function useMediaPicker() {
+  const owner = useId();
+  const dispatch = useAppDispatch();
+  const active = useAppSelector(selectPickerOwner);
+  useEffect(() => () => { dispatch(pickerClosed(owner)); }, [dispatch, owner]);
+  return {
+    open: active === owner,
+    show: () => dispatch(pickerOpened(owner)),
+    close: () => dispatch(pickerClosed(owner)),
+  };
+}
+
 export function MediaPicker({ multiple, excluded = [], onSelect, onClose }: {
   multiple?: boolean; excluded?: string[]; onSelect: (assets: MediaAsset[]) => void; onClose: () => void;
 }) {
   const { t, locale } = useLanguage();
   const [query, setQuery] = useState({ search: "", settled: "", page: 1 });
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [selected, choose] = useState<MediaAsset[]>([]);
+  const selected = useAppSelector(selectPickedIds);
+  const dispatch = useAppDispatch();
+  const client = useQueryClient();
   const data = useQuery({ queryKey: ["media", "picker", query.page, query.settled], queryFn: () => listMedia({ page: query.page, limit: 9, q: query.settled }) });
-  const toggle = (asset: MediaAsset) => choose((previous) => previous.some((item) => item.id === asset.id)
-    ? previous.filter((item) => item.id !== asset.id) : multiple ? [...previous, asset] : [asset]);
+  const toggle = (asset: MediaAsset) => {
+    client.setQueryData(["media", "asset", asset.id], asset);
+    dispatch(pickerAssetToggled({ id: asset.id, multiple: !!multiple }));
+  };
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
   return <Dialog open onOpenChange={(open) => { if (!open) onClose(); }} title={t("pickMedia")}>
@@ -83,7 +101,7 @@ export function MediaPicker({ multiple, excluded = [], onSelect, onClose }: {
     {data.isLoading && <LoadingState />}
     {data.isError && <ErrorState retry={() => void data.refetch()} />}
     {data.data && (data.data.items.length ? <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-      {data.data.items.map((asset) => <button key={asset.id} type="button" className="overflow-hidden rounded-lg border border-border p-1.5 text-start text-sm aria-pressed:border-primary aria-pressed:bg-blush disabled:opacity-40" aria-pressed={selected.some((item) => item.id === asset.id)} disabled={excluded.includes(asset.id)} onClick={() => toggle(asset)}>
+      {data.data.items.map((asset) => <button key={asset.id} type="button" className="overflow-hidden rounded-lg border border-border p-1.5 text-start text-sm aria-pressed:border-primary aria-pressed:bg-blush disabled:opacity-40" aria-pressed={selected.includes(asset.id)} disabled={excluded.includes(asset.id)} onClick={() => toggle(asset)}>
         <CatalogImage src={asset.thumbnailUrl} className="aspect-square w-full rounded-md" sizes="150px" />
         <span className="block truncate py-1">{asset.alt[locale] || asset.name}</span>
       </button>)}
@@ -91,7 +109,11 @@ export function MediaPicker({ multiple, excluded = [], onSelect, onClose }: {
     {data.data && <PageControls {...data.data} change={(page) => setQuery((value) => ({ ...value, page }))} />}
     <div className="flex flex-wrap justify-end gap-2">
       <button type="button" className={secondaryButton} onClick={onClose}>{t("cancel")}</button>
-      <button type="button" className={primaryButton} disabled={!selected.length} onClick={() => { onSelect(selected); onClose(); }}>{t(multiple ? "addSelected" : "chooseImage")}</button>
+      <button type="button" className={primaryButton} disabled={!selected.length} onClick={() => {
+        const assets = selected.flatMap((id) => client.getQueryData<MediaAsset>(["media", "asset", id]) ?? []);
+        if (assets.length) onSelect(assets);
+        onClose();
+      }}>{t(multiple ? "addSelected" : "chooseImage")}</button>
     </div>
   </Dialog>;
 }

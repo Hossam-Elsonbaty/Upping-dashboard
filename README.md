@@ -2,6 +2,8 @@
 
 Standalone staff dashboard for Upping. Node 20.19+ is required.
 
+Keep this repository private. It contains the staff dashboard and mock implementations of admin workflows.
+
 ```sh
 npm ci
 cp .env.example .env.local
@@ -42,7 +44,9 @@ Set `NEXT_PUBLIC_USE_MOCKS=0`, `API_URL` to the ASP.NET Core API origin, and `AD
 
 ## Development dependencies
 
-Fontsource serves Cairo and Inter locally. The React Hook Form resolver integrates Zod with field errors. Sharp decodes mock API uploads and generates WebP images and thumbnails. Testing uses Vitest, React Testing Library, Playwright, axe and Lighthouse as requested. Tailwind uses its official PostCSS integration.
+Fontsource serves Cairo and Inter locally. The React Hook Form resolver integrates Zod with field errors. Sharp runs only in the mock API layer to decode uploads and generate WebP images and thumbnails. Remove the dashboard's direct Sharp dependency when the real API is connected and takes over thumbnail generation. Testing uses Vitest, React Testing Library, Playwright, axe and Lighthouse as requested. Tailwind uses its official PostCSS integration.
+
+TanStack Query owns server data. Redux owns the active staff session from `/auth/me`, preferences, notifications, row selection, and media-picker UI state. Only language and sidebar preferences go into localStorage. The locale cookie also lets Next.js render the correct language and direction on first load.
 
 ```sh
 npm run lint

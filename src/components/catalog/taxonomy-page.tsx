@@ -14,7 +14,7 @@ import { DataTable, type Column } from "../data-table";
 import { useLanguage, useNavigationGuard, useToast } from "../providers";
 import { BilingualField, ConfirmDialog, Dialog, fieldStyles, FormField, iconButton, panelStyles, primaryButton, secondaryButton } from "../ui";
 import { apiMessage, CatalogHeading, CatalogImage, messageKey, SearchBox, StatusPill, useListUrl } from "./common";
-import { MediaPicker } from "./media-picker";
+import { MediaPicker, useMediaPicker } from "./media-picker";
 
 const taxonomy = {
   categories: { list: listCategories, save: saveCategory, reorder: reorderCategory, add: "addCategory", edit: "editCategory", intro: "categoryIntro" },
@@ -35,7 +35,7 @@ function TaxonomyForm({ kind, row, close }: { kind: Kind; row?: TaxonomyRow; clo
   const mediaId = useWatch({ control, name: "mediaId" });
   const [thumbnail, setThumbnail] = useState(row?.thumbnailUrl);
   const [editingSlug, setEditingSlug] = useState(Boolean(row));
-  const [picker, setPicker] = useState(false);
+  const picker = useMediaPicker();
   const [confirmClose, setConfirmClose] = useState(false);
 
   useEffect(() => {
@@ -79,7 +79,7 @@ function TaxonomyForm({ kind, row, close }: { kind: Kind; row?: TaxonomyRow; clo
           {kind === "categories" && <p className="text-sm text-muted">{t("categoryImageHint")}</p>}
           {formState.errors.mediaId?.message && <p className="text-sm text-danger">{error(formState.errors.mediaId.message)}</p>}
           <div className="flex flex-wrap gap-2">
-            <button className={secondaryButton} type="button" onClick={() => setPicker(true)}><ImagePlus size={16} />{t("chooseImage")}</button>
+            <button className={secondaryButton} type="button" onClick={picker.show}><ImagePlus size={16} />{t("chooseImage")}</button>
             {mediaId && <button className={secondaryButton} type="button" onClick={() => setValue("mediaId", "", { shouldDirty: true })}>{t("remove")}</button>}
           </div>
         </div>
@@ -91,7 +91,7 @@ function TaxonomyForm({ kind, row, close }: { kind: Kind; row?: TaxonomyRow; clo
         </div>
       </form>
     </Dialog>
-    {picker && <MediaPicker onClose={() => setPicker(false)} onSelect={([asset]) => {
+    {picker.open && <MediaPicker onClose={picker.close} onSelect={([asset]) => {
       setValue("mediaId", asset.id, { shouldDirty: true, shouldValidate: true });
       setThumbnail(asset.thumbnailUrl);
     }} />}

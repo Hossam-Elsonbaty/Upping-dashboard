@@ -8,7 +8,7 @@ import { slugify } from "@/lib/catalog-validation";
 import { useLanguage } from "../providers";
 import { EmptyState, fieldStyles, FormField, iconButton, panelStyles, secondaryButton } from "../ui";
 import { CatalogImage, messageKey, StatusPill, storefrontBase } from "./common";
-import { MediaPicker } from "./media-picker";
+import { MediaPicker, useMediaPicker } from "./media-picker";
 import { emptyText, newVariant, PairField, ProductDate, ProductNumber, ProductText } from "./product-form-fields";
 
 export function GeneralPanel({ categories, brands, edit, archived }: { categories: TaxonomyRow[]; brands: TaxonomyRow[]; edit: boolean; archived: boolean }) {
@@ -124,7 +124,7 @@ export function ImagesPanel() {
   const form = useFormContext<ProductInput>();
   const rows = useFieldArray({ control: form.control, name: "images" });
   const images = useWatch({ control: form.control, name: "images" });
-  const [picker, setPicker] = useState(false);
+  const picker = useMediaPicker();
   const error = form.formState.errors.images?.message;
 
   return <div className="grid gap-4">
@@ -143,8 +143,8 @@ export function ImagesPanel() {
         <PairField name={`images.${index}.alt`} label="alt" />
       </section>;
     })}
-    <button type="button" className={secondaryButton + " justify-self-start"} onClick={() => setPicker(true)}><ImagePlus size={17} />{t("addImages")}</button>
-    {picker && <MediaPicker multiple excluded={images.map((image) => image.mediaId)} onClose={() => setPicker(false)} onSelect={(selected) => {
+    <button type="button" className={secondaryButton + " justify-self-start"} onClick={picker.show}><ImagePlus size={17} />{t("addImages")}</button>
+    {picker.open && <MediaPicker multiple excluded={images.map((image) => image.mediaId)} onClose={picker.close} onSelect={(selected) => {
       rows.append(selected.map((asset, index) => ({ mediaId: asset.id, url: asset.url, thumbnailUrl: asset.thumbnailUrl, alt: asset.alt, sortOrder: images.length + index })), { shouldFocus: false });
     }} />}
   </div>;

@@ -13,7 +13,9 @@ import { useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { hasPermission, navigation, visibleNavigation } from "@/lib/permissions";
 import { getDashboardSummary } from "@/lib/api/dashboard";
-import { AuthProvider, Forbidden, useAuth } from "./auth-provider";
+import { AuthProvider, Forbidden, useAuth, useSignOut } from "./auth-provider";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { saveSidebarPreference, selectSidebarCollapsed, sidebarChanged } from "@/store/preferences";
 import { useLanguage, useNavigationGuard } from "./providers";
 import { iconButton } from "./ui";
 
@@ -62,11 +64,13 @@ function Navigation({ compact, onSelect }: { compact?: boolean; onSelect?: (path
 }
 
 function Shell({ children }: { children: ReactNode }) {
-  const { user, signOut } = useAuth();
+  const { user } = useAuth();
+  const signOut = useSignOut();
   const { t, locale } = useLanguage();
   const path = usePathname();
   const { navigate, guardAction } = useNavigationGuard();
-  const [compact, setCompact] = useState(false);
+  const compact = useAppSelector(selectSidebarCollapsed);
+  const dispatch = useAppDispatch();
   const [drawer, setDrawer] = useState(false);
   const item = navigation.flatMap((group) => [...group.items]).find((entry) => entry.path === (path === "/" ? path : "/" + path.split("/")[1]));
   const canSeeOrders = hasPermission(user, ["orders.manage", "orders.ship"]);
@@ -84,7 +88,7 @@ function Shell({ children }: { children: ReactNode }) {
         <header className="flex min-h-[70px] items-center justify-between gap-2 border-b border-border bg-surface px-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-2">
             <div className="hidden lg:block">
-              <button type="button" className={iconButton} aria-label={t(compact ? "expand" : "collapse")} onClick={() => setCompact(!compact)}>
+              <button type="button" className={iconButton} aria-label={t(compact ? "expand" : "collapse")} onClick={() => { dispatch(sidebarChanged(!compact)); saveSidebarPreference(!compact); }}>
                 {compact ? <PanelLeftOpen size={19} className="rtl:scale-x-[-1]" /> : <PanelLeftClose size={19} className="rtl:scale-x-[-1]" />}
               </button>
             </div>

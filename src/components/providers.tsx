@@ -2,16 +2,19 @@
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import * as Toast from "@radix-ui/react-toast";
-import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { isLocale, localeCookie, messages, type Locale } from "@/lib/i18n";
+import { Provider } from "react-redux";
+import { messages, type Locale } from "@/lib/i18n";
 import { forbiddenEvent } from "@/lib/api/client";
+import { makeStore } from "@/store";
+import { selectUser } from "@/store/auth";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { localeChanged, readSidebarPreference, saveStaffLocale, selectLocale, sidebarChanged, writeLocaleCookie } from "@/store/preferences";
+import { selectCurrentToast, toastAdded, toastDismissed } from "@/store/toasts";
 import { ConfirmDialog } from "./ui";
 
 type MessageKey = keyof typeof messages.en;
-type Language = { locale: Locale; t: (key: MessageKey) => string; setLocale: (locale: Locale) => void; identify: (id: string | null) => void };
-const LanguageContext = createContext<Language | null>(null);
-const ToastContext = createContext<(message: string) => void>(() => undefined);
 const DirtyContext = createContext<{ setDirty: (dirty: boolean) => void; navigate: (path: string) => void; guardAction: (action: () => void) => void }>({
   setDirty: () => {},
   navigate: () => {},
@@ -19,55 +22,47 @@ const DirtyContext = createContext<{ setDirty: (dirty: boolean) => void; navigat
 });
 
 export function useLanguage() {
-  const language = useContext(LanguageContext);
-  if (!language) throw new Error("Language provider missing");
-  return language;
+  const locale = useAppSelector(selectLocale);
+  const staffId = useAppSelector(selectUser)?.id;
+  const dispatch = useAppDispatch();
+  const t = useCallback((key: MessageKey) => messages[locale][key], [locale]);
+  const setLocale = useCallback((value: Locale) => {
+    dispatch(localeChanged(value));
+    writeLocaleCookie(value);
+    if (staffId) void saveStaffLocale(staffId, value);
+  }, [dispatch, staffId]);
+  return { locale, t, setLocale };
 }
 
-export const useToast = () => useContext(ToastContext);
+export function useToast() {
+  const dispatch = useAppDispatch();
+  return useCallback((message: string) => dispatch(toastAdded(message)), [dispatch]);
+}
 export const useNavigationGuard = () => useContext(DirtyContext);
 
 export function Providers({ locale: initialLocale, children }: { locale: Locale; children: ReactNode }) {
+  const [store] = useState(() => makeStore(initialLocale));
+  const [query] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: 15000 } } }));
+  return <Provider store={store}><QueryClientProvider client={query}><AppProviders>{children}</AppProviders></QueryClientProvider></Provider>;
+}
+
+function AppProviders({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const [query] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: 15000 } } }));
-  const [locale, setLanguage] = useState(initialLocale);
-  const localePreference = useRef(initialLocale);
-  const [userId, setUserId] = useState<string | null>(null);
-  const [toast, setToast] = useState({ message: "", key: 0 });
+  const dispatch = useAppDispatch();
+  const { locale, t } = useLanguage();
+  const toast = useAppSelector(selectCurrentToast);
+  const notify = useToast();
   const [dirty, setDirtyState] = useState(false);
   const dirtySource = useRef<{ url: string; path: string; state: unknown } | null>(null);
   const [pending, setPending] = useState<{ run: () => void } | null>(null);
 
-  const setLocale = useCallback((value: Locale) => {
-    localePreference.current = value;
-    setLanguage(value);
-    if (userId) localStorage.setItem("upping.locale." + userId, value);
-    document.cookie = localeCookie + "=" + value + "; Max-Age=31536000; Path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
-  }, [userId]);
-
-  const identify = useCallback((id: string | null) => {
-    setUserId(id);
-    if (id) {
-      const stored = localStorage.getItem("upping.locale." + id);
-      if (isLocale(stored)) {
-        localePreference.current = stored;
-        setLanguage(stored);
-        document.cookie = localeCookie + "=" + stored + "; Max-Age=31536000; Path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
-      } else {
-        localStorage.setItem("upping.locale." + id, localePreference.current);
-      }
-    }
-  }, []);
+  useEffect(() => { dispatch(sidebarChanged(readSidebarPreference())); }, [dispatch]);
 
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
   }, [locale]);
-
-  const t = useCallback((key: MessageKey) => messages[locale][key], [locale]);
-  const notify = useCallback((message: string) => setToast((previous) => ({ message, key: previous.key + 1 })), []);
-  const language = useMemo(() => ({ locale, t, setLocale, identify }), [locale, t, setLocale, identify]);
 
   const setDirty = useCallback((value: boolean) => {
     dirtySource.current = value ? { url: location.href, path: location.pathname, state: history.state } : null;
@@ -125,25 +120,19 @@ export function Providers({ locale: initialLocale, children }: { locale: Locale;
   }, [dirty, navigate, pathname]);
 
   return (
-    <QueryClientProvider client={query}>
-      <LanguageContext.Provider value={language}>
-        <ToastContext.Provider value={notify}>
-          <DirtyContext.Provider value={{ setDirty, navigate, guardAction }}>
-            <Toast.Provider duration={4500}>
-              {children}
-              {toast.message && <Toast.Root key={toast.key} defaultOpen className="rounded-xl bg-plum p-4 text-white shadow-lg">
-                <Toast.Title>{toast.message}</Toast.Title>
-              </Toast.Root>}
-              <Toast.Viewport className="fixed end-4 bottom-4 z-[60] grid w-[min(22rem,calc(100%-2rem))] gap-2" />
-            </Toast.Provider>
-            <ConfirmDialog open={pending !== null} onOpenChange={(open) => { if (!open) setPending(null); }} title={t("unsaved")} description={t("unsavedBody")} action={t("discard")} onConfirm={() => {
-              setDirty(false);
-              setPending(null);
-              pending?.run();
-            }} />
-          </DirtyContext.Provider>
-        </ToastContext.Provider>
-      </LanguageContext.Provider>
-    </QueryClientProvider>
+    <DirtyContext.Provider value={{ setDirty, navigate, guardAction }}>
+      <Toast.Provider duration={4500}>
+        {children}
+        {toast && <Toast.Root key={toast.id} defaultOpen onOpenChange={(open) => { if (!open) dispatch(toastDismissed(toast.id)); }} className="rounded-xl bg-plum p-4 text-white shadow-lg">
+          <Toast.Title>{toast.message}</Toast.Title>
+        </Toast.Root>}
+        <Toast.Viewport className="fixed end-4 bottom-4 z-[60] grid w-[min(22rem,calc(100%-2rem))] gap-2" />
+      </Toast.Provider>
+      <ConfirmDialog open={pending !== null} onOpenChange={(open) => { if (!open) setPending(null); }} title={t("unsaved")} description={t("unsavedBody")} action={t("discard")} onConfirm={() => {
+        setDirty(false);
+        setPending(null);
+        pending?.run();
+      }} />
+    </DirtyContext.Provider>
   );
 }
