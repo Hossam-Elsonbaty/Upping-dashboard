@@ -3,6 +3,7 @@ import type {
 } from "@/lib/api/catalog-types";
 import type { Page } from "@/lib/api/client";
 import { seedMedia, seedProducts, seedTaxonomy } from "./catalog-seed";
+import { marketing, priceWithScheduledOffers } from "./marketing-store";
 
 export type MediaRecord = MediaAsset & { contents?: Uint8Array<ArrayBuffer>; thumbnail?: Uint8Array<ArrayBuffer> };
 export type TaxonomyKind = "categories" | "brands";
@@ -34,7 +35,12 @@ export function isOnSale(variant: VariantInput, now = Date.now()) {
 
 export function productRow(product: ProductDetail): ProductRow {
   const variants = product.variants.filter((variant) => variant.isActive);
-  const prices = (variants.length ? variants : product.variants).map((variant) => isOnSale(variant) ? variant.salePrice! : variant.price);
+  const now = Date.now();
+  const prices = (variants.length ? variants : product.variants).map((variant) => {
+    if (!product.isActive || product.archivedAt || !variant.isActive) return variant.price;
+    const scheduled = priceWithScheduledOffers(variant.price, product, now);
+    return isOnSale(variant, now) ? Math.min(variant.salePrice!, scheduled) : scheduled;
+  });
   const onHand = variants.reduce((total, variant) => total + variant.onHand, 0);
   return {
     id: product.id, slug: product.slug, name: product.name,
@@ -44,7 +50,7 @@ export function productRow(product: ProductDetail): ProductRow {
     priceFrom: Math.min(...prices), priceTo: Math.max(...prices), onHand,
     stockStatus: onHand === 0 ? "out" : variants.some((variant) => variant.onHand <= variant.reorderLevel) ? "low" : "in",
     status: product.archivedAt ? "archived" : product.isActive ? "active" : "inactive",
-    onOffer: variants.some((variant) => isOnSale(variant)),
+    onOffer: variants.some((variant, index) => prices[index] < variant.price),
   };
 }
 
@@ -64,6 +70,7 @@ export function mediaAsset(asset: MediaRecord): MediaAsset {
       ...db.products.filter((item) => item.images.some((image) => image.mediaId === id)).map((item) => ({ id: item.id, name: item.name, type: "products" as const })),
       ...db.taxonomy.categories.filter((item) => item.mediaId === id).map((item) => ({ id: item.id, name: item.name, type: "categories" as const })),
       ...db.taxonomy.brands.filter((item) => item.mediaId === id).map((item) => ({ id: item.id, name: item.name, type: "brands" as const })),
+      ...marketing.banners.filter((item) => item.desktopMediaId === id || item.mobileMediaId === id).map((item) => ({ id: item.id, name: item.title, type: "banners" as const })),
     ],
   };
 }

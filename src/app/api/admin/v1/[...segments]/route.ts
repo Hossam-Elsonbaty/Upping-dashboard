@@ -4,6 +4,7 @@ import { mockSessionCookie } from "@/lib/session";
 import { endSession, getSession, sessionSeconds, startSession, updatePassword } from "@/lib/mock/auth";
 import { mockDashboard } from "@/lib/mock/dashboard";
 import { handleCatalog } from "@/lib/mock/catalog-handlers";
+import { handleMarketing } from "@/lib/mock/marketing-handlers";
 import { forbidden, notFound, problem } from "@/lib/mock/http";
 import { hasPermission } from "@/lib/permissions";
 
@@ -59,6 +60,10 @@ async function handle(request: NextRequest, context: RouteContext<"/api/admin/v1
     return hasPermission(user, ["dashboard.view"]) ? NextResponse.json(mockDashboard(user)) : forbidden();
   }
 
+  const [area, id, action] = segments;
+  if (area === "banners" || area === "announcements" || area === "offers" || area === "promo-codes") {
+    return handleMarketing(request, user, area, id, action);
+  }
   return handleCatalog(request, user, segments);
 }
 

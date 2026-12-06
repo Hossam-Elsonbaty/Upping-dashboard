@@ -11,10 +11,10 @@ export function isLocale(value: unknown): value is Locale {
 
 export const messages = { ar, en };
 
-export function formatCurrency(value: number, locale: Locale) {
+export function formatCurrency(value: number, locale: Locale, maximumFractionDigits = 0) {
   const amount = new Intl.NumberFormat(locale === "ar" ? "ar-EG" : "en-EG", {
     numberingSystem: "latn",
-    maximumFractionDigits: 0,
+    maximumFractionDigits,
   }).format(value);
 
   return locale === "ar" ? `${amount} ${messages.ar.currency}` : `${messages.en.currency} ${amount}`;

@@ -5,8 +5,9 @@ import preferences, { initialPreferences } from "./preferences";
 import toasts from "./toasts";
 import tableSelection from "./table-selection";
 import mediaPicker from "./media-picker";
+import offerDraft from "./offer-draft";
 
-const reducer = combineReducers({ auth, preferences, toasts, tableSelection, mediaPicker });
+const reducer = combineReducers({ auth, preferences, toasts, tableSelection, mediaPicker, offerDraft });
 
 export function makeStore(locale: Locale = initialPreferences.locale) {
   return configureStore({

@@ -86,7 +86,7 @@ export function EmptyState({ action }: { action?: ReactNode }) {
 
 export function ErrorState({ retry }: { retry: () => void }) {
   const { t } = useLanguage();
-  return <div role="alert" className="grid justify-items-center gap-3 p-8 text-center"><AlertCircle aria-hidden="true" className="text-danger" /><p>{t("requestError")}</p><button className={secondaryButton} onClick={retry}>{t("tryAgain")}</button></div>;
+  return <div role="alert" className="grid justify-items-center gap-3 p-8 text-center"><AlertCircle aria-hidden="true" className="text-danger" /><p>{t("requestError")}</p><button type="button" className={secondaryButton} onClick={retry}>{t("tryAgain")}</button></div>;
 }
 
 export function LoadingState() {

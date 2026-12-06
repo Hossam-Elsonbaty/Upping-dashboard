@@ -107,7 +107,7 @@ export interface MediaAsset {
   thumbnailUrl: string;
   alt: Bilingual;
   bytes: number;
-  usedIn: { id: string; type: "products" | "categories" | "brands"; name: Bilingual }[];
+  usedIn: { id: string; type: "products" | "categories" | "brands" | "banners"; name: Bilingual }[];
 }
 
 export interface StockBatch { batchNo: string; expiryDate: string; quantityRemaining: number }

@@ -81,8 +81,8 @@ export function PageControls({ page, pages, total, change }: { page: number; pag
   return <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
     <span aria-live="polite">{t("page")} {page} {t("of")} {pages} · {total}</span>
     <div className="flex gap-2">
-      <button className={secondaryButton} disabled={page <= 1} onClick={() => change(page - 1)}>{t("prev")}</button>
-      <button className={secondaryButton} disabled={page >= pages} onClick={() => change(page + 1)}>{t("next")}</button>
+      <button type="button" className={secondaryButton} disabled={page <= 1} onClick={() => change(page - 1)}>{t("prev")}</button>
+      <button type="button" className={secondaryButton} disabled={page >= pages} onClick={() => change(page + 1)}>{t("next")}</button>
     </div>
   </div>;
 }

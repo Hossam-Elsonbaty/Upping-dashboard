@@ -38,6 +38,14 @@ For reproducible error-state tests set `UPPING_TEST_MOCK_ERRORS=1` on the local 
 - Owner and Admin can edit products and adjust stock. ContentEditor can edit products, taxonomy, and media. Warehouse can view product details and adjust stock. Mock uploads and catalog changes are retained until the mock server restarts.
 - The brief describes endpoint families. The typed modules use provisional operation paths and DTOs until the backend publishes OpenAPI, including the single-brand name/logo mapping, SEO fields, bulk catalog operations, and stock movements.
 
+## Marketing and content defaults
+
+- Banner previews crop media into the storefront’s desktop 16:7 and mobile 4:5 frames. The editor shows the recommended pixel sizes and previews the active language.
+- Banner, announcement, offer, and promo schedules use Cairo time in the UI and ISO 8601 timestamps in API requests. Banner, announcement, and promo dates are optional. An offer requires both dates and at least one target.
+- Offer targets match by product, category, or brand. The lowest eligible price wins when a scheduled offer and a variant sale overlap. The preview shows each affected variant with prices to the cent when needed.
+- The offer wizard stores editable draft fields and target IDs in memory in Redux. It clears the draft on exit, save, or sign-out. Preview rows and target details stay in TanStack Query.
+- Phase C records are in the dashboard’s mock API. The live storefront will receive catalog and content changes when the backend connection and storefront cache revalidation are available. Offer target lookup and promo usage are provisional typed endpoints pending OpenAPI.
+
 ## Real API
 
 Set `NEXT_PUBLIC_USE_MOCKS=0`, `API_URL` to the ASP.NET Core API origin, and `ADMIN_SESSION_COOKIE` to the agreed Identity cookie name. Next.js rewrites the same-origin `/api/admin/v1` requests to the backend. The typed API modules own the endpoint paths and response types. Confirm operation paths, DTOs and permission names against OpenAPI when available. Keep the first-party cookie path set to `/` so Next.js Proxy can check its presence. The backend remains responsible for authentication and authorization.
@@ -56,3 +64,5 @@ npm run test:e2e
 ```
 
 Install Playwright Chromium with `npx playwright install chromium`, or set `PLAYWRIGHT_CHANNEL=msedge` to use installed Edge. The screenshot cases write PNGs to `evidence/screenshots`. To regenerate the browsable index after capture, run `node scripts/screenshot-index.mjs`.
+
+Phase C captures use `evidence/phase-c-screenshots`. Run `node scripts/screenshot-index.mjs --phase-c` to verify them and generate their gallery. If the dashboard dev server is already running, build in mock mode first and set `PLAYWRIGHT_USE_BUILD=1` to run Playwright against an isolated production server.
