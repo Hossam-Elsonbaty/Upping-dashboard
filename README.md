@@ -50,7 +50,7 @@ For reproducible error-state tests set `UPPING_TEST_MOCK_ERRORS=1` on the local 
 
 Orders use ten rows per page. The status counts and CSV use the same filters as the list. Dates follow the Cairo calendar. The badge counts orders still placed and refreshes every 60 seconds. Its optional sound is off at sign-in and plays only when that count increases.
 
-Owner and Admin receive the provisional `customers.contact` permission. SalesManager can use the customer directory with phone and address redacted. Redaction applies on the mock server to lists, details, search, exports and print data. Warehouse can advance fulfillment but cannot cancel, refund, collect payment or edit staff notes.
+Owner, Admin, SalesManager and Warehouse receive full delivery contact details on orders and print documents. All four can call or message the customer from the order. The separate `customers.contact` permission grants Owner and Admin access to phone and address in the customer directory and its CSV. SalesManager sees a redacted directory. Warehouse can advance fulfillment and adjust stock.
 
 The mock restores cancelled items to their original seeded lot and records a `sale_return` in the variant ledger. Delivery collects an outstanding COD payment. Refunding changes payment status. Invoice and packing slip use browser printing, with one document per order in its original language. New mock operations and permissions will need confirmation against the backend OpenAPI document.
 

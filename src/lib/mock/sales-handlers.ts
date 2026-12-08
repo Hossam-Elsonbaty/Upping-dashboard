@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { hasPermission, type StaffUser } from "@/lib/permissions";
 import { csv, nextStatuses, statuses } from "@/lib/sales";
-import type { Order, StatusChange } from "@/lib/api/sales-types";
+import type { StatusChange } from "@/lib/api/sales-types";
 import { forbidden, notFound, problem } from "./http";
 import { paginate } from "./catalog-store";
 import { restoreStock, sales } from "./sales-store";
@@ -15,13 +15,7 @@ const file = (name: string, rows: (string | number)[][]) =>
     },
   });
 const json = (data: unknown) => Response.json(data);
-function visibleOrder(order: Order, contact: boolean) {
-  return {
-    ...order,
-    contactPhone: contact ? order.contactPhone : undefined,
-    shippingAddress: contact ? order.shippingAddress : undefined,
-  };
-}
+
 async function orders(request: NextRequest, user: StaffUser, id?: string, action?: string) {
   if (!hasPermission(user, ["orders.manage", "orders.ship"])) return forbidden();
   const contact = hasPermission(user, ["customers.contact"]),
@@ -30,7 +24,7 @@ async function orders(request: NextRequest, user: StaffUser, id?: string, action
     if (id === "new-count") return json({ count: sales.orders.filter((o) => o.status === "placed").length });
     if (id && id !== "export") {
       const order = sales.orders.find((o) => o.orderNumber === id);
-      return order ? json(visibleOrder(order, contact)) : notFound();
+      return order ? json(order) : notFound();
     }
     const q = (params.get("q") ?? "").toLowerCase();
     const cairoDate = new Intl.DateTimeFormat("en-CA", {
@@ -39,7 +33,7 @@ async function orders(request: NextRequest, user: StaffUser, id?: string, action
     const rows = sales.orders.filter((o) => {
       const date = cairoDate.format(new Date(o.placedAt));
       return (
-        [o.orderNumber, o.contactName, contact ? o.contactPhone : ""].some((v) =>
+        [o.orderNumber, o.contactName, id !== "export" || contact ? o.contactPhone : ""].some((v) =>
           v?.toLowerCase().includes(q),
         ) &&
         ["channel", "paymentStatus"].every(
@@ -105,7 +99,7 @@ async function orders(request: NextRequest, user: StaffUser, id?: string, action
   )
     order.paymentStatus = "collected";
   else return invalid();
-  return json(visibleOrder(order, contact));
+  return json(order);
 }
 
 export async function handleSales(
