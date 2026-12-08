@@ -5,6 +5,7 @@ import { endSession, getSession, sessionSeconds, startSession, updatePassword } 
 import { mockDashboard } from "@/lib/mock/dashboard";
 import { handleCatalog } from "@/lib/mock/catalog-handlers";
 import { handleMarketing } from "@/lib/mock/marketing-handlers";
+import { handleSales } from "@/lib/mock/sales-handlers";
 import { forbidden, notFound, problem } from "@/lib/mock/http";
 import { hasPermission } from "@/lib/permissions";
 
@@ -61,6 +62,7 @@ async function handle(request: NextRequest, context: RouteContext<"/api/admin/v1
   }
 
   const [area, id, action] = segments;
+  if (["orders","customers","reviews","newsletter"].includes(area)) return handleSales(request,user,area,id,action);
   if (area === "banners" || area === "announcements" || area === "offers" || area === "promo-codes") {
     return handleMarketing(request, user, area, id, action);
   }

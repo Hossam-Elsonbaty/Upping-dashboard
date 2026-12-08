@@ -1,9 +1,10 @@
-import type { DashboardSummary, OrderStatus } from "@/lib/api/dashboard";
+import type { DashboardSummary } from "@/lib/api/dashboard";
+import { sales } from "./sales-store";
 import type { StaffUser } from "@/lib/permissions";
 import { hasPermission } from "@/lib/permissions";
 import { db } from "./catalog-store";
 
-const statuses: OrderStatus[] = ["placed", "shipped", "out_for_delivery", "delivered", "cancelled", "refunded"];
+
 const topProducts = [
   { id: "1", name: { en: "Velvet Lip Tint", ar: "صبغة شفاه مخملية" }, unitsSold: 124 },
   { id: "2", name: { en: "Glow Cream Blush", ar: "أحمر خدود كريمي مضيء" }, unitsSold: 98 },
@@ -23,25 +24,22 @@ export function mockDashboard(user: StaffUser): DashboardSummary {
     const levels = product.variants.filter((variant) => variant.isActive && variant.onHand <= variant.reorderLevel);
     return levels.length ? [{ id: product.id, name: product.name, onHand: Math.min(...levels.map((variant) => variant.onHand)) }] : [];
   }).sort((a, b) => a.onHand - b.onHand) : [];
-  const orders = Array.from({ length: 40 }, (_, index) => ({
-    orderNumber: "UP-" + (48219 - index),
-    placedAt: new Date(now - index * 45 * 60000).toISOString(),
-    total: [740, 1260, 510, 1980, 1320, 890][index % 6],
-    status: statuses[index % statuses.length],
-  }));
+  const orders = sales.orders;
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" });
+  const today = orders.filter(order => day.format(new Date(order.placedAt)) === day.format(now));
 
   return {
-    salesToday: canSeeSales ? series[13] : 0,
-    ordersToday: canSeeOrders ? 24 : 0,
-    awaitingAction: canSeeOrders ? 7 : 0,
+    salesToday: canSeeSales ? today.reduce((sum, order) => sum + (order.paymentStatus === "collected" ? order.total : 0), 0) : 0,
+    ordersToday: canSeeOrders ? today.length : 0,
+    awaitingAction: canSeeOrders ? orders.filter(order => order.status === "placed").length : 0,
     lowStockCount: lowStock.length,
-    pendingReviews: hasPermission(user, ["reviews.manage"]) ? 12 : 0,
+    pendingReviews: hasPermission(user, ["reviews.manage"]) ? sales.reviews.filter(review => review.status === "pending").length : 0,
     salesSeries: canSeeSales ? series.map((sales, index) => ({
       date: new Date(now - (13 - index) * 86400000).toISOString(),
       sales,
     })) : [],
     topProducts: canSeeSales ? topProducts : [],
     lowStock: lowStock.slice(0, 5),
-    latestOrders: canSeeOrders ? orders.slice(0, 8) : [],
+    latestOrders: canSeeOrders ? orders.slice(0, 8).map(({ orderNumber, placedAt, total, status }) => ({ orderNumber, placedAt, total, status })) : [],
   };
 }

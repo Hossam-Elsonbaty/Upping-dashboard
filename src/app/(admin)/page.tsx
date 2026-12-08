@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import Link from "next/link";
 import { type Column } from "@/components/data-table";
 import { DataTable } from "@/components/data-table";
 import { useAuth, RequirePermission } from "@/components/auth-provider";
@@ -40,7 +41,7 @@ function Home() {
     { title: t("pendingReviews"), value: data?.pendingReviews, icon: Star, visible: canSeeReviews },
   ];
   const orders: Column<Order>[] = [
-    { id: "order", heading: t("order"), cell: (order) => <bdi className="font-semibold">{order.orderNumber}</bdi> },
+    { id: "order", heading: t("order"), cell: (order) => <Link className="font-semibold text-primary underline" href={"/orders/" + order.orderNumber}>{order.orderNumber}</Link> },
     { id: "date", heading: t("date"), cell: (order) => <span className="whitespace-nowrap text-muted">{formatDate(order.placedAt, locale)}</span> },
     { id: "status", heading: t("status"), cell: (order) => <span className={"inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-sm font-semibold " + statusStyles[order.status]}>{t(order.status)}</span> },
     { id: "total", heading: t("total"), cell: (order) => <bdi className="font-semibold whitespace-nowrap">{formatCurrency(order.total, locale)}</bdi> },

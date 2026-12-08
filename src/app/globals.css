@@ -59,3 +59,4 @@ body {
   color: var(--burgundy-dark);
   background: var(--blush);
 }
+@media print { body:has(.print-orders) :is(aside, header, a[href="#main"], [data-radix-toast-viewport]) { display: none !important; } body:has(.print-orders) main, .print-orders { display: block; padding: 0; } .print-document { break-after: page; border: 0; } .print-document:last-child { break-after: auto; } .print-document section { break-inside: avoid; } }

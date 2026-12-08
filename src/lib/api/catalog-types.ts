@@ -115,7 +115,7 @@ export interface StockAdjustment { variantId: string; qtyDelta: number; reason: 
 export interface StockMovement extends StockAdjustment {
   id: string;
   location: "Main";
-  type: "adjustment";
+  type: "adjustment" | "sale_return";
   occurredAt: string;
   createdBy: string;
   onHand: number;

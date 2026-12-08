@@ -6,6 +6,7 @@ import { adjustmentSchema, bilingualSchema, bulkSchema, imageMaxBytes, normalize
 import { hasPermission, type StaffUser } from "@/lib/permissions";
 import { db, mediaAsset, paginate, productRow, taxonomyRow, type TaxonomyKind } from "./catalog-store";
 import { forbidden, notFound, problem } from "./http";
+import { sales } from "./sales-store";
 
 const noContent = () => new NextResponse(null, { status: 204 });
 const validation = (fields?: Record<string, string>) => problem(422, "VALIDATION_ERROR", "Check the submitted fields", fields);
@@ -18,7 +19,7 @@ function validateProduct(input: ProductInput, current?: ProductDetail) {
   if (!db.taxonomy.brands.some((item) => item.id === input.brandId)) fields.brandId = "required";
   if (input.images.some((image) => !db.media.some((item) => item.id === image.mediaId))) fields.images = "missingMedia";
   if (current?.variants.some((variant) => !input.variants.some((value) => value.id === variant.id) &&
-    (variant.onHand > 0 || db.movements.some((entry) => entry.variantId === variant.id)))) fields.variants = "stockVariant";
+    (variant.onHand > 0 || sales.lots.has(variant.id) || db.movements.some((entry) => entry.variantId === variant.id)))) fields.variants = "stockVariant";
   input.variants.forEach((variant, index) => {
     for (const key of ["sku", "barcode"] as const) {
       const value = variant[key].toLowerCase();

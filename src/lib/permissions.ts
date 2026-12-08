@@ -1,6 +1,6 @@
 export type Permission =
   | "dashboard.view" | "orders.manage" | "orders.ship" | "customers.view" | "reviews.manage"
-  | "catalog.write" | "inventory.adjust" | "offers.manage" | "newsletter.manage"
+  | "customers.contact" | "catalog.write" | "inventory.adjust" | "offers.manage" | "newsletter.manage"
   | "content.write" | "settings.manage" | "staff.manage" | "audit.view";
 
 export type Role = "Owner" | "Admin" | "SalesManager" | "ContentEditor" | "Warehouse";
@@ -14,7 +14,7 @@ export interface StaffUser {
 }
 
 const admin: Permission[] = [
-  "dashboard.view", "orders.manage", "orders.ship", "customers.view", "reviews.manage", "catalog.write",
+  "dashboard.view", "orders.manage", "orders.ship", "customers.view", "customers.contact", "reviews.manage", "catalog.write",
   "inventory.adjust", "offers.manage", "newsletter.manage", "content.write", "settings.manage", "audit.view",
 ];
 

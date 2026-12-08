@@ -10,9 +10,9 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useOrderBadge } from "./sales/order-badge";
 import { hasPermission, navigation, visibleNavigation } from "@/lib/permissions";
-import { getDashboardSummary } from "@/lib/api/dashboard";
+
 import { AuthProvider, Forbidden, useAuth, useSignOut } from "./auth-provider";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { saveSidebarPreference, selectSidebarCollapsed, sidebarChanged } from "@/store/preferences";
@@ -74,8 +74,7 @@ function Shell({ children }: { children: ReactNode }) {
   const [drawer, setDrawer] = useState(false);
   const item = navigation.flatMap((group) => [...group.items]).find((entry) => entry.path === (path === "/" ? path : "/" + path.split("/")[1]));
   const canSeeOrders = hasPermission(user, ["orders.manage", "orders.ship"]);
-  const summary = useQuery({ queryKey: ["dashboard", "summary"], queryFn: getDashboardSummary, enabled: canSeeOrders, refetchInterval: 60000 });
-  const newCount = summary.data?.awaitingAction ?? 0;
+  const newCount = useOrderBadge(canSeeOrders);
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[auto_minmax(0,1fr)]">

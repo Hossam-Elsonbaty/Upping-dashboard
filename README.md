@@ -46,6 +46,16 @@ For reproducible error-state tests set `UPPING_TEST_MOCK_ERRORS=1` on the local 
 - The offer wizard stores editable draft fields and target IDs in memory in Redux. It clears the draft on exit, save, or sign-out. Preview rows and target details stay in TanStack Query.
 - Phase C records are in the dashboard’s mock API. The live storefront will receive catalog and content changes when the backend connection and storefront cache revalidation are available. Offer target lookup and promo usage are provisional typed endpoints pending OpenAPI.
 
+## Phase D sales workflows
+
+Orders use ten rows per page. The status counts and CSV use the same filters as the list. Dates follow the Cairo calendar. The badge counts orders still placed and refreshes every 60 seconds. Its optional sound is off at sign-in and plays only when that count increases.
+
+Owner and Admin receive the provisional `customers.contact` permission. SalesManager can use the customer directory with phone and address redacted. Redaction applies on the mock server to lists, details, search, exports and print data. Warehouse can advance fulfillment but cannot cancel, refund, collect payment or edit staff notes.
+
+The mock restores cancelled items to their original seeded lot and records a `sale_return` in the variant ledger. Delivery collects an outstanding COD payment. Refunding changes payment status. Invoice and packing slip use browser printing, with one document per order in its original language. New mock operations and permissions will need confirmation against the backend OpenAPI document.
+
+Run `node scripts/orders-lighthouse.mjs` after a mock production build for the authenticated mobile orders audit. The script starts its own server on port 4174 and writes the HTML and JSON to `evidence/`.
+
 ## Real API
 
 Set `NEXT_PUBLIC_USE_MOCKS=0`, `API_URL` to the ASP.NET Core API origin, and `ADMIN_SESSION_COOKIE` to the agreed Identity cookie name. Next.js rewrites the same-origin `/api/admin/v1` requests to the backend. The typed API modules own the endpoint paths and response types. Confirm operation paths, DTOs and permission names against OpenAPI when available. Keep the first-party cookie path set to `/` so Next.js Proxy can check its presence. The backend remains responsible for authentication and authorization.
