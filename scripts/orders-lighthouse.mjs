@@ -37,25 +37,40 @@ try {
   if (!response.ok()) throw new Error("Mock sign-in failed");
   await context.addCookies([{ name: "upping_admin_locale", value: "en", url }]);
   const page = await context.newPage();
-  await page.goto(url + "/orders");
-  await page.getByTestId("orders-list").waitFor();
-  const { lhr, report } = await lighthouse(url + "/orders", {
-    port: 9244,
-    output: "html",
-    disableStorageReset: true,
-    formFactor: "mobile",
-    logLevel: "error",
-  });
-  if (
-    lhr.runtimeError ||
-    new URL(lhr.finalDisplayedUrl).pathname !== "/orders" ||
-    lhr.configSettings.formFactor !== "mobile"
-  )
-    throw new Error("Orders mobile audit did not finish");
-  await mkdir("evidence", { recursive: true });
-  await writeFile("evidence/phase-d-orders-lighthouse.html", report);
-  await writeFile("evidence/phase-d-orders-lighthouse.json", JSON.stringify(lhr));
-  console.log(Object.fromEntries(Object.entries(lhr.categories).map(([name, c]) => [name, c.score])));
+  const targets = process.argv.includes("--phase-e")
+    ? [
+        ["dashboard", "/", "main ol"],
+        ["products", "/products", "main table tbody tr"],
+        ["order-detail", "/orders/UP-48219", 'a[href^="tel:"]'],
+      ]
+    : [["orders", "/orders", '[data-testid="orders-list"]']];
+  for (const [name, path, selector] of targets) {
+    await page.goto(url + path);
+    await page.locator(selector).first().waitFor();
+    const { lhr, report } = await lighthouse(url + path, {
+      port: 9244,
+      output: "html",
+      disableStorageReset: true,
+      formFactor: "mobile",
+      logLevel: "error",
+    });
+    if (
+      lhr.runtimeError ||
+      new URL(lhr.finalDisplayedUrl).pathname !== path ||
+      lhr.configSettings.formFactor !== "mobile"
+    )
+      throw new Error("Orders mobile audit did not finish");
+    await mkdir("evidence", { recursive: true });
+    await writeFile(
+      "evidence/" + (name === "orders" ? "phase-d-orders" : "phase-e-" + name) + "-lighthouse.html",
+      report,
+    );
+    await writeFile(
+      "evidence/" + (name === "orders" ? "phase-d-orders" : "phase-e-" + name) + "-lighthouse.json",
+      JSON.stringify(lhr),
+    );
+    console.log(Object.fromEntries(Object.entries(lhr.categories).map(([name, c]) => [name, c.score])));
+  }
 } finally {
   await browser?.close();
   server.kill();

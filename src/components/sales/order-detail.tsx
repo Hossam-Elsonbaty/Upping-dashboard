@@ -14,6 +14,7 @@ import { CatalogImage } from "../catalog/common";
 import { useLanguage } from "../providers";
 import { Dialog, ErrorState, LoadingState, fieldStyles, primaryButton, secondaryButton } from "../ui";
 import { card, row, OrderPill, Section, useSalesAction } from "./shared";
+import { getStoreIdentity } from "@/lib/api/settings";
 
 function Lines({ order, locale, packing = false }: { order: Order; locale: Locale; packing?: boolean }) {
   const m = messages[locale];
@@ -72,11 +73,13 @@ export function PrintOrders() {
     { t } = useLanguage(),
     ids = [...new Set((params.get("ids") ?? "").split(",").filter(Boolean))];
   const packing = params.get("kind") === "packing";
+  const identity=useQuery({queryKey:["settings","identity"],queryFn:getStoreIdentity});
   const queries = useQueries({
     queries: ids.map((id) => ({ queryKey: ["orders", id], queryFn: () => getOrder(id) })),
   });
   if (!ids.length) return <p>{t("noResults")}</p>;
-  if (queries.some((q) => q.isPending)) return <LoadingState />;
+  if (identity.isError) return <ErrorState retry={()=>void identity.refetch()}/>;
+  if (identity.isPending || queries.some((q) => q.isPending)) return <LoadingState />;
   if (queries.some((q) => q.isError))
     return <ErrorState retry={() => queries.forEach((q) => void q.refetch())} />;
   return (
@@ -94,7 +97,8 @@ export function PrintOrders() {
             dir={o.locale === "ar" ? "rtl" : "ltr"}
             className={card + " print-document"}
           >
-            <p className="font-bold text-primary">upping.</p>
+            <div className="grid gap-1"><strong className="text-primary">{identity.data.storeName[o.locale]}</strong>
+              <span>{identity.data.address[o.locale]}</span><span><bdi>{identity.data.contactEmail}</bdi> · <bdi>{identity.data.contactPhone}</bdi></span></div>
             <h1 className="text-3xl font-bold">{packing ? m.packing : m.invoice}</h1>
             <strong>{o.orderNumber}</strong>
             <p>{formatDate(o.placedAt, o.locale)}</p>

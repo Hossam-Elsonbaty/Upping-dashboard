@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { rolePermissions, type Role, type StaffUser } from "@/lib/permissions";
 import type { LoginInput, PasswordInput } from "@/lib/api/auth";
+import type { StaffRecord, StaffInput } from "@/lib/api/staff";
 
 const accounts: Record<string, { role: Role; name: string }> = {
   "owner@upping.test": { role: "Owner", name: "Nour Ahmed" },
@@ -10,6 +11,22 @@ const accounts: Record<string, { role: Role; name: string }> = {
   "warehouse@upping.test": { role: "Warehouse", name: "Omar Adel" },
 };
 
+const directory = globalThis as typeof globalThis & { uppingStaff?: StaffRecord[] };
+export const staff = directory.uppingStaff ??= Object.entries(accounts).map(([email, info], i) => ({ ...info, email, id: "staff-"+(i+1), active:true }));
+
+export function addStaff({password,...input}:StaffInput) {
+  const record={...input,id:randomUUID(),active:true};
+  staff.push(record);
+  passwords.set(record.email,password);
+  return record;
+}
+export function revokeSessions(email:string) {
+  for(const [key,session] of sessions) if(session.user.email===email) sessions.delete(key);
+}
+export function resetPassword(email:string,password:string) {
+  passwords.set(email,password);
+  revokeSessions(email);
+}
 export const sessionSeconds = 8 * 60 * 60;
 type Session = { user: StaffUser; expiresAt: number };
 const memory = globalThis as typeof globalThis & {
@@ -19,8 +36,9 @@ const { sessions, passwords } = memory.uppingMockAuth ??= { sessions: new Map(),
 
 export function startSession(input: Partial<LoginInput>) {
   const email = typeof input.email === "string" ? input.email.toLowerCase().trim() : "";
-  if (!Object.hasOwn(accounts, email) || input.password !== (passwords.get(email) ?? "Upping123!")) return null;
-  const { name, role } = accounts[email];
+  const record=staff.find(person=>person.email===email && person.active);
+  if (!record || input.password !== (passwords.get(email) ?? "Upping123!")) return null;
+  const { name, role } = record;
   const token = randomUUID();
   const user = { id: email, email, name, role, permissions: rolePermissions[role] };
   sessions.set(token, { user, expiresAt: Date.now() + sessionSeconds * 1000 });

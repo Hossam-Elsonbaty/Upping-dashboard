@@ -60,6 +60,33 @@ Run `node scripts/orders-lighthouse.mjs` after a mock production build for the a
 
 Set `NEXT_PUBLIC_USE_MOCKS=0`, `API_URL` to the ASP.NET Core API origin, and `ADMIN_SESSION_COOKIE` to the agreed Identity cookie name. Next.js rewrites the same-origin `/api/admin/v1` requests to the backend. The typed API modules own the endpoint paths and response types. Confirm operation paths, DTOs and permission names against OpenAPI when available. Keep the first-party cookie path set to `/` so Next.js Proxy can check its presence. The backend remains responsible for authentication and authorization.
 
+## Staged backend connection
+
+In mock mode, all 67 typed operations use the in-memory API. This includes sign-in, catalog, media processing, inventory, marketing, order actions and stock returns, customer history, moderation, subscriptions, CSVs, store settings, cache refresh, staff administration, auditing and dashboard aggregation. The [HTTP contract and complete function inventory](docs/api-contract.md) gives the method, URL, inputs, response and error shapes. Print documents use order and store-identity APIs. CSVs come from the API.
+
+For staged integration, set `NEXT_PUBLIC_USE_MOCKS=1`, configure `API_URL` and `ADMIN_SESSION_COOKIE`, and set `ADMIN_REAL_GROUPS` to a comma-separated list of the groups below. Rebuild and restart after changing routing. Sign in using the real Identity service. Every staged configuration also routes auth and staff to the backend. Remaining mock endpoints check that same session via the backend's `/api/admin/v1/auth/me`, forwarding only the configured session cookie. An unavailable identity service fails closed. Clear `ADMIN_REAL_GROUPS` for the standalone demo.
+
+| Group | Backend areas |
+| --- | --- |
+| identity | auth and staff |
+| catalog | products, categories, brands, inventory, media |
+| marketing | banners, announcements, offers, promo-codes |
+| sales | orders, customers, reviews, newsletter |
+| settings | settings (including print identity), cache |
+| audit | audit |
+| dashboard | dashboard |
+
+Switch related groups together when testing cross-area behavior. A mock summary and audit log read local mock records. A live summary and audit log read backend records. Cancellations and promotional prices require catalog, sales and marketing to share a datastore. The standalone mock refresh records a timestamp. The real backend owns cache invalidation and its secret.
+
+## Administration defaults and access
+
+- Owner has every permission. Admin manages settings and reads audit history. Staff lifecycle changes and the permission matrix require `staff.manage`, reserved for Owner per section 2. Roles and the complete permission set appear in the read-only matrix.
+- Owner and Admin have `customers.contact` in the directory. All four order-handling roles can read delivery contact details through the order. ContentEditor has no order access.
+- The demo storefront provides the store email, Instagram and WhatsApp defaults. The postal address and Facebook URL start blank. VAT starts at 0 until the operator configures it. Prices are tax-inclusive. Changing settings updates printed store details and preserves historical order amounts.
+- Sales by day sum collected, uncancelled orders by Cairo placement date. Top products rank delivered quantities. Low-stock counts active products classified as low in the product list and shows their total active-variant on-hand balance. Out-of-stock is a separate catalog status.
+- Successful mock writes record staff ID, time, action and safe before/after projections. Bulk updates and inventory returns produce entries for each changed record. Session and password operations omit secrets. Audit filters accept a staff name or ID.
+- `node scripts/orders-lighthouse.mjs --phase-e` audits the authenticated dashboard, products and order detail on mobile against a local production build.
+
 ## Development dependencies
 
 Fontsource serves Cairo and Inter locally. The React Hook Form resolver integrates Zod with field errors. Sharp runs only in the mock API layer to decode uploads and generate WebP images and thumbnails. Remove the dashboard's direct Sharp dependency when the real API is connected and takes over thumbnail generation. Testing uses Vitest, React Testing Library, Playwright, axe and Lighthouse as requested. Tailwind uses its official PostCSS integration.
