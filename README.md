@@ -12,6 +12,12 @@ npm run dev
 
 In PowerShell, use `Copy-Item .env.example .env.local`. Open http://localhost:3000.
 
+## Vercel mock dashboard login
+
+Set `NEXT_PUBLIC_USE_MOCKS=1` in the deployment environment and leave `ADMIN_REAL_GROUPS` empty for the standalone mock. Connect a dedicated Upstash Redis database and set the server-only `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (read/write). The Vercel integration aliases `KV_REST_API_URL` and `KV_REST_API_TOKEN` also work. Redeploy the updated code and sign in again. Never prefix these Redis credentials with `NEXT_PUBLIC_`.
+
+Hosted mock instances share staff, password hashes and revocable eight-hour sessions. Other demo records and audit history are still instance-local. Local development without Redis uses process memory. A shared-store outage returns 503. The live backend continues to own real staff sessions.
+
 ## Mock mode and roles
 
 `NEXT_PUBLIC_USE_MOCKS=1` enables the local admin API. The mock data resets on server restart. All demo accounts start with the password `Upping123!`.
@@ -24,7 +30,7 @@ In PowerShell, use `Copy-Item .env.example .env.local`. Open http://localhost:30
 | editor@upping.test | ContentEditor | Catalog and content |
 | warehouse@upping.test | Warehouse | Order shipping and stock |
 
-Arabic defaults to RTL and the language is remembered by staff account on this device. Money follows the storefront’s whole-pound display and dates use Cairo time. Mock auth stores a demo-only eight-hour session in server memory and a first-party HttpOnly cookie. The dashboard shows seeded figures according to the signed-in role.
+Arabic defaults to RTL and the language is remembered by staff account on this device. Money follows the storefront’s whole-pound display and dates use Cairo time. Mock auth issues a first-party HttpOnly session cookie valid for eight hours. The dashboard shows seeded figures according to the signed-in role.
 
 For reproducible error-state tests set `UPPING_TEST_MOCK_ERRORS=1` on the local server and send the test-only header `x-upping-mock-error: 1`. The Playwright server sets the flag automatically.
 

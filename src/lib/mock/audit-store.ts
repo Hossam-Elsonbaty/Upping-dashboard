@@ -3,7 +3,7 @@ import { db, paginate } from "./catalog-store";
 import { marketing } from "./marketing-store";
 import { sales } from "./sales-store";
 import { settings } from "./settings";
-import { staff } from "./auth";
+import { staffDirectory, identityContext } from "./auth";
 
 const memory = globalThis as typeof globalThis & {
   uppingAudit?: { rows: Omit<AuditEntry, "actorName">[]; pending: Promise<void> };
@@ -31,7 +31,7 @@ function snapshot() {
     });
   for (const r of sales.reviews) add("reviews", r.id, { status: r.status });
   for (const s of sales.subscribers) add("newsletter", s.id, { unsubscribedAt: s.unsubscribedAt });
-  for (const s of staff) add("staff", s.id, { role: s.role, active: s.active });
+  for (const s of staffDirectory()) add("staff", s.id, { role: s.role, active: s.active });
   add("settings", "store", settings.values);
   add("cache", "storefront", { refreshedAt: settings.refreshedAt });
   return state;
@@ -45,7 +45,7 @@ export function listAuditRows(params: URLSearchParams) {
   });
   return paginate(
     audit.rows
-      .map((r) => ({ ...r, actorName: staff.find((s) => s.id === r.actor)?.name ?? r.actor }))
+      .map((r) => ({ ...r, actorName: staffDirectory().find((s) => s.id === r.actor)?.name ?? r.actor }))
       .filter((r) => {
         const day = date.format(new Date(r.at));
         return (
@@ -74,9 +74,10 @@ export function auditWrite(
     const before = snapshot();
     const response = await operation();
     if (!response.ok) return response;
+    await identityContext.getStore()?.commit();
     if (segments.join("/") === "auth/login") {
       const user = await response.clone().json();
-      who = staff.find((s) => s.email === user.email)?.id ?? who;
+      who = staffDirectory().find((s) => s.email === user.email)?.id ?? who;
     }
     const after = snapshot(),
       at = new Date().toISOString();

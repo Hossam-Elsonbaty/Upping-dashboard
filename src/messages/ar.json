@@ -1,4 +1,5 @@
 {
+  "sessionStoreUnavailable": "تعذّر الاتصال بمخزن جلسات الدخول. راجع إعدادات Redis في Vercel ثم أعد المحاولة.",
   "shippingFee": "رسوم الشحن (ج.م)",
   "freeShippingThreshold": "حد الشحن المجاني (ج.م)",
   "maxQuantity": "الكمية القصوى للصنف",

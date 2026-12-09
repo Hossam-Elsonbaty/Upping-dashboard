@@ -1,3 +1,4 @@
+import { withSharedIdentity } from "@/lib/mock/shared-identity";
 import { setTimeout } from "node:timers/promises";
 import { NextResponse, type NextRequest } from "next/server";
 import { mockSessionCookie, sessionCookieName } from "@/lib/session";
@@ -10,7 +11,7 @@ import { handleMarketing } from "@/lib/mock/marketing-handlers";
 import { handleSales } from "@/lib/mock/sales-handlers";
 import { handleAdmin } from "@/lib/mock/admin-handlers";
 import { auditWrite } from "@/lib/mock/audit-store";
-import { staff } from "@/lib/mock/auth";
+import { staffDirectory } from "@/lib/mock/auth";
 import { forbidden, notFound, problem } from "@/lib/mock/http";
 import { hasPermission } from "@/lib/permissions";
 
@@ -53,58 +54,66 @@ async function handle(request: NextRequest, context: RouteContext<"/api/admin/v1
       return problem(503, "SERVICE_UNAVAILABLE", "Identity service unavailable");
     }
   }
-  return auditWrite(
-    request.method,
-    segments,
-    () => backendUser?.id ?? staff.find((s) => s.email === getSession(token)?.email)?.id ?? "anonymous",
-    async () => {
-      if (key === "POST auth/login") {
-        const input = await request.json().catch(() => null);
-        const session = input && startSession(input);
-        if (!session) return problem(401, "INVALID_CREDENTIALS", "Email or password is incorrect");
-        endSession(token);
-        const response = NextResponse.json(session.user);
-        response.cookies.set(mockSessionCookie, session.token, {
-          httpOnly: true,
-          maxAge: sessionSeconds,
-          sameSite: "lax",
-          path: "/",
-          secure: request.nextUrl.protocol === "https:",
-        });
-        return response;
-      }
+  const dispatch = () =>
+    auditWrite(
+      request.method,
+      segments,
+      () =>
+        backendUser?.id ??
+        staffDirectory().find((s) => s.email === getSession(token)?.email)?.id ??
+        "anonymous",
+      async () => {
+        if (key === "POST auth/login") {
+          const input = await request.json().catch(() => null);
+          const session = input && startSession(input);
+          if (!session) return problem(401, "INVALID_CREDENTIALS", "Email or password is incorrect");
+          endSession(token);
+          const response = NextResponse.json(session.user);
+          response.cookies.set(mockSessionCookie, session.token, {
+            httpOnly: true,
+            maxAge: sessionSeconds,
+            sameSite: "lax",
+            path: "/",
+            secure: request.nextUrl.protocol === "https:",
+          });
+          return response;
+        }
 
-      if (key === "POST auth/logout") {
-        endSession(token);
-        const response = new NextResponse(null, { status: 204 });
-        response.cookies.delete(mockSessionCookie);
-        return response;
-      }
+        if (key === "POST auth/logout") {
+          endSession(token);
+          const response = new NextResponse(null, { status: 204 });
+          response.cookies.delete(mockSessionCookie);
+          return response;
+        }
 
-      const user = backendUser ?? getSession(token);
-      if (!user) return problem(401, "UNAUTHENTICATED", "Sign in to continue");
-      if (key === "GET auth/me") return NextResponse.json(user);
-      if (key === "POST auth/change-password") {
-        const fields = updatePassword(user.email, (await request.json().catch(() => ({}))) ?? {});
-        return fields
-          ? problem(422, "VALIDATION_ERROR", "Check the password fields", fields)
-          : new NextResponse(null, { status: 204 });
-      }
-      if (key === "GET dashboard/summary") {
-        return hasPermission(user, ["dashboard.view"]) ? NextResponse.json(mockDashboard(user)) : forbidden();
-      }
+        const user = backendUser ?? getSession(token);
+        if (!user) return problem(401, "UNAUTHENTICATED", "Sign in to continue");
+        if (key === "GET auth/me") return NextResponse.json(user);
+        if (key === "POST auth/change-password") {
+          const fields = updatePassword(user.email, (await request.json().catch(() => ({}))) ?? {});
+          return fields
+            ? problem(422, "VALIDATION_ERROR", "Check the password fields", fields)
+            : new NextResponse(null, { status: 204 });
+        }
+        if (key === "GET dashboard/summary") {
+          return hasPermission(user, ["dashboard.view"])
+            ? NextResponse.json(mockDashboard(user))
+            : forbidden();
+        }
 
-      const [area, id, action] = segments;
-      if (["settings", "cache", "staff", "audit"].includes(area))
-        return handleAdmin(request, user, area, id, action);
-      if (["orders", "customers", "reviews", "newsletter"].includes(area))
-        return handleSales(request, user, area, id, action);
-      if (area === "banners" || area === "announcements" || area === "offers" || area === "promo-codes") {
-        return handleMarketing(request, user, area, id, action);
-      }
-      return handleCatalog(request, user, segments);
-    },
-  );
+        const [area, id, action] = segments;
+        if (["settings", "cache", "staff", "audit"].includes(area))
+          return handleAdmin(request, user, area, id, action);
+        if (["orders", "customers", "reviews", "newsletter"].includes(area))
+          return handleSales(request, user, area, id, action);
+        if (area === "banners" || area === "announcements" || area === "offers" || area === "promo-codes") {
+          return handleMarketing(request, user, area, id, action);
+        }
+        return handleCatalog(request, user, segments);
+      },
+    );
+  if (live.length) return dispatch();
+  return withSharedIdentity(request.method !== "GET" && ["staff", "auth"].includes(segments[0]), dispatch);
 }
 
 export { handle as GET, handle as POST, handle as PATCH, handle as DELETE };

@@ -1,4 +1,5 @@
 {
+  "sessionStoreUnavailable": "Sign-in storage is unavailable. Check the Redis connection in Vercel and try again.",
   "shippingFee": "Shipping fee (EGP)",
   "freeShippingThreshold": "Free shipping from (EGP)",
   "maxQuantity": "Maximum quantity per item",

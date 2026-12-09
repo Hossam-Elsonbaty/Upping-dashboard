@@ -49,7 +49,7 @@ export default function LoginPage() {
               <input {...attrs} type={visible ? "text" : "password"} className={fieldStyles + " pe-12"} autoComplete="current-password" name="password" required />
               <button type="button" className={iconButton + " absolute end-0 top-0"} onClick={() => setVisible(!visible)} aria-label={t(visible ? "hidePassword" : "showPassword")}>{visible ? <EyeOff size={18} /> : <Eye size={18} />}</button>
             </div>}</FormField>
-            {mutation.isError && <p className="text-sm text-danger" role="alert">{t(mutation.error.status === 401 ? "invalidLogin" : "requestError")}</p>}
+            {mutation.isError && <p className="text-sm text-danger" role="alert">{t(mutation.error.code === "SESSION_STORE_UNAVAILABLE" ? "sessionStoreUnavailable" : mutation.error.status === 401 ? "invalidLogin" : "requestError")}</p>}
             <button className={primaryButton} disabled={mutation.isPending}>{t(mutation.isPending ? "loading" : "signIn")}</button>
           </form>
         </section>

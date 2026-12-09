@@ -3,7 +3,7 @@ import { rolePermissions, hasPermission, type StaffUser } from "@/lib/permission
 import { settingsSchema, staffSchema, staffConflict, roles } from "@/lib/admin-validation";
 import { z } from "zod";
 import { settings } from "./settings";
-import { staff, addStaff, resetPassword, revokeSessions } from "./auth";
+import { staffDirectory, addStaff, resetPassword, revokeSessions } from "./auth";
 import { listAuditRows } from "./audit-store";
 import { paginate } from "./catalog-store";
 import { problem, notFound, forbidden } from "./http";
@@ -46,7 +46,7 @@ export async function handleAdmin(
     const q = (params.get("q") ?? "").toLowerCase();
     return Response.json(
       paginate(
-        staff.filter((s) => [s.name, s.email, s.role].some((v) => v.toLowerCase().includes(q))),
+        staffDirectory().filter((s) => [s.name, s.email, s.role].some((v) => v.toLowerCase().includes(q))),
         params,
       ),
     );
@@ -55,11 +55,11 @@ export async function handleAdmin(
   if (!id && method === "POST") {
     const parsed = staffSchema.safeParse(input);
     if (!parsed.success) return invalid(parsed.error);
-    if (staff.some((s) => s.email === parsed.data.email))
+    if (staffDirectory().some((s) => s.email === parsed.data.email))
       return problem(409, "DUPLICATE_EMAIL", "Email already in use", { email: "duplicateValue" });
     return Response.json(addStaff(parsed.data), { status: 201 });
   }
-  const record = staff.find((s) => s.id === id);
+  const record = staffDirectory().find((s) => s.id === id);
   if (!record) return notFound();
   if (action === "reset-password" && method === "POST") {
     const value = z.string().min(8).safeParse(input?.password);
@@ -75,7 +75,7 @@ export async function handleAdmin(
   const conflict = staffConflict(
     record,
     user.email,
-    staff.filter((s) => s.active && s.role === "Owner").length,
+    staffDirectory().filter((s) => s.active && s.role === "Owner").length,
     next,
   );
   if (conflict) return problem(409, "CONFLICT", "Staff change forbidden", { role: conflict });

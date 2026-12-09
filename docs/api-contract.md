@@ -107,6 +107,8 @@ All endpoints use `{error:{code:string,message:string,fields?:Record<string,stri
 | 422 | INVALID_ACTION | Invalid order transition, payment action or review moderation payload |
 | 503 | SERVICE_UNAVAILABLE | Mock test fault or staged identity service unavailable |
 
+Hosted mock identity storage can also return HTTP 503 with `SESSION_STORE_UNAVAILABLE` for missing credentials or a failed store connection, or `SESSION_STORE_BUSY` if conflicting updates exhaust retries. These use the same error envelope.
+
 ## DTO definitions
 
 The following TypeScript declarations describe JSON shapes. Optional properties can be omitted. Order totals and purchased item names/prices are snapshots. Contact and image URL fields have the visibility and resolution rules above.
