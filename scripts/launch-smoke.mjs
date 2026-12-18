@@ -39,7 +39,7 @@ if (kind === "backend") {
       ["/en", "/en/shop", "/en/offers", "/en/cart", "/en/checkout", "/en/account", "/en/sign-in"];
     for (const path of paths) {
       await check("page " + path, async () => {
-        const response = await page.goto(base + path, { waitUntil: "networkidle" });
+        const response = await page.goto(base + path, { waitUntil: "domcontentloaded" });
         assert(response?.status() === 200, "Expected 200");
         const headers = response.headers();
         assert(headers["content-security-policy"] && headers["x-content-type-options"] === "nosniff", "Missing security headers");
@@ -51,15 +51,40 @@ if (kind === "backend") {
         }
       });
     }
-    await check("browser console", async () => assert(errors.length === 0, errors.slice(0, 3).join(" | ")));
+
     await check("API through proxy", async () => {
       const response = await context.request.get(base + (kind === "dashboard" ? "/api/admin/v1/auth/me" : "/api/store/v1/config"));
       assert(kind === "dashboard" ? [200, 401].includes(response.status()) : response.ok(), "Unexpected API status " + response.status());
     });
+    if (kind === "dashboard" && process.env.SMOKE_DASHBOARD_EMAIL && process.env.SMOKE_DASHBOARD_PASSWORD) {
+      await check("authenticated session cookie", async () => {
+        const response = await context.request.post(base + "/api/admin/v1/auth/login", {
+          headers: { Origin: base },
+          data: { email: process.env.SMOKE_DASHBOARD_EMAIL, password: process.env.SMOKE_DASHBOARD_PASSWORD }
+        });
+        assert(response.ok(), "Login failed");
+        const cookie = (await context.cookies()).find(c => c.name === "__Host-upping-staff");
+        assert(cookie && cookie.httpOnly && cookie.secure && cookie.sameSite === "Lax", "Unsafe or missing staff cookie");
+        for (const path of ["/orders", "/customers", "/settings", "/staff", "/audit-log", "/products"]) {
+          await check("authenticated page " + path, async () => {
+            const pageResponse = await page.goto(base + path, { waitUntil: "domcontentloaded" });
+            assert(pageResponse?.status() === 200, "Expected 200");
+            const h = pageResponse.headers();
+            assert(h["x-robots-tag"]?.includes("noindex") && h["content-security-policy"] &&
+              h["x-content-type-options"] === "nosniff" && h["x-frame-options"] === "DENY", "Missing security headers");
+          });
+        }
+        const me = await context.request.get(base + "/api/admin/v1/auth/me");
+        assert(me.ok(), "Session failed");
+        const logout = await context.request.post(base + "/api/admin/v1/auth/logout", { headers: { Origin: base }, data: {} });
+        assert(logout.ok(), "Logout failed");
+      });
+    } else if (kind === "dashboard") console.log("SKIP authenticated cookie check (no smoke credentials)");
     for (const cookie of await context.cookies()) {
       if (cookie.name.includes("upping-staff") || cookie.name.includes("upping-customer"))
         await check("session cookie flags", async () => assert(cookie.httpOnly && cookie.secure && cookie.sameSite === "Lax", "Unsafe cookie"));
     }
+    await check("browser console", async () => assert(errors.length === 0, errors.slice(0, 3).join(" | ")));
     await context.close();
   } finally { await browser.close(); }
 }
@@ -73,3 +98,4 @@ if (args["test-order"]) {
 }
 console.log(JSON.stringify({ kind, base, passed, failed }));
 process.exitCode = failed ? 1 : 0;
+

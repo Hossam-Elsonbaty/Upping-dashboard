@@ -28,6 +28,7 @@ Configure these values in the dashboard deployment. Public values are embedded a
 | PLAYWRIGHT_CHANNEL | Browser tests and smoke | Optional | chrome | — |
 | PLAYWRIGHT_USE_BUILD | Mock browser tests | Optional | 1 | — |
 | SMOKE_BASE_URL | Smoke runner | Optional with --base-url | https://dashboard.example.com | Dashboard origin |
+| SMOKE_DASHBOARD_EMAIL / SMOKE_DASHBOARD_PASSWORD | Authenticated smoke | Test only | example-placeholder | Dedicated backend staff account |
 | SMOKE_LOCAL_TLS | Local smoke browser | Local only | 1 | — |
 | SMOKE_CUSTOMER_EMAIL / SMOKE_CUSTOMER_PASSWORD | Opt-in store smoke | Test only | smoke@example.com / example-placeholder | Dedicated store account |
 | SMOKE_DASHBOARD_URL / SMOKE_OWNER_EMAIL / SMOKE_OWNER_PASSWORD | Opt-in store smoke | Test only | https://dashboard.example.com / owner@example.com / example-placeholder | Dashboard |
@@ -35,4 +36,5 @@ Configure these values in the dashboard deployment. Public values are embedded a
 
 The dashboard must be hosted on its own HTTPS origin. Set the backend dashboard origin to exactly that origin and configure the Cloudflare widget for its hostname. Keep the proxy secret server-side and use at least 32 random characters. Do not set test credentials on the production deployment.
 
-Run `npm run smoke -- --base-url=https://dashboard.example.com --kind=dashboard` with Playwright Chromium installed. The browser checks public login and reset pages and the same-origin API. Session cookie flags are checked when present. Use an authenticated browser test to verify a real session separately.
+Run `npm run smoke -- --base-url=https://dashboard.example.com --kind=dashboard` with Playwright Chromium installed. The browser checks public login and reset pages and the same-origin API. Session cookie flags are checked when present. Set SMOKE_DASHBOARD_EMAIL and SMOKE_DASHBOARD_PASSWORD to also verify authenticated pages and session cookies. Without these values the authenticated checks are skipped.
+
