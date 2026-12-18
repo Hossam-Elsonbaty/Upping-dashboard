@@ -1,6 +1,9 @@
+import { guardProductionFlags } from "./launch-guards.mjs";
 import { validateLaunchEnvironment } from "./src/lib/launch-env";
 import type { NextConfig } from "next";
 import { realAreas } from "./src/lib/api-routing";
+
+guardProductionFlags();
 
 const config: NextConfig = {
   poweredByHeader: false,
