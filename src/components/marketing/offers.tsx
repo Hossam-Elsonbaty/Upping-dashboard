@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, CalendarDays, Check, Percent, Plus, Tags, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { endOffer, getOffer, listOffers, listOfferTargets, previewOffer, saveOffer } from "@/lib/api/offers";
-import type { ApiError } from "@/lib/api/client";
-import type { DiscountKind, Offer, OfferInput, OfferTarget, TargetKind, TargetOption } from "@/lib/api/marketing-types";
+import type { ApiError, Page } from "@/lib/api/client";
+import type { DiscountKind, Offer, OfferInput, OfferPreviewRow, OfferTarget, TargetKind, TargetOption } from "@/lib/api/marketing-types";
 import { formatCurrency } from "@/lib/i18n";
 import { offerBasicsSchema, offerDatesSchema, offerSchema, offerTargetsSchema } from "@/lib/marketing-validation";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
@@ -131,14 +131,17 @@ function Targets({ selected, toggle, error }: { selected: OfferTarget[]; toggle:
   </div>;
 }
 
-function Preview({ input, ready }: { input: OfferInput; ready: (valid: boolean) => void }) {
+function Preview({ input, ready, onInvalid }: { input: OfferInput; ready: (valid: boolean) => void; onInvalid: (error: ApiError) => void }) {
   const { locale, t } = useLanguage();
   const [page, setPage] = useState(1);
-  const result = useQuery({ queryKey: ["offers", "preview", input, page], queryFn: () => previewOffer(input, page) });
+  const result = useQuery<Page<OfferPreviewRow>, ApiError>({ staleTime: 0, queryKey: ["offers", "preview", input, page], queryFn: () => previewOffer(input, page) });
   useEffect(() => {
-    ready(result.isSuccess);
+    if (result.error?.status === 422) onInvalid(result.error);
+  }, [result.error, onInvalid]);
+  useEffect(() => {
+    ready(result.isSuccess && !result.isFetching);
     return () => ready(false);
-  }, [result.isSuccess, ready]);
+  }, [result.isSuccess, result.isFetching, ready]);
   return <DataTable compact caption={t("previewPrices")} rows={result.data?.items ?? []} rowKey={(row) => row.variantId} loading={result.isPending} error={result.isError}
     retry={() => void result.refetch()} emptyAction={<p className="text-sm">{t("noPriceChanges")}</p>}
     pagination={result.data && { ...result.data, change: setPage }}
@@ -167,6 +170,16 @@ function Wizard({ current }: { current?: Offer }) {
   useEffect(() => () => { dispatch(draftClosed(key)); }, [dispatch, key]);
   useFormGuard(draft.key === key && draft.edited);
 
+  const onInvalid = useCallback((error: ApiError) => {
+    const fields = error.fields ?? {};
+    const first = Object.keys(fields)[0];
+    if (first) {
+      setErrors(fields);
+      dispatch(draftStepChanged(first === "targets" ? 1 : first === "startsAt" || first === "endsAt" ? 2 : 0));
+    }
+    notify(t(error.status === 409 ? "endedOffer" : apiMessage(error)));
+  }, [dispatch, notify, t]);
+
   const save = useMutation({
     mutationFn: (input: OfferInput) => saveOffer(input, current?.id),
     onSuccess: () => {
@@ -177,10 +190,7 @@ function Wizard({ current }: { current?: Offer }) {
       notify(t("saved"));
       router.push("/offers");
     },
-    onError: (error: ApiError) => {
-      setErrors(error.fields ?? {});
-      notify(t(apiMessage(error)));
-    },
+    onError: onInvalid,
   });
 
   if (draft.key !== key) return <div className={panelStyles}><LoadingState /></div>;
@@ -225,7 +235,7 @@ function Wizard({ current }: { current?: Offer }) {
           <DateInput value={input.startsAt} onChange={(value) => change({ startsAt: value ?? "" })} label={t("startsAt")} required error={dateError("startsAt")} />
           <DateInput value={input.endsAt} onChange={(value) => change({ endsAt: value ?? "" })} label={t("endsAt")} required error={dateError("endsAt")} />
         </div>}
-        {step === 3 && <Preview input={input} ready={setPreviewReady} />}
+        {step === 3 && <Preview onInvalid={onInvalid} input={input} ready={setPreviewReady} />}
       </div>
       <div className="flex flex-wrap justify-between gap-2 border-t border-border p-3 sm:p-4">
         <button type="button" className={secondaryButton} onClick={() => guardAction(() => { dispatch(draftClosed(key)); router.push("/offers"); })}>{t("cancel")}</button>

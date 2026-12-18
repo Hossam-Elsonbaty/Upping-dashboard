@@ -30,7 +30,6 @@ export const staffSchema = z.object({
   name: z.string().trim().min(1),
   email: z.email().toLowerCase(),
   role: z.enum(roles),
-  password: z.string().min(8),
 });
 export function staffConflict(
   target: StaffRecord,

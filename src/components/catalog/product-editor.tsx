@@ -8,7 +8,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FormProvider, useForm, type FieldErrors } from "react-hook-form";
-import { createProduct, getProduct, updateProduct } from "@/lib/api/products";
+import { createProduct, getProduct, getStoreProduct, liveProducts, updateProduct } from "@/lib/api/products";
 import type { ProductDetail, ProductInput } from "@/lib/api/catalog-types";
 import type { ApiError } from "@/lib/api/client";
 import { productSchema } from "@/lib/catalog-validation";
@@ -49,9 +49,19 @@ function ProductEditor({ product }: { product?: ProductDetail }) {
   const client = useQueryClient();
   const notify = useToast();
   const { setDirty } = useNavigationGuard();
-  const { categories, brands } = useTaxonomies();
+  const { categories, brands } = useTaxonomies(canEdit);
   const [active, setActive] = useState<Tab>(canEdit ? "general" : "stock");
-  const [rowVersion, setRowVersion] = useState(product?.rowVersion ?? "");
+  const [baseline, setBaseline] = useState(product);
+  // Stock writes advance the version without changing the editable fields.
+  // Never adopt a newer version over a concurrent catalog edit.
+  const rowVersion = product && JSON.stringify(initialProduct(product)) === JSON.stringify(initialProduct(baseline))
+    ? product.rowVersion : baseline?.rowVersion ?? "";
+  const prices = useQuery({
+    queryKey: ["products", "store", product?.slug, product?.rowVersion],
+    queryFn: () => getStoreProduct(product!.slug),
+    enabled: liveProducts && active === "variants" && !!product?.isActive && !product.archivedAt,
+    staleTime: 0,
+  });
   const form = useForm<ProductInput>({
     defaultValues: initialProduct(product),
     resolver: zodResolver(productSchema),
@@ -66,7 +76,7 @@ function ProductEditor({ product }: { product?: ProductDetail }) {
   const mutation = useMutation({
     mutationFn: (input: ProductInput) => product ? updateProduct(product.id, input, rowVersion) : createProduct(input),
     onSuccess: (saved) => {
-      setRowVersion(saved.rowVersion);
+      setBaseline(saved);
       form.reset(initialProduct(saved));
       setDirty(false);
       void client.invalidateQueries({ queryKey: ["products"] });
@@ -83,7 +93,7 @@ function ProductEditor({ product }: { product?: ProductDetail }) {
       const editable = fields.filter(([field]) => field !== "rowVersion");
       for (const [field, message] of editable) form.setError(field as ProductField, { message });
       if (editable[0]) setActive(tabForField(editable[0][0]));
-      notify(t(apiMessage(error)));
+      notify(t(error.status === 409 ? "staleProduct" : apiMessage(error)));
     },
   });
 
@@ -120,7 +130,7 @@ function ProductEditor({ product }: { product?: ProductDetail }) {
             </div>
             {id === "stock" ? <StockPanel product={product} canAdjust={canAdjust} /> : <fieldset disabled={!canEdit} className="min-w-0">
               {id === "general" && <GeneralPanel categories={categories.data ?? []} brands={brands.data ?? []} edit={!!product} archived={!!product?.archivedAt} />}
-              {id === "variants" && <VariantsPanel />}
+              {id === "variants" && <VariantsPanel prices={prices.data?.id === product?.id ? prices.data?.variants : undefined} unavailable={prices.isError} />}
               {id === "images" && <ImagesPanel />}
               {id === "ingredients" && <IngredientsPanel />}
               {id === "seo" && <SeoPanel />}

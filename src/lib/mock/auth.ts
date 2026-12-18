@@ -21,6 +21,7 @@ export function newIdentity() {
   }));
   return {
     staff,
+    resets: {} as Record<string, { expires: number; remaining: number }>,
     sessions: {} as Record<string, { email: string; expiresAt: number }>,
     passwords: {} as Record<string, { salt: string; hash: string }>,
   };
@@ -46,15 +47,28 @@ function matches(email: string, password: unknown) {
     ? timingSafeEqual(scryptSync(password, stored.salt, 32), Buffer.from(stored.hash, "hex"))
     : password === "Upping123!";
 }
-export function addStaff({ password, ...input }: StaffInput) {
+export function addStaff(input: StaffInput) {
   const record = { ...input, id: randomUUID(), active: true };
   staffDirectory().push(record);
-  setPassword(record.email, password);
+  setPassword(record.email, randomUUID());
+  queueReset(record.email);
   return record;
 }
 export function revokeSessions(email: string) {
   const sessions = state().sessions;
   for (const [key, session] of Object.entries(sessions)) if (session.email === email) delete sessions[key];
+}
+export function queueReset(email: string) {
+  (state().resets ??= {})[email] = { expires: Date.now() + 300000, remaining: 5 };
+  revokeSessions(email);
+}
+export function finishReset(email: string, code: string, password: string) {
+  const reset = state().resets?.[email];
+  if (!reset || reset.expires < Date.now() || reset.remaining-- <= 0 || code !== "123456"
+    || typeof password !== "string" || password.length < 8 || !staffDirectory().some(s => s.active && s.email === email)) return false;
+  delete state().resets[email];
+  resetPassword(email, password);
+  return true;
 }
 export function resetPassword(email: string, password: string) {
   setPassword(email, password);

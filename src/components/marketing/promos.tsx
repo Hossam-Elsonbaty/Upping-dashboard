@@ -35,7 +35,7 @@ function PromoForm({ current, close }: { current?: Promo; close: () => void }) {
     mutationFn: (input: PromoInput) => savePromo(input, current?.id),
     onSuccess: () => { void client.invalidateQueries({ queryKey: ["promo-codes"] }); notify(t("saved")); close(); },
     onError: (error: ApiError) => {
-      for (const field of ["code", "usageLimit", "perUserLimit"] as const) {
+      for (const field of ["code", ...numericFields, "description.en", "description.ar", "startsAt", "endsAt"] as const) {
         if (error.fields?.[field]) form.setError(field, { message: error.fields[field] });
       }
       notify(t(apiMessage(error)));
@@ -82,7 +82,7 @@ function UsageDialog({ promo, close }: { promo: Promo; close: () => void }) {
       pagination={usage.data && { ...usage.data, change: setPage }} columns={[
         { id: "order", heading: t("order"), cell: (item) => <bdi>{item.orderNumber}</bdi> },
         { id: "date", heading: t("date"), cell: (item) => formatDate(item.placedAt, locale) },
-        { id: "discount", heading: t("discountValue"), cell: (item) => <bdi className="whitespace-nowrap">{formatCurrency(item.discount, locale)}</bdi> },
+        { id: "discount", heading: t("discountValue"), cell: (item) => <bdi className="whitespace-nowrap">{formatCurrency(item.discount, locale, 2)}</bdi> },
       ]} />
   </Dialog>;
 }

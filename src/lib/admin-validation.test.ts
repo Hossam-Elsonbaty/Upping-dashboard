@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { staffConflict, settingsSchema } from "./admin-validation";
+import { staffSchema, staffConflict, settingsSchema } from "./admin-validation";
 import { realAreas } from "./api-routing";
 import { settings } from "./mock/settings";
 const owner = { id: "1", name: "Owner", email: "a@example.test", role: "Owner" as const, active: true };
@@ -21,4 +21,8 @@ it("routes dependent identity and staff operations together", () => {
   expect(realAreas("settings")).toEqual(["settings", "cache", "auth", "staff"]);
   expect(realAreas("")).toEqual([]);
   expect(() => realAreas("unknown")).toThrow();
+});
+
+it("accepts staff creation without a password", () => {
+  expect(staffSchema.parse({name:"Operator",email:"operator@example.test",role:"Warehouse"})).toEqual({name:"Operator",email:"operator@example.test",role:"Warehouse"});
 });

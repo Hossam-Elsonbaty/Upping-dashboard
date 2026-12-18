@@ -26,8 +26,8 @@ function AdjustmentDialog({ variant, close }: { variant: Variant; close: () => v
   });
   const mutation = useMutation({
     mutationFn: adjustStock,
-    onSuccess: () => {
-      void client.invalidateQueries({ queryKey: ["products"] });
+    onSuccess: async () => {
+      await client.invalidateQueries({ queryKey: ["products"] });
       void client.invalidateQueries({ queryKey: ["inventory"] });
       void client.invalidateQueries({ queryKey: ["dashboard"] });
       notify(t("stockSaved"));

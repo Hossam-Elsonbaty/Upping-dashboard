@@ -1,8 +1,11 @@
+import type { components } from "../admin.generated";
 import { api, type Bilingual } from "./client";
 
 export type OrderStatus = "placed" | "shipped" | "out_for_delivery" | "delivered" | "cancelled" | "refunded";
 
 export interface DashboardSummary {
+  salesByChannel: Record<string, number>;
+  ordersByStatus: Record<string, number>;
   salesToday: number;
   ordersToday: number;
   awaitingAction: number;
@@ -15,5 +18,5 @@ export interface DashboardSummary {
 }
 
 export async function getDashboardSummary(): Promise<DashboardSummary> {
-  return (await api.get<DashboardSummary>("/dashboard/summary")).data;
+  return (await api.get<DashboardSummary & components["schemas"]["DashboardSummary"]>("/dashboard/summary")).data;
 }

@@ -4,6 +4,8 @@ import { ArrowDown, ArrowUp, ImagePlus, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useFieldArray, useFormContext, useWatch } from "react-hook-form";
 import { skinTypes, type ProductInput, type TaxonomyRow } from "@/lib/api/catalog-types";
+import { formatCurrency } from "@/lib/i18n";
+import type { StoreProductPrices } from "@/lib/api/products";
 import { slugify } from "@/lib/catalog-validation";
 import { useLanguage } from "../providers";
 import { EmptyState, fieldStyles, FormField, iconButton, panelStyles, secondaryButton } from "../ui";
@@ -54,8 +56,8 @@ function ProductStatus({ archived }: { archived: boolean }) {
   </div>;
 }
 
-export function VariantsPanel() {
-  const { t } = useLanguage();
+export function VariantsPanel({ prices, unavailable }: { prices?: StoreProductPrices["variants"]; unavailable: boolean }) {
+  const { locale, t } = useLanguage();
   const form = useFormContext<ProductInput>();
   const { fields, append, remove } = useFieldArray({ control: form.control, name: "variants" });
   const current = useWatch({ control: form.control, name: "variants" });
@@ -75,6 +77,7 @@ export function VariantsPanel() {
   }
 
   return <div className="grid gap-4">
+    {unavailable && <p role="status" className="text-sm text-muted">{t("storePriceUnavailable")}</p>}
     {fields.length === 1 && <p className="rounded-lg bg-blush-light p-3 text-sm text-muted">{t("oneVariantHint")}</p>}
     {(form.formState.errors.variants?.root?.message || form.formState.errors.variants?.message) && <p className="text-sm text-danger" role="alert">{t(messageKey(form.formState.errors.variants.root?.message || form.formState.errors.variants.message, "checkForm"))}</p>}
     {fields.map((field, index) => <section key={field.id} aria-label={t("variant") + " " + (index + 1)} className={panelStyles + " grid gap-4 bg-cream/50 p-3 sm:p-4"}>
@@ -88,6 +91,10 @@ export function VariantsPanel() {
           <button className={iconButton + " text-danger"} type="button" disabled={fields.length <= 1} onClick={() => removeVariant(index)} aria-label={t("removeVariant") + " " + (index + 1)}><Trash2 size={17} /></button>
         </div>
       </div>
+      {prices?.filter((item) => item.id === current[index]?.id).map((item) =>
+        <p key={item.id} className="rounded-lg bg-blush-light px-3 py-2 text-sm text-primary">
+          {t("storePrice")} <bdi className="ms-2 font-bold">{formatCurrency(item.price, locale, 2)}</bdi>
+        </p>)}
       <PairField name={`variants.${index}.label`} label="variantLabel" required />
       <div className="grid gap-4 sm:grid-cols-2">
         <ProductText name={`variants.${index}.sku`} label="sku" required />
@@ -133,6 +140,7 @@ export function ImagesPanel() {
     {rows.fields.map((image, index) => {
       const label = t("image") + " " + (index + 1);
       return <section key={image.id} className={panelStyles + " grid min-w-0 gap-3 p-3 sm:p-4"}>
+        {form.formState.errors.images?.[index]?.mediaId && <p role="alert" className="text-sm text-danger">{t("missingMedia")}</p>}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-3">
             <CatalogImage src={image.thumbnailUrl} alt={images[index]?.alt[locale]} className="size-16 rounded-lg" sizes="64px" />

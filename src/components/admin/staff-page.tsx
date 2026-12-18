@@ -7,6 +7,7 @@ import {
   createStaff,
   changeStaffRole,
   deactivateStaff,
+  reactivateStaff,
   resetStaffPassword,
   getPermissionMatrix,
 } from "@/lib/api/staff";
@@ -18,7 +19,7 @@ import { CatalogHeading, PageControls, SearchBox, useListUrl } from "../catalog/
 import { useLanguage, useToast } from "../providers";
 import { Dialog, ErrorState, LoadingState, fieldStyles, primaryButton, secondaryButton } from "../ui";
 import { card, row, Section } from "../sales/shared";
-type Mode = "createStaffLabel" | "changeRole" | "resetStaffPasswordLabel" | "deactivateStaffLabel";
+type Mode = "reactivateStaffLabel" | "createStaffLabel" | "changeRole" | "resetStaffPasswordLabel" | "deactivateStaffLabel";
 type Edit = { mode: Mode; person?: StaffRecord };
 function StaffDialog({ edit, close }: { edit: Edit; close: () => void }) {
   const { t } = useLanguage(),
@@ -33,19 +34,20 @@ function StaffDialog({ edit, close }: { edit: Edit; close: () => void }) {
           email: val("email"),
           name: val("name"),
           role: val("role") as Role,
-          password: val("password"),
         });
       if (mode === "changeRole") return changeStaffRole(person!.id, val("role") as Role);
       if (mode === "deactivateStaffLabel") return deactivateStaff(person!.id);
-      return resetStaffPassword(person!.id, val("password")).then(() => person!);
+      if (mode === "reactivateStaffLabel") return reactivateStaff(person!.id);
+      return resetStaffPassword(person!.id).then(() => person!);
     },
     onSuccess: async () => {
       await client.invalidateQueries({ queryKey: ["staff"] });
-      notify(t("saved"));
+      notify(t(mode === "createStaffLabel" ? "staffCreatedEmail" : mode === "resetStaffPasswordLabel" ? "sentReset" : "saved"));
       close();
     },
   });
-  const error = (save.error as ApiError | null)?.fields;
+  const failure = save.error as ApiError | null;
+  const error = failure?.fields;
   return (
     <Dialog
       open
@@ -66,7 +68,8 @@ function StaffDialog({ edit, close }: { edit: Edit; close: () => void }) {
           (["name", "email"] as const).map((k) => (
             <label className="grid gap-1" key={k}>
               {t(k)}
-              <input name={k} type={k === "email" ? "email" : "text"} required className={fieldStyles} />
+              {error?.[k] && <span className="text-danger">{t(error[k] === "duplicateValue" ? "duplicateValue" : "checkForm")}</span>}
+              <input aria-invalid={Boolean(error?.[k])} name={k} type={k === "email" ? "email" : "text"} required className={fieldStyles} />
             </label>
           ))}
         {(mode === "createStaffLabel" || mode === "changeRole") && (
@@ -81,23 +84,12 @@ function StaffDialog({ edit, close }: { edit: Edit; close: () => void }) {
             </select>
           </label>
         )}
-        {(mode === "createStaffLabel" || mode === "resetStaffPasswordLabel") && (
-          <label className="grid gap-1">
-            {t("newPassword")}
-            <input
-              name="password"
-              required
-              type="password"
-              minLength={8}
-              autoComplete="new-password"
-              className={fieldStyles}
-            />
-          </label>
-        )}
+        
+        {mode === "resetStaffPasswordLabel" && <p>{person?.email} · {t("resetConfirm")}</p>}
         {save.isError && (
           <p role="alert">
             {t(
-              error?.role === "ownAccount"
+              failure?.status === 429 ? "rateLimited" : error?.role === "ownAccount"
                 ? "ownAccount"
                 : error?.role === "lastOwner"
                   ? "lastOwner"
@@ -148,12 +140,12 @@ export function StaffPage() {
                 <p>{person.email}</p>
               </div>
               <div className={row}>
-                {(["changeRole", "deactivateStaffLabel", "resetStaffPasswordLabel"] as const).map((mode) => (
+                {(person.active ? ["changeRole", "deactivateStaffLabel", "resetStaffPasswordLabel"] as const : ["reactivateStaffLabel"] as const).map((mode) => (
                   <button
                     key={mode}
                     className={secondaryButton}
                     disabled={
-                      !person.active || (person.email === user.email && mode !== "resetStaffPasswordLabel")
+                      (person.email === user.email && mode !== "resetStaffPasswordLabel")
                     }
                     onClick={() => setEdit({ person, mode })}
                   >

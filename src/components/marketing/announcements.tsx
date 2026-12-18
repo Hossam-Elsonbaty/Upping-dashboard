@@ -27,7 +27,12 @@ function AnnouncementForm({ current, close }: { current?: Announcement; close: (
   const save = useMutation({
     mutationFn: (input: AnnouncementInput) => saveAnnouncement(input, current?.id),
     onSuccess: () => { void client.invalidateQueries({ queryKey: ["announcements"] }); notify(t("saved")); close(); },
-    onError: (error: ApiError) => notify(t(apiMessage(error))),
+    onError: (error: ApiError) => {
+      for (const field of ["text.en", "text.ar", "link", "startsAt", "endsAt"] as const) {
+        if (error.fields?.[field]) form.setError(field, { message: error.fields[field] });
+      }
+      notify(t(apiMessage(error)));
+    },
   });
   const requestClose = () => {
     if (save.isPending) return;

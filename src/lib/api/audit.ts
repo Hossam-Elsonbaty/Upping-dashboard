@@ -1,3 +1,4 @@
+import type { components } from "../admin.generated";
 import { api, type Page } from "./client";
 export interface AuditEntry {
   id: string;
@@ -19,6 +20,6 @@ export interface AuditFilters {
   from?: string;
   to?: string;
 }
-export async function listAudit(params: AuditFilters) {
-  return (await api.get<Page<AuditEntry>>("/audit", { params })).data;
+export async function listAudit(params: AuditFilters): Promise<Page<AuditEntry>> {
+  return (await api.get<components["schemas"]["PagedOfAuditRow"]>("/audit", { params })).data;
 }

@@ -8,6 +8,7 @@ import { useAuth, RequirePermission } from "@/components/auth-provider";
 import { useLanguage } from "@/components/providers";
 import { ErrorState, LoadingState, panelStyles } from "@/components/ui";
 import { getDashboardSummary, type DashboardSummary } from "@/lib/api/dashboard";
+import { statuses } from "@/lib/sales";
 import { hasPermission } from "@/lib/permissions";
 import { formatCurrency, formatDate } from "@/lib/i18n";
 import { AlertTriangle, CalendarDays, CircleDollarSign, ClipboardList, Clock3, Star } from "lucide-react";
@@ -65,6 +66,14 @@ function Home() {
           <bdi className="text-xl font-bold tracking-tight sm:text-2xl">{value}</bdi>
         </article>)}
       </section>
+      {canSeeSales && <dl className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        {(["online", "pos"] as const).map(channel => (
+          <div key={channel} className="flex gap-2">
+            <dt className="text-muted">{t("salesToday")} · {t(channel)}</dt>
+            <dd className="font-semibold"><bdi>{formatCurrency(data.salesByChannel[channel] ?? 0, locale, 2)}</bdi></dd>
+          </div>
+        ))}
+      </dl>}
       {canSeeSales && <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
         <section className={panelStyles + " min-w-0 p-4 sm:p-5"}>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-bold">{t("salesTrend")}</h2><span className="rounded-md bg-blush-light px-2.5 py-1 text-sm font-semibold text-primary">{t("last14Days")}</span></div>
@@ -90,7 +99,13 @@ function Home() {
           </li>)}</ol>
         </section>
       </div>}
-      {canSeeOrders && <section className="grid min-w-0 gap-3"><h2 className="text-lg font-bold">{t("latestOrders")}</h2><DataTable caption={t("latestOrders")} columns={orders} rows={data.latestOrders} rowKey={(order) => order.orderNumber} /></section>}
+      {canSeeOrders && <section className="grid min-w-0 gap-3"><div className="flex flex-wrap gap-2">
+        {statuses.map(status => <Link key={status} href={"/orders?status=" + status}
+          className={"rounded-lg px-3 py-2 text-sm font-semibold " + statusStyles[status]}>
+          {t(status)} · {data.ordersByStatus[status] ?? 0}
+        </Link>)}
+      </div>
+      <h2 className="text-lg font-bold">{t("latestOrders")}</h2><DataTable caption={t("latestOrders")} columns={orders} rows={data.latestOrders} rowKey={(order) => order.orderNumber} /></section>}
       {canSeeStock && <section className="grid min-w-0 gap-3"><h2 className="text-lg font-bold">{t("lowStock")}</h2><DataTable caption={t("lowStock")} rows={data.lowStock} rowKey={(product) => product.id} columns={[
         { id: "product", heading: t("product"), cell: (product) => product.name[locale] },
         { id: "stock", heading: t("lowStock"), cell: (product) => product.onHand },

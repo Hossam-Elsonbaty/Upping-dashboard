@@ -53,7 +53,7 @@ export function Customers() {
                   {t("spent")} · {formatCurrency(c.totalSpent, locale, 2)}
                 </p>
                 <small>
-                  {t("lastOrder")} · {formatDate(c.lastOrder, locale)}
+                  {t("lastOrder")} · {c.lastOrder ? formatDate(c.lastOrder, locale) : "—"}
                 </small>
               </div>
             </div>
@@ -166,7 +166,7 @@ export function Reviews() {
               <p>
                 {r.authorName} · {r.rating}/5 {r.verifiedBuyer && " · " + t("verifiedBuyer")}
               </p>
-              <p>{r.body[locale]}</p>
+              <p dir="auto">{r.body[locale] || r.body.en || r.body.ar}</p>
               <div className={row}>{buttons([r.id])}</div>
             </article>
           ))}

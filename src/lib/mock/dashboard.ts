@@ -1,4 +1,5 @@
 import type { DashboardSummary } from "@/lib/api/dashboard";
+import { statuses } from "../sales";
 import { sales } from "./sales-store";
 import type { StaffUser } from "@/lib/permissions";
 import { hasPermission } from "@/lib/permissions";
@@ -48,6 +49,11 @@ export function mockDashboard(user: StaffUser): DashboardSummary {
     .sort((a, b) => b.unitsSold - a.unitsSold || a.id.localeCompare(b.id))
     .slice(0, 5);
   return {
+    salesByChannel: canSeeSales ? Object.fromEntries(["online", "pos"].map(channel => [
+      channel, today.filter(o => o.channel === channel && o.paymentStatus === "collected" && o.status !== "cancelled")
+        .reduce((n,o) => n + Math.round(o.total * 100), 0) / 100,
+    ])) : {},
+    ordersByStatus: Object.fromEntries(statuses.map(status => [status, canSeeOrders ? orders.filter(o => o.status === status).length : 0])),
     salesToday: canSeeSales ? series[13].sales : 0,
     ordersToday: canSeeOrders ? today.length : 0,
     awaitingAction: canSeeOrders ? orders.filter((order) => order.status === "placed").length : 0,

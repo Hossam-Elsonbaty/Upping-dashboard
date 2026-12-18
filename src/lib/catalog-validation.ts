@@ -4,15 +4,15 @@ import { skinTypes } from "./api/catalog-types";
 const nonEmpty = z.string().trim().min(1, "required");
 export const bilingualSchema = z.object({ en: z.string(), ar: z.string() });
 const requiredBilingual = z.object({ en: nonEmpty, ar: nonEmpty });
-const slug = nonEmpty.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "invalidSlug");
+const slug = nonEmpty.max(150, "valueLimit").regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "invalidSlug");
 const money = z.number().gt(0, "positive").multipleOf(0.01, "moneyPrecision");
 const timestamp = z.iso.datetime({ offset: true }).nullable();
 
 const variantSchema = z.object({
   id: z.string().optional(),
   label: requiredBilingual,
-  sku: nonEmpty,
-  barcode: z.string().trim(),
+  sku: nonEmpty.max(100, "valueLimit"),
+  barcode: z.string().trim().max(100, "valueLimit"),
   price: money,
   compareAtPrice: money.nullable(),
   salePrice: money.nullable(),
@@ -41,7 +41,7 @@ export const productSchema = z.object({
   categoryId: nonEmpty,
   brandId: nonEmpty,
   skinTypes: z.array(z.enum(skinTypes)),
-  maxPerOrder: z.number().int("wholeNumber").min(1, "positive"),
+  maxPerOrder: z.number().int("wholeNumber").min(1, "positive").max(1000, "valueLimit"),
   isActive: z.boolean(),
   variants: z.array(variantSchema).min(1, "oneVariant"),
   images: z.array(z.object({ mediaId: nonEmpty, url: nonEmpty, thumbnailUrl: nonEmpty, alt: bilingualSchema, sortOrder: z.number().int() })),
@@ -70,7 +70,7 @@ export const taxonomySchema = z.object({
 export const adjustmentSchema = z.object({
   variantId: nonEmpty,
   qtyDelta: z.number().int("wholeNumber").refine((value) => value !== 0, "nonZero"),
-  reason: nonEmpty,
+  reason: nonEmpty.max(500, "valueLimit"),
 });
 
 export const bulkSchema = z.discriminatedUnion("action", [

@@ -1,3 +1,4 @@
+import type { components } from "../admin.generated";
 import { api, type Bilingual } from "./client";
 export interface StoreIdentity {
   storeName: Bilingual;
@@ -17,7 +18,7 @@ export interface StoreSettings extends StoreIdentity {
   facebook: string;
 }
 export async function getSettings() {
-  return (await api.get<StoreSettings>("/settings")).data;
+  return (await api.get<components["schemas"]["SettingsForm"]>("/settings")).data;
 }
 export async function getStoreIdentity() {
   return (await api.get<StoreIdentity>("/settings/identity")).data;

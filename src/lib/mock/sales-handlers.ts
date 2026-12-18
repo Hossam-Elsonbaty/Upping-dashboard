@@ -1,3 +1,4 @@
+import { settings } from "./settings";
 import type { NextRequest } from "next/server";
 import { hasPermission, type StaffUser } from "@/lib/permissions";
 import { csv, nextStatuses, statuses } from "@/lib/sales";
@@ -24,6 +25,10 @@ async function orders(request: NextRequest, user: StaffUser, id?: string, action
     if (id === "new-count") return json({ count: sales.orders.filter((o) => o.status === "placed").length });
     if (id && id !== "export") {
       const order = sales.orders.find((o) => o.orderNumber === id);
+      if (order && action === "invoice") {
+        const { storeName, contactEmail, contactPhone, address } = settings.values;
+        return json({ order, store: {storeName, contactEmail, contactPhone, address} });
+      }
       return order ? json(order) : notFound();
     }
     const q = (params.get("q") ?? "").toLowerCase();
@@ -83,6 +88,7 @@ async function orders(request: NextRequest, user: StaffUser, id?: string, action
       Object.assign(order, { carrier, trackingNumber, trackingUrl: trackingUrl || "" });
     }
     if (status === "cancelled" && (!note?.trim() || !restoreStock(order, note, user.name))) return invalid();
+    if (status === "refunded" && (body as StatusChange).restock && !restoreStock(order, note || status, user.name)) return invalid();
     order.status = status;
     order.history.push({ status, by: user.name, at: new Date().toISOString(), note: note ?? "" });
     if (status === "delivered" && order.paymentMethod === "cod") order.paymentStatus = "collected";

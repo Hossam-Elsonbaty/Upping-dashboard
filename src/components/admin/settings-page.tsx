@@ -1,5 +1,6 @@
 "use client";
-import { useForm } from "react-hook-form";
+import type { ApiError } from "@/lib/api/client";
+import { useForm, type FieldPath } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { getSettings, saveSettings, refreshStorefront, type StoreSettings } from "@/lib/api/settings";
@@ -30,7 +31,13 @@ function SettingsForm({ initial }: { initial: StoreSettings }) {
       await client.invalidateQueries({ queryKey: ["settings", "identity"] });
       notify(t("saved"));
     },
-    onError: () => notify(t("requestError")),
+    onError: (error: ApiError) => {
+      for (const field of Object.keys(error.fields ?? {})) {
+        const paths = ["storeName", "address"].includes(field) ? [field + ".en", field + ".ar"] : [field];
+        for (const path of paths) form.setError(path as FieldPath<StoreSettings>, {type:"server"});
+      }
+      notify(t(error.status === 422 ? "checkForm" : "requestError"));
+    },
   });
   const refresh = useMutation({
     mutationFn: refreshStorefront,

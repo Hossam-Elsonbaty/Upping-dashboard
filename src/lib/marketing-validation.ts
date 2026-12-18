@@ -64,7 +64,7 @@ export const offerSchema = z.object({
 });
 
 export const promoSchema = z.object({
-  ...schedule, code: required.toUpperCase().regex(/^[A-Z0-9][A-Z0-9_-]*$/, "invalidPromoCode"),
+  ...schedule, code: required.max(64, "valueLimit").toUpperCase().regex(/^[A-Z0-9][A-Z0-9_-]*$/, "invalidPromoCode"),
   description: bilingualSchema, type, value: positive, minSubtotal: nonNegative.nullable(),
   maxDiscount: positive.nullable(), usageLimit: limit, perUserLimit: limit,
 }).superRefine((input, context) => {

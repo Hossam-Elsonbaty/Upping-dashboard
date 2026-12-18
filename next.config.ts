@@ -1,25 +1,30 @@
 import { guardProductionFlags } from "./launch-guards.mjs";
 import { validateLaunchEnvironment } from "./src/lib/launch-env";
 import type { NextConfig } from "next";
-import { realAreas } from "./src/lib/api-routing";
+import { mediaOrigin, backendOrigin, liveAreas, mocksFromGroups } from "./src/lib/api-routing";
+
+const groups = process.env.ADMIN_REAL_GROUPS?.trim();
+const legacyMocks = groups && process.env.NEXT_PUBLIC_MOCK_AREAS === undefined
+  ? mocksFromGroups(groups) : undefined;
 
 guardProductionFlags();
 
 const config: NextConfig = {
+  env: legacyMocks === undefined ? {} : { NEXT_PUBLIC_MOCK_AREAS: legacyMocks },
+  images: { remotePatterns: [new URL(mediaOrigin() + "/**")] },
   poweredByHeader: false,
   devIndicators: false,
   async rewrites() {
-    const apiUrl = process.env.API_URL;
-    const areas = realAreas(process.env.ADMIN_REAL_GROUPS);
-    if (areas.length && !apiUrl) throw new Error("ADMIN_REAL_GROUPS requires API_URL");
-    const paths =
-      process.env.NEXT_PUBLIC_USE_MOCKS !== "1"
-        ? ["/api/admin/v1/:path*"]
-        : areas.map((area) => "/api/admin/v1/" + area + "/:path*");
-    const beforeFiles = apiUrl
-      ? paths.map((source) => ({ source, destination: new URL(source, apiUrl).href }))
-      : [];
-    return { beforeFiles, afterFiles: [], fallback: [] };
+    const areas = liveAreas(legacyMocks);
+    if (!areas.length) return [];
+    const origin = backendOrigin();
+    const proxy = (source: string) => ({ source, destination: origin + source });
+    return {
+      beforeFiles: areas.map((area) => proxy("/api/admin/v1/" + area + "/:path*")),
+      afterFiles: [],
+      // The mock admin route takes precedence over this storefront and asset proxy.
+      fallback: [proxy("/api/:path*")],
+    };
   },
   async headers() {
     return [

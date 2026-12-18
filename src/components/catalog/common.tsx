@@ -58,7 +58,19 @@ export function useListUrl() {
     }
     window.history.replaceState(null, "", url.href);
   }, []);
-  useEffect(() => () => { if (timeout.current) clearTimeout(timeout.current); }, []);
+  useEffect(() => {
+    // A delayed replaceState during a slow navigation can cancel the link transition.
+    const cancelSearch = () => { if (timeout.current) clearTimeout(timeout.current); };
+    const onLink = (event: MouseEvent) => {
+      if (event.target instanceof Element && event.target.closest("a[href]") &&
+          !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) cancelSearch();
+    };
+    document.addEventListener("click", onLink, true);
+    return () => {
+      document.removeEventListener("click", onLink, true);
+      cancelSearch();
+    };
+  }, []);
   return {
     params, page, query: currentQuery, search: draft?.origin === currentQuery ? draft.value : currentQuery,
     setSearch(value: string) {
@@ -93,9 +105,9 @@ async function listTaxonomy(load: typeof listCategories) {
   return first.items.concat(rest.flatMap((result) => result.items));
 }
 
-export function useTaxonomies() {
-  const categories = useQuery({ queryKey: ["categories", "options"], queryFn: () => listTaxonomy(listCategories) });
-  const brands = useQuery({ queryKey: ["brands", "options"], queryFn: () => listTaxonomy(listBrands) });
+export function useTaxonomies(enabled = true) {
+  const categories = useQuery({ enabled, queryKey: ["categories", "options"], queryFn: () => listTaxonomy(listCategories) });
+  const brands = useQuery({ enabled, queryKey: ["brands", "options"], queryFn: () => listTaxonomy(listBrands) });
   return { categories, brands };
 }
 
@@ -104,7 +116,10 @@ export function messageKey(value: string | undefined, fallback: keyof typeof mes
 }
 
 export function apiMessage(error: ApiError) {
-  return messageKey(Object.values(error.fields ?? {})[0]);
+  if (error.status === 403) return "forbidden";
+  if (error.status === 429) return "rateLimited";
+  if (error.fields?.usedIn) return "mediaUsed";
+  return messageKey(Object.values(error.fields ?? {})[0], error.status === 422 ? "checkForm" : "requestError");
 }
 
 export const storefrontBase = process.env.NEXT_PUBLIC_STOREFRONT_URL?.replace(/\/$/, "") || "http://localhost:3001";

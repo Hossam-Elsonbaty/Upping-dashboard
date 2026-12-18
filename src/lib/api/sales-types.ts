@@ -75,6 +75,7 @@ export type Filters = {
 };
 export interface StatusChange {
   status: OrderStatus;
+  restock?: boolean;
   note?: string;
   carrier?: string;
   trackingNumber?: string;

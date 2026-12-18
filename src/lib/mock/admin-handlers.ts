@@ -3,7 +3,7 @@ import { rolePermissions, hasPermission, type StaffUser } from "@/lib/permission
 import { settingsSchema, staffSchema, staffConflict, roles } from "@/lib/admin-validation";
 import { z } from "zod";
 import { settings } from "./settings";
-import { staffDirectory, addStaff, resetPassword, revokeSessions } from "./auth";
+import { staffDirectory, addStaff, queueReset, revokeSessions } from "./auth";
 import { listAuditRows } from "./audit-store";
 import { paginate } from "./catalog-store";
 import { problem, notFound, forbidden } from "./http";
@@ -61,10 +61,14 @@ export async function handleAdmin(
   }
   const record = staffDirectory().find((s) => s.id === id);
   if (!record) return notFound();
+  if (action === "reactivate" && method === "POST") {
+    record.active = true;
+    return Response.json(record);
+  }
   if (action === "reset-password" && method === "POST") {
-    const value = z.string().min(8).safeParse(input?.password);
-    if (!value.success) return invalid(value.error);
-    resetPassword(record.email, value.data);
+    if (!record.active) return notFound();
+    if (input && Object.keys(input).length) return problem(422, "VALIDATION_ERROR", "Unexpected fields");
+    queueReset(record.email);
     return new Response(null, { status: 204 });
   }
   if (!((action === "deactivate" && method === "POST") || (action === "role" && method === "PATCH")))

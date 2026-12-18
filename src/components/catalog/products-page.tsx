@@ -56,8 +56,8 @@ export function ProductsPage() {
   const client = useQueryClient();
   const notify = useToast();
   const url = useListUrl();
-  const { categories, brands } = useTaxonomies();
   const canEdit = hasPermission(user, ["catalog.write"]);
+  const { categories, brands } = useTaxonomies(canEdit);
   const dispatch = useAppDispatch();
   const selected = useAppSelector((state) => selectRows(state, "products"));
   const toggleRows = (ids: string[]) => dispatch(rowsToggled({ table: "products", ids }));
@@ -110,7 +110,7 @@ export function ProductsPage() {
     </div> },
     { id: "category", heading: t("category"), cell: (row) => <span className="whitespace-nowrap text-muted">{row.category[locale]}</span> },
     { id: "price", heading: t("price"), cell: (row) => <span className="font-semibold whitespace-nowrap">
-      <bdi>{formatCurrency(row.priceFrom, locale)}</bdi>{row.priceFrom !== row.priceTo && <> – <bdi>{formatCurrency(row.priceTo, locale)}</bdi></>}
+      <bdi>{formatCurrency(row.priceFrom, locale, 2)}</bdi>{row.priceFrom !== row.priceTo && <> – <bdi>{formatCurrency(row.priceTo, locale, 2)}</bdi></>}
       {row.onOffer && <span className="block text-sm text-primary">{t("onOffer")}</span>}
     </span> },
     { id: "stock", heading: t("stock"), cell: (row) => <div className="flex items-center gap-2 whitespace-nowrap"><span className="min-w-5 text-sm font-bold">{row.onHand}</span><StatusPill tone={row.stockStatus === "in" ? "positive" : row.stockStatus === "low" ? "warning" : "danger"}>{t(stockLabels[row.stockStatus])}</StatusPill></div> },
@@ -142,12 +142,14 @@ export function ProductsPage() {
         {isFiltered && <button className={secondaryButton} onClick={() => { url.reset(); clearSelection(); }}>{t("resetFilters")}</button>}
       </div>
       <div className="grid gap-2 sm:grid-cols-3 2xl:grid-cols-5">
+        {canEdit && <>
         <select className={fieldStyles + " text-sm"} aria-label={t("category")} value={filters.categoryId ?? ""} onChange={(event) => url.update({ categoryId: event.target.value })}>
           <option value="">{t("allCategories")}</option>{categories.data?.map((item) => <option key={item.id} value={item.id}>{item.name[locale]}</option>)}
         </select>
         <select className={fieldStyles + " text-sm"} aria-label={t("brand")} value={filters.brandId ?? ""} onChange={(event) => url.update({ brandId: event.target.value })}>
           <option value="">{t("allBrands")}</option>{brands.data?.map((item) => <option key={item.id} value={item.id}>{item.name[locale]}</option>)}
         </select>
+        </>}
         <select className={fieldStyles + " text-sm"} aria-label={t("status")} value={filters.status ?? ""} onChange={(event) => url.update({ status: event.target.value })}>
           <option value="">{t("allStatuses")}</option>{Object.entries(statusLabels).map(([value, label]) => <option key={value} value={value}>{t(label)}</option>)}
         </select>

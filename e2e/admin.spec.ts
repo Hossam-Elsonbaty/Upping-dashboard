@@ -49,23 +49,28 @@ test("staff lifecycle enforces role and session changes and audits credential op
   await dialog.getByLabel("Name", { exact: true }).fill("Test Operator");
   const email = "operator@example.test";
   await dialog.getByLabel("Email address").fill(email);
-  await dialog.getByLabel("New password").fill("TestPass123");
+  await expect(dialog.locator('input[type=password]')).toHaveCount(0);
   await dialog.getByRole("button", { name: "Confirm action" }).click();
   const person = page.locator("article").filter({ hasText: "Test Operator" });
   await expect(person).toBeVisible();
   const staffLogin = await playwright.request.newContext({ baseURL: "http://127.0.0.1:4173" });
   try {
     const login = (password: string) => staffLogin.post(api + "/auth/login", { data: { email, password } });
+    async function reset(newPassword: string) {
+      await person.getByRole("button", { name: "Send reset email" }).click();
+      await expect(dialog.locator('input[type=password]')).toHaveCount(0);
+      await dialog.getByRole("button", { name: "Confirm action" }).click();
+      await expect(dialog).toHaveCount(0);
+      expect((await staffLogin.post(api + "/auth/reset-password", {data:{email,code:"123456",newPassword}})).status()).toBe(204);
+    }
+    await reset("TestPass123");
     expect((await login("TestPass123")).ok()).toBe(true);
     await person.getByRole("button", { name: "Change role" }).click();
     await dialog.getByRole("combobox").selectOption("ContentEditor");
     await dialog.getByRole("button", { name: "Confirm action" }).click();
     await expect(person).toContainText(/content editor/i);
     expect((await staffLogin.get(api + "/auth/me")).status()).toBe(401);
-    await person.getByRole("button", { name: "Reset password" }).click();
-    await dialog.getByLabel("New password").fill("NextPass123");
-    await dialog.getByRole("button", { name: "Confirm action" }).click();
-    await expect(dialog).toHaveCount(0);
+    await reset("NextPass123");
     expect((await login("TestPass123")).status()).toBe(401);
     expect((await login("NextPass123")).ok()).toBe(true);
     await person.getByRole("button", { name: "Deactivate account" }).click();

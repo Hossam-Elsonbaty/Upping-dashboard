@@ -2,9 +2,9 @@ import { withSharedIdentity } from "@/lib/mock/shared-identity";
 import { setTimeout } from "node:timers/promises";
 import { NextResponse, type NextRequest } from "next/server";
 import { mockSessionCookie, sessionCookieName } from "@/lib/session";
-import { realAreas } from "@/lib/api-routing";
+import { backendOrigin, liveAreas } from "@/lib/api-routing";
 import type { StaffUser } from "@/lib/permissions";
-import { endSession, getSession, sessionSeconds, startSession, updatePassword } from "@/lib/mock/auth";
+import { finishReset, endSession, getSession, sessionSeconds, startSession, updatePassword } from "@/lib/mock/auth";
 import { mockDashboard } from "@/lib/mock/dashboard";
 import { handleCatalog } from "@/lib/mock/catalog-handlers";
 import { handleMarketing } from "@/lib/mock/marketing-handlers";
@@ -16,10 +16,8 @@ import { forbidden, notFound, problem } from "@/lib/mock/http";
 import { hasPermission } from "@/lib/permissions";
 
 async function handle(request: NextRequest, context: RouteContext<"/api/admin/v1/[...segments]">) {
-  if (process.env.NEXT_PUBLIC_USE_MOCKS !== "1") return notFound();
-
   const { segments } = await context.params;
-  const live = realAreas(process.env.ADMIN_REAL_GROUPS);
+  const live = liveAreas();
   if (live.includes(segments[0])) return notFound();
   const key = request.method + " " + segments.join("/");
   if (request.method !== "GET") {
@@ -41,12 +39,13 @@ async function handle(request: NextRequest, context: RouteContext<"/api/admin/v1
       value = cookie && request.cookies.get(cookie)?.value;
     if (!cookie || !value) return problem(401, "UNAUTHENTICATED", "Sign in to continue");
     try {
-      const me = await fetch(new URL("/api/admin/v1/auth/me", process.env.API_URL), {
+      const me = await fetch(new URL("/api/admin/v1/auth/me", backendOrigin()), {
         cache: "no-store",
         redirect: "error",
-        headers: { cookie: cookie + "=" + encodeURIComponent(value) },
+        headers: { ...(process.env.PROXY_SHARED_SECRET && {"X-Upping-Proxy-Secret":process.env.PROXY_SHARED_SECRET}), cookie: cookie + "=" + encodeURIComponent(value) },
       });
       if (me.status === 401) return problem(401, "UNAUTHENTICATED", "Sign in to continue");
+      if (me.status === 403) return forbidden();
       if (!me.ok) throw new Error("Identity service unavailable");
       backendUser = await me.json();
       if (!backendUser?.id || !Array.isArray(backendUser.permissions)) throw new Error("Invalid identity");
@@ -63,6 +62,11 @@ async function handle(request: NextRequest, context: RouteContext<"/api/admin/v1
         staffDirectory().find((s) => s.email === getSession(token)?.email)?.id ??
         "anonymous",
       async () => {
+        if (key === "POST auth/reset-password") {
+          const input = await request.json().catch(() => null);
+          return input && finishReset(input.email, input.code, input.newPassword)
+            ? new Response(null, {status:204}) : problem(422, "VALIDATION_ERROR", "Invalid or expired code");
+        }
         if (key === "POST auth/login") {
           const input = await request.json().catch(() => null);
           const session = input && startSession(input);

@@ -6,10 +6,10 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ShieldAlert } from "lucide-react";
 import { getMe, logout } from "@/lib/api/auth";
-import { sessionExpiredEvent, type ApiError } from "@/lib/api/client";
+import { forbiddenEvent, sessionExpiredEvent, type ApiError } from "@/lib/api/client";
 import type { Permission } from "@/lib/permissions";
 import { useAppDispatch, useAppSelector, useAppStore } from "@/store/hooks";
-import { selectAuthStatus, selectPermissions, selectUser, sessionCheckFailed, sessionCleared, sessionExpired, sessionLoaded } from "@/store/auth";
+import { selectAuthStatus, selectPermissions, selectUser, sessionCheckFailed, sessionCleared, sessionDenied, sessionExpired, sessionLoaded } from "@/store/auth";
 import { localeChanged, resolveStaffLocale, selectLocale, writeLocaleCookie } from "@/store/preferences";
 import { safeReturnPath } from "@/lib/session";
 import { useLanguage, useToast } from "./providers";
@@ -68,11 +68,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       if (!["signedOut", "expired"].includes(selectAuthStatus(store.getState()))) dispatch(sessionLoaded(user));
     } catch (error) {
-      if (!controller.signal.aborted && (error as ApiError).status !== 401) dispatch(sessionCheckFailed());
+      if (controller.signal.aborted) return;
+      const status = (error as ApiError).status;
+      if (status === 403) {
+        queryClient.clear();
+        dispatch(sessionDenied());
+      } else if (status !== 401) dispatch(sessionCheckFailed());
     } finally {
       if (request.current === controller) request.current = null;
     }
-  }, [dispatch, store]);
+  }, [dispatch, queryClient, store]);
 
   useEffect(() => {
     const onExpiry = () => {
@@ -80,17 +85,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!selectUser(store.getState())) router.replace(loginRedirect());
     };
     const onVisibility = () => { if (document.visibilityState === "visible") void check(); };
+    const refreshPermissions = () => { if (selectUser(store.getState())) void check(); };
+    window.addEventListener(forbiddenEvent, refreshPermissions);
     window.addEventListener(sessionExpiredEvent, onExpiry);
     window.addEventListener("visibilitychange", onVisibility);
     void check();
     return () => {
       request.current?.abort();
       request.current = null;
+      window.removeEventListener(forbiddenEvent, refreshPermissions);
       window.removeEventListener(sessionExpiredEvent, onExpiry);
       window.removeEventListener("visibilitychange", onVisibility);
     };
   }, [check, dispatch, router, store]);
 
+  if (status === "forbidden") return <main><Forbidden signIn /></main>;
   if (!user) return status === "error" ? <main><ErrorState retry={() => void check()} /></main> : <main><LoadingState /></main>;
 
   return (
@@ -107,7 +116,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export function Forbidden() {
+export function Forbidden({ signIn = false }: { signIn?: boolean }) {
   const { t } = useLanguage();
   return (
     <div className="grid justify-items-center gap-4 rounded-2xl border border-border bg-surface p-8 text-center">
@@ -115,7 +124,7 @@ export function Forbidden() {
       <span className="font-semibold text-primary">403</span>
       <h1 className="text-2xl font-bold">{t("forbidden")}</h1>
       <p className="text-muted">{t("forbiddenBody")}</p>
-      <Link href="/" className={secondaryButton}>{t("backHome")}</Link>
+      <Link href={signIn ? "/login" : "/"} className={secondaryButton}>{t(signIn ? "signIn" : "backHome")}</Link>
     </div>
   );
 }

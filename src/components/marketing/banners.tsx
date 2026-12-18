@@ -9,7 +9,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { deleteBanner, getBanner, listBanners, reorderBanner, saveBanner } from "@/lib/api/banners";
-import { getProduct, listProducts } from "@/lib/api/products";
+import { liveAreas } from "@/lib/api-routing";
+import { getProduct, getStoreProduct, listProducts } from "@/lib/api/products";
 import type { ApiError } from "@/lib/api/client";
 import type { Banner, BannerInput, BannerLinkType } from "@/lib/api/marketing-types";
 import { bannerSchema } from "@/lib/marketing-validation";
@@ -74,6 +75,9 @@ export function BannersPage() {
   </>;
 }
 
+const liveBanners = liveAreas().includes("banners");
+const destination = (item: { id: string; slug: string }) => liveBanners ? item.slug : item.id;
+
 function ProductDestination({ selected, change, error }: { selected: string; change: (id: string) => void; error?: string }) {
   const { locale, t } = useLanguage();
   const [input, setInput] = useState("");
@@ -84,17 +88,17 @@ function ProductDestination({ selected, change, error }: { selected: string; cha
     return () => clearTimeout(timer);
   }, [input, search.value]);
   const result = useQuery({ queryKey: ["products", "banner-target", search], queryFn: () => listProducts({ page: search.page, limit: 6, q: search.value, status: "active" }) });
-  const active = useQuery({ queryKey: ["products", "detail", selected], queryFn: () => getProduct(selected), enabled: Boolean(selected) });
+  const active = useQuery({ queryKey: ["products", "banner-selection", selected], queryFn: async () => (liveBanners ? await getStoreProduct(selected) : await getProduct(selected)).name, enabled: Boolean(selected) });
   return <div className="grid gap-2">
     <SearchBox label={t("productSearch")} value={input} onChange={setInput} />
-    {active.data && <p className="text-sm font-semibold text-primary">{t("selectedProduct")} · {active.data.name[locale]}</p>}
+    {active.data && <p className="text-sm font-semibold text-primary">{t("selectedProduct")} · {active.data[locale]}</p>}
     {result.isPending && <LoadingState />}
     {result.isError && <ErrorState retry={() => void result.refetch()} />}
     {result.data && <>
       {result.data.items.length === 0 && <p className="text-sm text-muted">{t("empty")}</p>}
       <div className="grid grid-cols-2 gap-2" role="group" aria-label={t("chooseProduct")}>
         {result.data.items.map((product) => <button type="button" key={product.id} className={secondaryButton + " min-w-0 break-words aria-pressed:border-primary aria-pressed:bg-blush"}
-          aria-pressed={selected === product.id} onClick={() => change(product.id)}>{product.name[locale]}</button>)}
+          aria-pressed={selected === destination(product)} onClick={() => change(destination(product))}>{product.name[locale]}</button>)}
       </div>
       <PageControls {...result.data} change={(page) => setSearch((previous) => ({ ...previous, page }))} />
     </>}
@@ -124,7 +128,7 @@ function BannerDestination({ form }: { form: UseFormReturn<BannerInput> }) {
     {linkType === "category" && <FormField label={t("category")} required error={error}>{(attributes) =>
       <select {...attributes} className={fieldStyles} value={linkTarget} disabled={categories.isPending} onChange={(event) => update(event.target.value)}>
         <option value="">{t("chooseCategory")}</option>
-        {categories.data?.filter((item) => item.isActive || item.id === linkTarget).map((item) => <option key={item.id} value={item.id}>{item.name[locale]}</option>)}
+        {categories.data?.filter((item) => item.isActive || destination(item) === linkTarget).map((item) => <option key={item.id} value={destination(item)}>{item.name[locale]}</option>)}
       </select>}
     </FormField>}
     {linkType === "category" && categories.isError && <ErrorState retry={() => void categories.refetch()} />}
@@ -198,7 +202,7 @@ function Editor({ current }: { current?: Banner }) {
       router.push("/banners");
     },
     onError: (error: ApiError) => {
-      for (const field of ["linkTarget", "desktopMediaId", "mobileMediaId"] as const) {
+      for (const field of ["title.en", "title.ar", "linkTarget", "desktopMediaId", "mobileMediaId", "startsAt", "endsAt"] as const) {
         if (error.fields?.[field]) form.setError(field, { message: error.fields[field] });
       }
       notify(t(apiMessage(error)));

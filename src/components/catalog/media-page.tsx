@@ -65,7 +65,19 @@ export function MediaPage() {
   const drop = useMutation({
     mutationFn: deleteMedia,
     onSuccess: () => { setRemove(null); void client.invalidateQueries({ queryKey: ["media"] }); notify(t("saved")); },
-    onError: (error: ApiError) => notify(t(apiMessage(error))),
+    onError: (error: ApiError) => {
+      if (remove && error.status === 409 && error.fields?.usedIn) {
+        void client.invalidateQueries({ queryKey: ["media"] });
+        try {
+          const usedIn: MediaAsset["usedIn"] = JSON.parse(error.fields.usedIn);
+          if (Array.isArray(usedIn) && usedIn.every((ref) => ref?.name && ref.type)) {
+            setDetails({ ...remove, usedIn });
+            setRemove(null);
+          }
+        } catch { /* A generic conflict can still be shown without references. */ }
+      }
+      notify(t(apiMessage(error)));
+    },
   });
   const data = list.data;
 

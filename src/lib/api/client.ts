@@ -1,3 +1,4 @@
+import { validationFields } from "../validation-errors";
 import axios from "axios";
 
 export interface ApiError {
@@ -26,6 +27,7 @@ api.interceptors.response.use(undefined, (error: unknown) => {
     message: body?.message ?? error.message,
     fields: body?.fields,
   };
+  result.fields = validationFields(result);
   if (typeof window !== "undefined") {
     if (status === 401 && error.config?.url !== "/auth/login") window.dispatchEvent(new Event(sessionExpiredEvent));
     if (status === 403) window.dispatchEvent(new Event(forbiddenEvent));

@@ -1,9 +1,20 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { mediaOrigin } from "@/lib/api-routing";
 import { safeReturnPath, sessionCookieName } from "@/lib/session";
 
 export function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname.startsWith("/api/")) {
+    const headers = new Headers(request.headers);
+    headers.delete("X-Upping-Proxy-Secret");
+    const secret = process.env.PROXY_SHARED_SECRET;
+    if (secret) headers.set("X-Upping-Proxy-Secret", secret);
+    headers.delete("x-forwarded-for");
+    const ip = request.headers.get("x-vercel-forwarded-for");
+    if (process.env.VERCEL && ip && !ip.includes(",")) headers.set("x-forwarded-for", ip);
+    return NextResponse.next({ request: { headers } });
+  }
   const cookieName = sessionCookieName();
-  if (request.nextUrl.pathname !== "/login" && (!cookieName || !request.cookies.has(cookieName))) {
+  if (!["/login", "/reset-password"].includes(request.nextUrl.pathname) && (!cookieName || !request.cookies.has(cookieName))) {
     const target = new URL("/login", request.url);
     target.searchParams.set("returnTo", safeReturnPath(request.nextUrl.pathname + request.nextUrl.search));
     return NextResponse.redirect(target);
@@ -15,7 +26,8 @@ export function proxy(request: NextRequest) {
     "default-src 'self'",
     "script-src 'self' 'nonce-" + nonce + "' 'strict-dynamic'" + (dev ? " 'unsafe-eval'" : ""),
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' blob: data:",
+    "img-src 'self' blob: data: " + mediaOrigin(),
+    "frame-src https://challenges.cloudflare.com",
     "font-src 'self'",
     "connect-src 'self'" + (dev ? " ws:" : ""),
     "object-src 'none'",
@@ -31,5 +43,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api/|_next/|images/|favicon.ico).*)"],
+  matcher: ["/api/:path*", "/((?!api/|_next/|images/|favicon.ico).*)"],
 };
