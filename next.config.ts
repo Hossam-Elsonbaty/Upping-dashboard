@@ -1,3 +1,4 @@
+import { validateLaunchEnvironment } from "./src/lib/launch-env";
 import type { NextConfig } from "next";
 import { realAreas } from "./src/lib/api-routing";
 
@@ -39,4 +40,7 @@ const config: NextConfig = {
   },
 };
 
-export default config;
+export default function configure(phase: string) {
+  validateLaunchEnvironment(phase);
+  return config;
+}
