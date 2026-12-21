@@ -11,7 +11,7 @@ describe("backend handoff", () => {
       )
       .sort();
     const doc = readFileSync("docs/api-contract.md", "utf8");
-    const documented = [...doc.matchAll(/^\| `(\w+)` \| `(?:GET|POST|PATCH|DELETE) /gm)]
+    const documented = [...doc.matchAll(/^\| `(\w+)` \| `(?:GET|POST|PATCH|DELETE|PUT) /gm)]
       .map((m) => m[1])
       .sort();
     expect(documented).toEqual(names);

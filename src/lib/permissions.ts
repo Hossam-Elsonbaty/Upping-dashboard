@@ -1,4 +1,5 @@
 export type Permission =
+  | "catalog.import" | "catalog.export" | "pricing.view_tiers" | "pricing.view_cost" | "pricing.write" | "pricing.set_website_list"
   | "dashboard.view" | "orders.manage" | "orders.ship" | "customers.view" | "reviews.manage"
   | "customers.contact" | "catalog.write" | "inventory.adjust" | "offers.manage" | "newsletter.manage"
   | "content.write" | "settings.manage" | "staff.manage" | "audit.view";
@@ -14,16 +15,17 @@ export interface StaffUser {
 }
 
 const admin: Permission[] = [
+  "catalog.import", "catalog.export", "pricing.view_tiers", "pricing.view_cost", "pricing.write",
   "dashboard.view", "orders.manage", "orders.ship", "customers.view", "customers.contact", "reviews.manage", "catalog.write",
   "inventory.adjust", "offers.manage", "newsletter.manage", "content.write", "settings.manage", "audit.view",
 ];
 
 export const rolePermissions: Record<Role, Permission[]> = {
-  Owner: [...admin, "staff.manage"],
+  Owner: [...admin, "staff.manage", "pricing.set_website_list"],
   Admin: admin,
-  SalesManager: ["dashboard.view", "orders.manage", "customers.view", "reviews.manage", "offers.manage"],
-  ContentEditor: ["dashboard.view", "catalog.write", "content.write"],
-  Warehouse: ["dashboard.view", "orders.ship", "inventory.adjust"],
+  SalesManager: ["catalog.export", "pricing.view_tiers", "dashboard.view", "orders.manage", "customers.view", "reviews.manage", "offers.manage"],
+  ContentEditor: ["catalog.export", "dashboard.view", "catalog.write", "content.write"],
+  Warehouse: ["catalog.export", "dashboard.view", "orders.ship", "inventory.adjust"],
 };
 
 export const navigation = [
@@ -34,7 +36,7 @@ export const navigation = [
     { label: "reviews", path: "/reviews", icon: "reviews", permissions: ["reviews.manage"] },
   ] },
   { label: "catalog", items: [
-    { label: "products", path: "/products", icon: "products", permissions: ["catalog.write", "inventory.adjust"] },
+    { label: "products", path: "/products", icon: "products", permissions: ["catalog.export", "catalog.write", "inventory.adjust"] },
     { label: "categories", path: "/categories", icon: "categories", permissions: ["catalog.write"] },
     { label: "brands", path: "/brands", icon: "brands", permissions: ["catalog.write"] },
   ] },

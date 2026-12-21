@@ -3,7 +3,8 @@
 /coverage/
 /playwright-report/
 /test-results/
-/evidence/
+/evidence/*
+!/evidence/product-tools/
 *.tsbuildinfo
 next-env.d.ts
 .env*

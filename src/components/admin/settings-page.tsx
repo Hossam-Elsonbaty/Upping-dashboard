@@ -9,6 +9,10 @@ import { useFormGuard } from "../marketing/shared";
 import { useLanguage, useToast } from "../providers";
 import { ErrorState, LoadingState, FormField, fieldStyles, primaryButton, secondaryButton } from "../ui";
 import { Section } from "../sales/shared";
+import Link from "next/link";
+import { useAuth } from "../auth-provider";
+import { hasPermission } from "@/lib/permissions";
+import { useToolText } from "../catalog/tool-text";
 const amounts = [
   "shippingFee",
   "freeShippingThreshold",
@@ -131,12 +135,14 @@ function SettingsForm({ initial }: { initial: StoreSettings }) {
   );
 }
 export function SettingsPage() {
+  const { user } = useAuth();
+  const l = useToolText();
   const result = useQuery({ queryKey: ["settings", "form"], queryFn: getSettings });
-  return result.isPending ? (
+  return <>{hasPermission(user, ["pricing.set_website_list"]) && <Link href="/settings/website-price-list" className={secondaryButton + " justify-self-start"}>{l("Website price list", "قائمة أسعار الموقع")}</Link>}{result.isPending ? (
     <LoadingState />
   ) : result.isError ? (
     <ErrorState retry={() => void result.refetch()} />
   ) : (
     <SettingsForm initial={result.data} />
-  );
+  )}</>;
 }

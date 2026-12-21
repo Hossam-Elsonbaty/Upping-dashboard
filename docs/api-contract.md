@@ -110,6 +110,23 @@ All admin groups are live by default. The generated schemas in src/lib/admin.gen
 
 The two additional binary resources returned through uploaded asset URLs are `GET /media/{id}/file` and `GET /media/{id}/thumbnail`. They require media read access and return WebP bytes with private caching. Seed assets may use static URLs.
 
+## Product tools
+
+The bulk PATCH accepts the public BulkChange shape. Its OpenAPI response describes an internal GridMutation. Export and template downloads use authenticated blobs.
+
+| Client | Endpoint | Query | Body | Response |
+| --- | --- | --- | --- | --- |
+| `downloadFile` | `GET product template, export or report` | Product tools | See DTOs | See OpenAPI |
+| `uploadPreview` | `POST /products/{import|update}/preview` | Product tools | See DTOs | See OpenAPI |
+| `issues` | `GET /products/import/{sessionId}/issues` | Product tools | See DTOs | See OpenAPI |
+| `diff` | `GET /products/update/{sessionId}/diff` | Product tools | See DTOs | See OpenAPI |
+| `applySession` | `POST /products/{import|update}/{sessionId}/apply` | Product tools | See DTOs | See OpenAPI |
+| `grid` | `GET /products/bulk` | Product tools | See DTOs | See OpenAPI |
+| `saveGrid` | `PATCH /products/bulk` | Product tools | See DTOs | See OpenAPI |
+| `websiteSettings` | `GET /settings/website-price-list` | Product tools | See DTOs | See OpenAPI |
+| `websitePreview` | `POST /settings/website-price-list/preview` | Product tools | See DTOs | See OpenAPI |
+| `websiteApply` | `PUT /settings/website-price-list` | Product tools | See DTOs | See OpenAPI |
+
 ## Wire conventions
 
 - `PageSearch` is `{page:number,limit:number,q?:string}`. Positive integer page numbers start at 1. Admin defaults to page 1 and limit 24, caps limits at 100, clamps pages and returns at least one page even for empty results. Client wrappers sometimes send a smaller fixed limit as listed.
@@ -229,6 +246,9 @@ interface ProductDetail extends Omit<ProductInput, "variants"> {
 type ProductStatus = "active" | "inactive" | "archived";
 type StockStatus = "in" | "low" | "out";
 interface ProductRow {
+  sellOnline?: boolean;
+  missing?: string[];
+  readyToPublish?: boolean;
   id: string;
   slug: string;
   name: Bilingual;
@@ -243,6 +263,8 @@ interface ProductRow {
   onOffer: boolean;
 }
 interface ProductFilters {
+  sellOnline?: boolean;
+  missing?: string;
   page: number;
   limit: number;
   q?: string;
@@ -511,4 +533,36 @@ interface StaffUser {
   permissions: Permission[];
 }
 type Locale = "ar" | "en";
+```
+
+
+
+## Product tools DTOs
+
+```ts
+type S = components["schemas"];
+
+type GridRow = S["GridRow"];
+
+type GridPage = S["GridPage"];
+
+type ImportPreview = S["ImportPreview"];
+
+type UpdatePreview = S["UpdatePreview"];
+
+type Issue = S["ImportIssue"];
+
+type PlanRow = S["UpdatePlanRow"];
+
+type Result = S["ImportResult"];
+
+type WebsiteSettings = S["WebsiteListSettings"];
+
+type WebsitePreview = S["WebsitePreview"];
+
+type GridResult = S["GridEditResult"];
+
+type GridChange = { variantId: string; rowVersion: string; nameAr?: string; nameEn?: string; costPrice?: number; price?: number; tiers?: Record<string, number | null> };
+
+type Filters = { search?: string; category?: string; brand?: string; sellOnline?: boolean; missing?: string; page?: number; limit?: number };
 ```

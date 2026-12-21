@@ -120,6 +120,150 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/v1/price-lists": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List price lists
+         * @description Required permission: pricing.view_tiers. Example request: GET /api/admin/v1/price-lists.
+         */
+        get: operations["adminGetPriceLists"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/v1/price-lists/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update price list
+         * @description Required permission: pricing.write. Example request: PATCH /api/admin/v1/price-lists/{code}.
+         */
+        patch: operations["adminPatchPriceListsCode"];
+        trace?: never;
+    };
+    "/api/admin/v1/products/bulk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Update selected products in bulk
+         * @description Required permission: catalog.export. Example request: GET /api/admin/v1/products/bulk.
+         */
+        get: operations["adminGetProductsBulk"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update selected products in bulk
+         * @description Required permission: catalog.write. Example request: PATCH /api/admin/v1/products/bulk. Accepts up to 200 grid changes. Each row returns its own status. The legacy action object remains supported.
+         */
+        patch: operations["adminPatchProductsBulk"];
+        trace?: never;
+    };
+    "/api/admin/v1/products/update/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create product
+         * @description Required permission: catalog.import. Example request: POST /api/admin/v1/products/update/preview. Upload a multipart .xlsx file named file. SKU is required. Blank cells leave values unchanged.
+         */
+        post: operations["adminPostProductsUpdatePreview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/v1/products/update/{sessionId}/diff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get product
+         * @description Required permission: catalog.import. Example request: GET /api/admin/v1/products/update/{sessionId}/diff.
+         */
+        get: operations["adminGetProductsUpdateSessionIdDiff"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/v1/products/update/{sessionId}/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create product
+         * @description Required permission: catalog.import. Example request: POST /api/admin/v1/products/update/{sessionId}/apply. Requires an Idempotency-Key header. Use valid_only or all_or_nothing.
+         */
+        post: operations["adminPostProductsUpdateSessionIdApply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/v1/products/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List products
+         * @description Required permission: catalog.export. Example request: GET /api/admin/v1/products/export.
+         */
+        get: operations["adminGetProductsExport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/v1/settings": {
         parameters: {
             query?: never;
@@ -576,26 +720,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/v1/products/bulk": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Update selected products in bulk
-         * @description Required permission: catalog.write. Example request: PATCH /api/admin/v1/products/bulk.
-         */
-        patch: operations["adminPatchProductsBulk"];
-        trace?: never;
-    };
     "/api/admin/v1/categories": {
         parameters: {
             query?: never;
@@ -722,6 +846,190 @@ export interface paths {
          * @description Required permission: catalog.write. Example request: PATCH /api/admin/v1/brands/reorder.
          */
         patch: operations["adminPatchBrandsReorder"];
+        trace?: never;
+    };
+    "/api/admin/v1/settings/website-price-list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List settings
+         * @description Required permission: pricing.set_website_list. Example request: GET /api/admin/v1/settings/website-price-list.
+         */
+        get: operations["adminGetSettingsWebsitePriceList"];
+        /**
+         * Create setting
+         * @description Required permission: pricing.set_website_list. Example request: PUT /api/admin/v1/settings/website-price-list. Requires confirm=true and the preview token. Changed prices require a new preview.
+         */
+        put: operations["adminPutSettingsWebsitePriceList"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/v1/settings/website-price-list/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create setting
+         * @description Required permission: pricing.set_website_list. Example request: POST /api/admin/v1/settings/website-price-list/preview. Preview an active list without changing prices. The token expires in 10 minutes and is bound to the current prices and staff member.
+         */
+        post: operations["adminPostSettingsWebsitePriceListPreview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/v1/settings/website-price-list/consistency": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List settings
+         * @description Required permission: pricing.set_website_list. Example request: GET /api/admin/v1/settings/website-price-list/consistency. Reports the total mismatches and up to 100 examples.
+         */
+        get: operations["adminGetSettingsWebsitePriceListConsistency"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/v1/products/import/template": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List products
+         * @description Required permission: catalog.import. Example request: GET /api/admin/v1/products/import/template.
+         */
+        get: operations["adminGetProductsImportTemplate"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/v1/products/import/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create product
+         * @description Required permission: catalog.import. Example request: POST /api/admin/v1/products/import/preview. Upload a multipart .xlsx file named file, at most 5 MB and 20,000 rows. Preview expires after 30 minutes. Ten uploads per hour per user.
+         */
+        post: operations["adminPostProductsImportPreview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/v1/products/import/{sessionId}/issues": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get product
+         * @description Required permission: catalog.import. Example request: GET /api/admin/v1/products/import/{sessionId}/issues.
+         */
+        get: operations["adminGetProductsImportSessionIdIssues"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/v1/products/import/{sessionId}/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create product
+         * @description Required permission: catalog.import. Example request: POST /api/admin/v1/products/import/{sessionId}/apply. Requires an Idempotency-Key header. Use valid_only or all_or_nothing.
+         */
+        post: operations["adminPostProductsImportSessionIdApply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/v1/products/import/jobs/{jobId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get product
+         * @description Required permission: catalog.import. Example request: GET /api/admin/v1/products/import/jobs/{jobId}.
+         */
+        get: operations["adminGetProductsImportJobsJobId"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/v1/products/import/jobs/{jobId}/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get product
+         * @description Required permission: catalog.import. Example request: GET /api/admin/v1/products/import/jobs/{jobId}/report.
+         */
+        get: operations["adminGetProductsImportJobsJobIdReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/admin/v1/inventory/adjustments": {
@@ -1491,18 +1799,6 @@ export interface components {
             en: string;
             ar: string;
         };
-        BulkInput: {
-            action: string;
-            ids: string[];
-            /** Format: uuid */
-            categoryId: null | string;
-            /**
-             * Format: decimal
-             * @description Two decimal places. Monetary amounts are in EGP.
-             * @example 475
-             */
-            percent: null | number;
-        };
         CacheRefresh: {
             /** Format: date-time */
             refreshedAt: string;
@@ -1523,6 +1819,11 @@ export interface components {
             email: string;
             code: string;
             newPassword: string;
+        };
+        ConsistencyResult: {
+            /** Format: int32 */
+            total: number;
+            items: components["schemas"]["PriceMismatch"][];
         };
         CustomerPurchase: {
             orderNumber: string;
@@ -1598,6 +1899,72 @@ export interface components {
                 reason?: null | string;
             };
         };
+        FieldChange: {
+            field: string;
+            old: components["schemas"]["JsonElement"];
+            new: components["schemas"]["JsonElement"];
+        };
+        GridEditResult: {
+            /** Format: uuid */
+            variantId: string;
+            status: string;
+            warnings: string[];
+            error?: null | string;
+        };
+        GridMutation: {
+            /** Format: uuid */
+            variantId: string;
+            rowVersion: string;
+            nameAr: null | string;
+            nameEn: null | string;
+            setCost: boolean;
+            /**
+             * Format: decimal
+             * @description Two decimal places. Monetary amounts are in EGP.
+             * @example 475
+             */
+            cost: null | number;
+            amounts: Record<string, never>;
+            sellOnline?: null | boolean;
+        };
+        GridPage: {
+            items: components["schemas"]["GridRow"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            limit: number;
+            /** Format: int32 */
+            total: number;
+            /** Format: int32 */
+            pages: number;
+            websitePriceList: string;
+        };
+        GridRow: {
+            rowVersion: string;
+            /** Format: uuid */
+            variantId: string;
+            sku: string;
+            nameAr: string;
+            nameEn: string;
+            brand: components["schemas"]["Bilingual"];
+            category: components["schemas"]["Bilingual"];
+            /** Format: int32 */
+            quantity: number;
+            /**
+             * Format: decimal
+             * @description Two decimal places. Monetary amounts are in EGP.
+             * @example 475
+             */
+            price: null | number;
+            /**
+             * Format: decimal
+             * @description Two decimal places. Monetary amounts are in EGP.
+             * @example 475
+             */
+            costPrice: null | number;
+            tiers: null | Record<string, never>;
+            sellOnline: boolean;
+        };
         History: {
             status: string;
             /** Format: date-time */
@@ -1607,11 +1974,118 @@ export interface components {
         };
         /** Format: binary */
         IFormFile: string;
+        ImportApply: {
+            mode: string;
+            /** @default true */
+            createBrands: boolean;
+            /** @default true */
+            openingStock: boolean;
+            /** @default false */
+            sellOnline: boolean;
+            /** @default true */
+            skipExistingNames: boolean;
+        };
+        ImportIssue: {
+            /** Format: int32 */
+            row: number;
+            column: string;
+            code: string;
+            severity: string;
+            messageEn: string;
+            messageAr: string;
+        };
+        ImportJobStatus: {
+            /** Format: uuid */
+            jobId: string;
+            status: string;
+            /** Format: int32 */
+            created: number;
+            /** Format: int32 */
+            updated: number;
+            /** Format: int32 */
+            unchanged: number;
+            /** Format: int32 */
+            skipped: number;
+            /** Format: int32 */
+            errors: number;
+        };
+        ImportPreview: {
+            /** Format: uuid */
+            sessionId: string;
+            totals: components["schemas"]["ImportTotals"];
+            brandsToCreate: string[];
+            sample: components["schemas"]["ImportRow"][];
+            issueCounts: {
+                [key: string]: number;
+            };
+            unknownColumns: string[];
+        };
+        ImportResult: {
+            /** Format: uuid */
+            jobId: string;
+            /** Format: int32 */
+            created: number;
+            /** Format: int32 */
+            updated: number;
+            /** Format: int32 */
+            unchanged: number;
+            /** Format: int32 */
+            skipped: number;
+            /** Format: int32 */
+            errors: number;
+        };
+        ImportRow: {
+            /** Format: int32 */
+            row: number;
+            nameAr: string;
+            nameEn: string;
+            sku: null | string;
+            brandAr: null | string;
+            brandEn: null | string;
+            /** Format: int32 */
+            quantity: number;
+            /**
+             * Format: decimal
+             * @description Two decimal places. Monetary amounts are in EGP.
+             * @example 475
+             */
+            cost: null | number;
+            /**
+             * Format: decimal
+             * @description Two decimal places. Monetary amounts are in EGP.
+             * @example 475
+             */
+            publicPrice: number;
+            tiers: Record<string, never>;
+            existingName: boolean;
+            issues: components["schemas"]["ImportIssue"][];
+        };
+        ImportTotals: {
+            /** Format: int32 */
+            rows: number;
+            /** Format: int32 */
+            toCreate: number;
+            /** Format: int32 */
+            toUpdate: number;
+            /** Format: int32 */
+            withErrors: number;
+            /** Format: int32 */
+            withWarnings: number;
+        };
         Invoice: {
             store: components["schemas"]["StoreIdentity"];
             order: components["schemas"]["AdminOrder"];
         };
         JsonElement: unknown;
+        ListCoverage: {
+            code: string;
+            nameEn: string;
+            nameAr: string;
+            /** Format: int32 */
+            priced: number;
+            /** Format: int32 */
+            missing: number;
+        };
         LoginInput: {
             email: string;
             password: string;
@@ -1795,6 +2269,17 @@ export interface components {
             /** Format: int32 */
             pages: number;
         };
+        PagedOfImportIssue: {
+            items: components["schemas"]["ImportIssue"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            limit: number;
+            /** Format: int32 */
+            total: number;
+            /** Format: int32 */
+            pages: number;
+        };
         PagedOfMediaRow: {
             items: components["schemas"]["MediaRow"][];
             /** Format: int32 */
@@ -1905,6 +2390,17 @@ export interface components {
             /** Format: int32 */
             pages: number;
         };
+        PagedOfUpdatePlanRow: {
+            items: components["schemas"]["UpdatePlanRow"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            limit: number;
+            /** Format: int32 */
+            total: number;
+            /** Format: int32 */
+            pages: number;
+        };
         PasswordInput: {
             currentPassword: string;
             newPassword: string;
@@ -1928,6 +2424,35 @@ export interface components {
              * @example 475
              */
             newPrice: number;
+        };
+        PriceListInput: {
+            nameEn: string;
+            nameAr: string;
+            isActive: boolean;
+        };
+        PriceListRow: {
+            code: string;
+            nameEn: string;
+            nameAr: string;
+            /** Format: int32 */
+            sortOrder: number;
+            isActive: boolean;
+        };
+        PriceMismatch: {
+            /** Format: uuid */
+            variantId: string;
+            /**
+             * Format: decimal
+             * @description Two decimal places. Monetary amounts are in EGP.
+             * @example 475
+             */
+            storePrice: number;
+            /**
+             * Format: decimal
+             * @description Two decimal places. Monetary amounts are in EGP.
+             * @example 475
+             */
+            expected: null | number;
         };
         ProductDetail: {
             /** Format: uuid */
@@ -1954,6 +2479,7 @@ export interface components {
             /** Format: date-time */
             createdAt: string;
             rowVersion: string;
+            sellOnline?: boolean;
         };
         ProductImageInput: {
             /** Format: uuid */
@@ -1983,6 +2509,7 @@ export interface components {
             metaTitle: components["schemas"]["Bilingual"];
             metaDescription: components["schemas"]["Bilingual"];
             rowVersion: null | string;
+            sellOnline?: null | boolean;
         };
         ProductRow: {
             /** Format: uuid */
@@ -2009,6 +2536,9 @@ export interface components {
             stockStatus: string;
             status: string;
             onOffer: boolean;
+            sellOnline?: boolean;
+            missing?: string[];
+            readyToPublish?: boolean;
         };
         ProductSales: {
             /** Format: uuid */
@@ -2260,6 +2790,33 @@ export interface components {
             /** @default false */
             restock: boolean;
         };
+        UpdatePlanRow: {
+            /** Format: int32 */
+            row: number;
+            sku: string;
+            /** Format: uuid */
+            productId: null | string;
+            mutation: null | components["schemas"]["GridMutation"];
+            changes: components["schemas"]["FieldChange"][];
+            issues: components["schemas"]["ImportIssue"][];
+        };
+        UpdatePreview: {
+            /** Format: uuid */
+            sessionId: string;
+            /** Format: int32 */
+            rows: number;
+            /** Format: int32 */
+            changed: number;
+            /** Format: int32 */
+            unchanged: number;
+            /** Format: int32 */
+            withErrors: number;
+            /** Format: int32 */
+            withWarnings: number;
+            issueCounts: {
+                [key: string]: number;
+            };
+        };
         VariantInput: {
             /** Format: uuid */
             id: null | string;
@@ -2292,6 +2849,64 @@ export interface components {
             reorderLevel: number;
             isActive: boolean;
             isDefault: boolean;
+        };
+        WebsiteApplied: {
+            code: string;
+            /** Format: int32 */
+            changed: number;
+            /** Format: int32 */
+            hidden: number;
+        };
+        WebsiteListConfirm: {
+            code: string;
+            confirm: boolean;
+            previewToken: string;
+        };
+        WebsiteListInput: {
+            code: string;
+        };
+        WebsiteListSettings: {
+            code: string;
+            lists: components["schemas"]["ListCoverage"][];
+        };
+        WebsitePreview: {
+            code: string;
+            /** Format: int32 */
+            changed: number;
+            /** Format: int32 */
+            hidden: number;
+            /**
+             * Format: decimal
+             * @description Two decimal places. Monetary amounts are in EGP.
+             * @example 475
+             */
+            averageChangePercent: number;
+            /**
+             * Format: decimal
+             * @description Two decimal places. Monetary amounts are in EGP.
+             * @example 475
+             */
+            maximumChangePercent: number;
+            belowPublic: boolean;
+            sample: components["schemas"]["WebsiteSample"][];
+            previewToken: string;
+        };
+        WebsiteSample: {
+            /** Format: uuid */
+            productId: string;
+            name: components["schemas"]["Bilingual"];
+            /**
+             * Format: decimal
+             * @description Two decimal places. Monetary amounts are in EGP.
+             * @example 475
+             */
+            oldPrice: null | number;
+            /**
+             * Format: decimal
+             * @description Two decimal places. Monetary amounts are in EGP.
+             * @example 475
+             */
+            newPrice: null | number;
         };
     };
     responses: never;
@@ -3097,6 +3712,1251 @@ export interface operations {
                      *       "error": {
                      *         "code": "CONFLICT",
                      *         "message": "The record changed. Reload and try again."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminGetPriceLists: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example [
+                     *       {
+                     *         "code": "123456",
+                     *         "nameEn": "sample",
+                     *         "nameAr": "sample",
+                     *         "sortOrder": 1,
+                     *         "isActive": true
+                     *       }
+                     *     ]
+                     */
+                    "application/json": components["schemas"]["PriceListRow"][];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminPatchPriceListsCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example 123456 */
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "nameEn": "sample",
+                 *       "nameAr": "sample",
+                 *       "isActive": true
+                 *     }
+                 */
+                "application/json": components["schemas"]["PriceListInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "code": "123456",
+                     *       "nameEn": "sample",
+                     *       "nameAr": "sample",
+                     *       "sortOrder": 1,
+                     *       "isActive": true
+                     *     }
+                     */
+                    "application/json": components["schemas"]["PriceListRow"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description CONFLICT */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "The record changed. Reload and try again."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminGetProductsBulk: {
+        parameters: {
+            query?: {
+                /** @example sample */
+                search?: string;
+                /** @example sample */
+                category?: string;
+                /** @example sample */
+                brand?: string;
+                /** @example true */
+                sellOnline?: boolean;
+                /** @example sample */
+                missing?: string;
+                /** @example 1 */
+                page?: number;
+                /** @example 24 */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "rowVersion": "sample",
+                     *           "variantId": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *           "sku": "CLEANSER-100",
+                     *           "nameAr": "sample",
+                     *           "nameEn": "sample",
+                     *           "brand": {
+                     *             "en": "Cleanser",
+                     *             "ar": "غسول"
+                     *           },
+                     *           "category": {
+                     *             "en": "Cleanser",
+                     *             "ar": "غسول"
+                     *           },
+                     *           "quantity": 1,
+                     *           "price": 475,
+                     *           "costPrice": 475,
+                     *           "tiers": {},
+                     *           "sellOnline": true
+                     *         }
+                     *       ],
+                     *       "page": 1,
+                     *       "limit": 24,
+                     *       "total": 1,
+                     *       "pages": 1,
+                     *       "websitePriceList": "sample"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["GridPage"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminPatchProductsBulk: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example [
+                 *       {
+                 *         "variantId": "01955a19-1781-7301-b368-6ee3610853f8",
+                 *         "rowVersion": "01955a19-1781-7301-b368-6ee3610853f8",
+                 *         "nameEn": "Sample cleanser",
+                 *         "price": 125,
+                 *         "tiers": {
+                 *           "vip": 90
+                 *         }
+                 *       }
+                 *     ]
+                 */
+                "application/json": {
+                    /** Format: uuid */
+                    variantId: string;
+                    rowVersion: string;
+                    nameAr: null | string;
+                    nameEn: null | string;
+                    /**
+                     * Format: decimal
+                     * @description Two decimal places. Monetary amounts are in EGP.
+                     * @example 475
+                     */
+                    costPrice: null | number;
+                    /**
+                     * Format: decimal
+                     * @description Two decimal places. Monetary amounts are in EGP.
+                     * @example 475
+                     */
+                    price: null | number;
+                    tiers: null | Record<string, never>;
+                }[];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example [
+                     *       {
+                     *         "variantId": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *         "status": "active",
+                     *         "warnings": [
+                     *           "sample"
+                     *         ],
+                     *         "error": "sample"
+                     *       }
+                     *     ]
+                     */
+                    "application/json": components["schemas"]["GridEditResult"][];
+                };
+            };
+            /** @description No content. The response body is empty. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description CONFLICT */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "The record changed. Reload and try again."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminPostProductsUpdatePreview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "file": "synthetic.xlsx"
+                 *     }
+                 */
+                "multipart/form-data": {
+                    file: components["schemas"]["IFormFile"];
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "sessionId": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *       "rows": 1,
+                     *       "changed": 1,
+                     *       "unchanged": 1,
+                     *       "withErrors": 1,
+                     *       "withWarnings": 1,
+                     *       "issueCounts": {}
+                     *     }
+                     */
+                    "application/json": components["schemas"]["UpdatePreview"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description CONFLICT */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "The record changed. Reload and try again."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminGetProductsUpdateSessionIdDiff: {
+        parameters: {
+            query?: {
+                /** @example 1 */
+                page?: number;
+                /** @example 24 */
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
+                sessionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "row": 1,
+                     *           "sku": "CLEANSER-100",
+                     *           "productId": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *           "mutation": "sample",
+                     *           "changes": [
+                     *             {
+                     *               "field": "sample",
+                     *               "old": "sample",
+                     *               "new": "sample"
+                     *             }
+                     *           ],
+                     *           "issues": [
+                     *             {
+                     *               "row": 1,
+                     *               "column": "sample",
+                     *               "code": "123456",
+                     *               "severity": "sample",
+                     *               "messageEn": "sample",
+                     *               "messageAr": "sample"
+                     *             }
+                     *           ]
+                     *         }
+                     *       ],
+                     *       "page": 1,
+                     *       "limit": 24,
+                     *       "total": 1,
+                     *       "pages": 1
+                     *     }
+                     */
+                    "application/json": components["schemas"]["PagedOfUpdatePlanRow"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminPostProductsUpdateSessionIdApply: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
+                "Idempotency-Key": string;
+            };
+            path: {
+                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
+                sessionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "jobId": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *       "created": 1,
+                     *       "updated": 1,
+                     *       "unchanged": 1,
+                     *       "skipped": 1,
+                     *       "errors": 1
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ImportResult"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description CONFLICT */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "The record changed. Reload and try again."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminGetProductsExport: {
+        parameters: {
+            query?: {
+                /** @example sample */
+                search?: string;
+                /** @example sample */
+                category?: string;
+                /** @example sample */
+                brand?: string;
+                /** @example true */
+                sellOnline?: boolean;
+                /** @example sample */
+                columns?: string;
+                /** @example sample */
+                language?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Download an Excel workbook. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /** @example UEsDBA== */
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": string;
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
                      *       }
                      *     }
                      */
@@ -4661,7 +6521,13 @@ export interface operations {
                      *         "content.write",
                      *         "settings.manage",
                      *         "staff.manage",
-                     *         "audit.view"
+                     *         "audit.view",
+                     *         "catalog.import",
+                     *         "catalog.export",
+                     *         "pricing.view_tiers",
+                     *         "pricing.view_cost",
+                     *         "pricing.write",
+                     *         "pricing.set_website_list"
                      *       ],
                      *       "Admin": [
                      *         "dashboard.view",
@@ -4676,7 +6542,12 @@ export interface operations {
                      *         "newsletter.manage",
                      *         "content.write",
                      *         "settings.manage",
-                     *         "audit.view"
+                     *         "audit.view",
+                     *         "catalog.import",
+                     *         "catalog.export",
+                     *         "pricing.view_tiers",
+                     *         "pricing.view_cost",
+                     *         "pricing.write"
                      *       ],
                      *       "SalesManager": [
                      *         "dashboard.view",
@@ -4685,16 +6556,20 @@ export interface operations {
                      *         "customers.view",
                      *         "customers.contact",
                      *         "reviews.manage",
-                     *         "offers.manage"
+                     *         "offers.manage",
+                     *         "catalog.export",
+                     *         "pricing.view_tiers"
                      *       ],
                      *       "ContentEditor": [
                      *         "catalog.write",
-                     *         "content.write"
+                     *         "content.write",
+                     *         "catalog.export"
                      *       ],
                      *       "Warehouse": [
                      *         "dashboard.view",
                      *         "orders.ship",
-                     *         "inventory.adjust"
+                     *         "inventory.adjust",
+                     *         "catalog.export"
                      *       ]
                      *     }
                      */
@@ -6119,6 +7994,10 @@ export interface operations {
                 onOffer?: boolean;
                 /** @example sample */
                 sort?: string;
+                /** @example true */
+                sellOnline?: boolean;
+                /** @example sample */
+                missing?: string;
             };
             header?: never;
             path?: never;
@@ -6156,7 +8035,12 @@ export interface operations {
                      *           "onHand": 1,
                      *           "stockStatus": "in_stock",
                      *           "status": "active",
-                     *           "onOffer": true
+                     *           "onOffer": true,
+                     *           "sellOnline": true,
+                     *           "missing": [
+                     *             "sample"
+                     *           ],
+                     *           "readyToPublish": true
                      *         }
                      *       ],
                      *       "page": 1,
@@ -6334,7 +8218,8 @@ export interface operations {
                  *         "en": "Cleanser",
                  *         "ar": "غسول"
                  *       },
-                 *       "rowVersion": null
+                 *       "rowVersion": null,
+                 *       "sellOnline": true
                  *     }
                  */
                 "application/json": components["schemas"]["ProductInput"];
@@ -6425,7 +8310,8 @@ export interface operations {
                      *       },
                      *       "archivedAt": "2027-01-01T00:00:00Z",
                      *       "createdAt": "2027-01-01T00:00:00Z",
-                     *       "rowVersion": "sample"
+                     *       "rowVersion": "sample",
+                     *       "sellOnline": true
                      *     }
                      */
                     "application/json": components["schemas"]["ProductDetail"];
@@ -6651,7 +8537,8 @@ export interface operations {
                      *       },
                      *       "archivedAt": "2027-01-01T00:00:00Z",
                      *       "createdAt": "2027-01-01T00:00:00Z",
-                     *       "rowVersion": "sample"
+                     *       "rowVersion": "sample",
+                     *       "sellOnline": true
                      *     }
                      */
                     "application/json": components["schemas"]["ProductDetail"];
@@ -6843,7 +8730,8 @@ export interface operations {
                  *         "en": "Cleanser",
                  *         "ar": "غسول"
                  *       },
-                 *       "rowVersion": "sample"
+                 *       "rowVersion": "sample",
+                 *       "sellOnline": true
                  *     }
                  */
                 "application/json": components["schemas"]["ProductInput"];
@@ -6934,7 +8822,8 @@ export interface operations {
                      *       },
                      *       "archivedAt": "2027-01-01T00:00:00Z",
                      *       "createdAt": "2027-01-01T00:00:00Z",
-                     *       "rowVersion": "sample"
+                     *       "rowVersion": "sample",
+                     *       "sellOnline": true
                      *     }
                      */
                     "application/json": components["schemas"]["ProductDetail"];
@@ -7164,7 +9053,8 @@ export interface operations {
                      *       },
                      *       "archivedAt": "2027-01-01T00:00:00Z",
                      *       "createdAt": "2027-01-01T00:00:00Z",
-                     *       "rowVersion": "sample"
+                     *       "rowVersion": "sample",
+                     *       "sellOnline": true
                      *     }
                      */
                     "application/json": components["schemas"]["ProductDetail"];
@@ -7307,160 +9197,6 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["EmptyInput"];
-            };
-        };
-        responses: {
-            /** @description No content. The response body is empty. */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description UNAUTHENTICATED */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "message": "Sign in to continue."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description FORBIDDEN */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "message": "You do not have permission."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description NOT_FOUND */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "NOT_FOUND",
-                     *         "message": "The requested record was not found."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description CONFLICT */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "CONFLICT",
-                     *         "message": "The record changed. Reload and try again."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description VALIDATION_ERROR */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "VALIDATION_ERROR",
-                     *         "message": "Check the submitted values.",
-                     *         "fields": {
-                     *           "email": "INVALID"
-                     *         }
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description RATE_LIMITED */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "message": "Try again later."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description INTERNAL_ERROR */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INTERNAL_ERROR",
-                     *         "message": "The request could not be completed."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    adminPatchProductsBulk: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                /**
-                 * @example {
-                 *       "action": "archive",
-                 *       "ids": [
-                 *         "01955a19-1781-7301-b368-6ee3610853f8"
-                 *       ],
-                 *       "categoryId": "01955a19-1781-7301-b368-6ee3610853f8",
-                 *       "percent": 10
-                 *     }
-                 */
-                "application/json": components["schemas"]["BulkInput"];
             };
         };
         responses: {
@@ -8803,6 +10539,1552 @@ export interface operations {
                      *       "error": {
                      *         "code": "CONFLICT",
                      *         "message": "The record changed. Reload and try again."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminGetSettingsWebsitePriceList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "code": "123456",
+                     *       "lists": [
+                     *         {
+                     *           "code": "123456",
+                     *           "nameEn": "sample",
+                     *           "nameAr": "sample",
+                     *           "priced": 1,
+                     *           "missing": 1
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["WebsiteListSettings"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminPutSettingsWebsitePriceList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "code": "retail",
+                 *       "confirm": true,
+                 *       "previewToken": "token-from-preview"
+                 *     }
+                 */
+                "application/json": components["schemas"]["WebsiteListConfirm"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "code": "123456",
+                     *       "changed": 1,
+                     *       "hidden": 1
+                     *     }
+                     */
+                    "application/json": components["schemas"]["WebsiteApplied"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description CONFLICT */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "The record changed. Reload and try again."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminPostSettingsWebsitePriceListPreview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "code": "retail"
+                 *     }
+                 */
+                "application/json": components["schemas"]["WebsiteListInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "code": "123456",
+                     *       "changed": 1,
+                     *       "hidden": 1,
+                     *       "averageChangePercent": 475,
+                     *       "maximumChangePercent": 475,
+                     *       "belowPublic": true,
+                     *       "sample": [
+                     *         {
+                     *           "productId": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *           "name": {
+                     *             "en": "Cleanser",
+                     *             "ar": "غسول"
+                     *           },
+                     *           "oldPrice": 475,
+                     *           "newPrice": 475
+                     *         }
+                     *       ],
+                     *       "previewToken": "sample"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["WebsitePreview"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description CONFLICT */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "The record changed. Reload and try again."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminGetSettingsWebsitePriceListConsistency: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "total": 1,
+                     *       "items": [
+                     *         {
+                     *           "variantId": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *           "storePrice": 475,
+                     *           "expected": 475
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ConsistencyResult"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminGetProductsImportTemplate: {
+        parameters: {
+            query?: {
+                /** @example ar */
+                language?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Download an Excel workbook. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /** @example UEsDBA== */
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": string;
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminPostProductsImportPreview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "file": "synthetic.xlsx"
+                 *     }
+                 */
+                "multipart/form-data": {
+                    file: components["schemas"]["IFormFile"];
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "sessionId": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *       "totals": {
+                     *         "rows": 1,
+                     *         "toCreate": 1,
+                     *         "toUpdate": 1,
+                     *         "withErrors": 1,
+                     *         "withWarnings": 1
+                     *       },
+                     *       "brandsToCreate": [
+                     *         "sample"
+                     *       ],
+                     *       "sample": [
+                     *         {
+                     *           "row": 1,
+                     *           "nameAr": "sample",
+                     *           "nameEn": "sample",
+                     *           "sku": "CLEANSER-100",
+                     *           "brandAr": "sample",
+                     *           "brandEn": "sample",
+                     *           "quantity": 1,
+                     *           "cost": 475,
+                     *           "publicPrice": 475,
+                     *           "tiers": {},
+                     *           "existingName": true,
+                     *           "issues": [
+                     *             {
+                     *               "row": 1,
+                     *               "column": "sample",
+                     *               "code": "123456",
+                     *               "severity": "sample",
+                     *               "messageEn": "sample",
+                     *               "messageAr": "sample"
+                     *             }
+                     *           ]
+                     *         }
+                     *       ],
+                     *       "issueCounts": {},
+                     *       "unknownColumns": [
+                     *         "sample"
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ImportPreview"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description CONFLICT */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "The record changed. Reload and try again."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminGetProductsImportSessionIdIssues: {
+        parameters: {
+            query?: {
+                /** @example sample */
+                severity?: string;
+                /** @example 123456 */
+                code?: string;
+                /** @example 1 */
+                page?: number;
+                /** @example 24 */
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
+                sessionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "row": 1,
+                     *           "column": "sample",
+                     *           "code": "123456",
+                     *           "severity": "sample",
+                     *           "messageEn": "sample",
+                     *           "messageAr": "sample"
+                     *         }
+                     *       ],
+                     *       "page": 1,
+                     *       "limit": 24,
+                     *       "total": 1,
+                     *       "pages": 1
+                     *     }
+                     */
+                    "application/json": components["schemas"]["PagedOfImportIssue"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description SESSION_EXPIRED */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SESSION_EXPIRED",
+                     *         "message": "The session or report has expired."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminPostProductsImportSessionIdApply: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
+                "Idempotency-Key": string;
+            };
+            path: {
+                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
+                sessionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "mode": "valid_only",
+                 *       "createBrands": true,
+                 *       "openingStock": true,
+                 *       "sellOnline": false,
+                 *       "skipExistingNames": true
+                 *     }
+                 */
+                "application/json": components["schemas"]["ImportApply"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "jobId": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *       "created": 1,
+                     *       "updated": 1,
+                     *       "unchanged": 1,
+                     *       "skipped": 1,
+                     *       "errors": 1
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ImportResult"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description CONFLICT */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "The record changed. Reload and try again."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description SESSION_EXPIRED */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SESSION_EXPIRED",
+                     *         "message": "The session or report has expired."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminGetProductsImportJobsJobId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "jobId": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *       "status": "active",
+                     *       "created": 1,
+                     *       "updated": 1,
+                     *       "unchanged": 1,
+                     *       "skipped": 1,
+                     *       "errors": 1
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ImportJobStatus"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description SESSION_EXPIRED */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SESSION_EXPIRED",
+                     *         "message": "The session or report has expired."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminGetProductsImportJobsJobIdReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Download an Excel workbook. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /** @example UEsDBA== */
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": string;
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description SESSION_EXPIRED */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SESSION_EXPIRED",
+                     *         "message": "The session or report has expired."
                      *       }
                      *     }
                      */

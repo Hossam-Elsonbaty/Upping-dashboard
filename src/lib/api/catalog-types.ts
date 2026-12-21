@@ -55,6 +55,9 @@ export type ProductStatus = "active" | "inactive" | "archived";
 export type StockStatus = "in" | "low" | "out";
 
 export interface ProductRow {
+  sellOnline?: boolean;
+  missing?: string[];
+  readyToPublish?: boolean;
   id: string;
   slug: string;
   name: Bilingual;
@@ -70,6 +73,8 @@ export interface ProductRow {
 }
 
 export interface ProductFilters {
+  sellOnline?: boolean;
+  missing?: string;
   page: number;
   limit: number;
   q?: string;

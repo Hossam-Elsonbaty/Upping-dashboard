@@ -23,7 +23,7 @@ for (const language of languages) {
       await expect(nav.getByRole("link", { name: english ? "Orders" : "الطلبات", exact: true })).toHaveCount(0);
       await expect(nav.getByRole("link", { name: english ? "Staff" : "الموظفون", exact: true })).toHaveCount(0);
       if (width < 1024) await page.getByRole("button", { name: english ? "Close" : "إغلاق" }).click();
-      await page.getByRole("button", { name: english ? "Profile" : "الملف الشخصي", exact: true }).click();
+      await page.getByRole("button", { name: english ? /^Profile/ : /^الملف الشخصي/ }).click();
       await page.getByRole("menuitem", { name: english ? "Sign out" : "تسجيل الخروج" }).click();
       await expect(page).toHaveURL(/\/login$/);
       expect((await page.request.get("/api/admin/v1/auth/me")).status()).toBe(401);

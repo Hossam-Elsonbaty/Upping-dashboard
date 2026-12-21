@@ -16,6 +16,8 @@ import { useAuth } from "../auth-provider";
 import { DataTable, type Column } from "../data-table";
 import { useLanguage, useToast } from "../providers";
 import { ConfirmDialog, Dialog, fieldStyles, FormField, iconButton, panelStyles, primaryButton, secondaryButton } from "../ui";
+import { ExportDialog } from "./excel-page";
+import { useToolText } from "./tool-text";
 import { apiMessage, CatalogHeading, CatalogImage, SearchBox, StatusPill, storefrontBase, useListUrl, useTaxonomies } from "./common";
 
 const sortLabels = { newest: "newest", name: "nameAsc", price_asc: "priceAsc", price_desc: "priceDesc", stock_asc: "stockAsc" } as const;
@@ -52,6 +54,8 @@ const bulkLabels = { activate: "activate", archive: "archive", category: "change
 
 export function ProductsPage() {
   const { locale, t } = useLanguage();
+  const l = useToolText();
+  const [exportOpen, setExportOpen] = useState(false);
   const { user } = useAuth();
   const client = useQueryClient();
   const notify = useToast();
@@ -64,6 +68,8 @@ export function ProductsPage() {
   const clearSelection = () => dispatch(tableSelectionCleared("products"));
   const [pending, setPending] = useState<Pending | null>(null);
   const filters: ProductFilters = {
+    sellOnline: url.params.has("sellOnline") ? url.params.get("sellOnline") === "true" : undefined,
+    missing: url.params.get("missing") || undefined,
     limit: 12, page: url.page, q: url.query || undefined,
     categoryId: url.params.get("categoryId") || undefined,
     brandId: url.params.get("brandId") || undefined,
@@ -96,7 +102,12 @@ export function ProductsPage() {
     onSuccess: () => { refresh(); setPending(null); clearSelection(); notify(t("saved")); },
     onError: (error: ApiError) => notify(t(apiMessage(error))),
   });
-  const add = canEdit ? <Link href="/products/new" className={primaryButton}><Plus size={17} />{t("addProduct")}</Link> : null;
+  const add = <div className="flex flex-wrap gap-2">
+    {hasPermission(user, ["catalog.import"]) && <><Link className={secondaryButton} href="/products/import">{l("Import","استيراد")}</Link><Link className={secondaryButton} href="/products/update">{l("Update from Excel","تحديث من إكسل")}</Link></>}
+    {canEdit && <Link className={secondaryButton} href="/products/bulk-edit">{l("Bulk edit","تعديل جماعي")}</Link>}
+    {hasPermission(user, ["catalog.export"]) && <button className={secondaryButton} onClick={() => setExportOpen(true)}>{l("Export","تصدير")}</button>}
+    {canEdit && <Link href="/products/new" className={primaryButton}><Plus size={17} />{t("addProduct")}</Link>}
+  </div>;
 
   const columns: Column<ProductRow>[] = [
     ...(canEdit ? [{
@@ -106,7 +117,9 @@ export function ProductsPage() {
     }] : []),
     { id: "product", heading: t("product"), cell: (row) => <div className="flex min-w-[11rem] items-center gap-3">
       <CatalogImage src={row.thumbnailUrl} />
-      <div><Link href={"/products/" + encodeURIComponent(row.id)} className="font-bold text-plum hover:text-primary hover:underline">{row.name[locale]}</Link><div className="text-sm text-muted">{row.brand[locale]}</div></div>
+      <div><Link href={"/products/" + encodeURIComponent(row.id)} className="font-bold text-plum hover:text-primary hover:underline">{row.name[locale]}</Link><div className="text-sm text-muted">{row.brand[locale]}</div>
+        {row.readyToPublish !== undefined && <div className="text-sm">{row.readyToPublish ? l("Ready to publish","جاهز للنشر") : l("Missing","ينقص") + " · " + (row.missing ?? []).join(", ")}</div>}
+      </div>
     </div> },
     { id: "category", heading: t("category"), cell: (row) => <span className="whitespace-nowrap text-muted">{row.category[locale]}</span> },
     { id: "price", heading: t("price"), cell: (row) => <span className="font-semibold whitespace-nowrap">
@@ -142,6 +155,12 @@ export function ProductsPage() {
         {isFiltered && <button className={secondaryButton} onClick={() => { url.reset(); clearSelection(); }}>{t("resetFilters")}</button>}
       </div>
       <div className="grid gap-2 sm:grid-cols-3 2xl:grid-cols-5">
+        <select className={fieldStyles} aria-label={l("Online status","حالة النشر")} value={url.params.get("sellOnline") ?? ""} onChange={e => url.update({sellOnline:e.target.value})}>
+          <option value="">{l("All online statuses","كل حالات النشر")}</option><option value="true">{l("Published online","منشور")}</option><option value="false">{l("Not published online","غير منشور")}</option>
+        </select>
+        <select className={fieldStyles} aria-label={l("Publish readiness","جاهزية النشر")} value={filters.missing ?? ""} onChange={e => url.update({missing:e.target.value})}>
+          {[["","All readiness","كل الحالات"],["any","Any missing","أي نقص"],["price","Missing price","سعر مفقود"],["image","Missing image","صورة مفقودة"],["category","Missing category","فئة مفقودة"],["names","Missing names","أسماء مفقودة"]].map(([v,en,ar]) => <option key={v} value={v}>{l(en,ar)}</option>)}
+        </select>
         {canEdit && <>
         <select className={fieldStyles + " text-sm"} aria-label={t("category")} value={filters.categoryId ?? ""} onChange={(event) => url.update({ categoryId: event.target.value })}>
           <option value="">{t("allCategories")}</option>{categories.data?.map((item) => <option key={item.id} value={item.id}>{item.name[locale]}</option>)}
@@ -168,6 +187,7 @@ export function ProductsPage() {
     <DataTable caption={t("products")} columns={columns} rows={rows} rowKey={(item) => item.id} loading={listing.isPending} error={listing.isError} retry={() => void listing.refetch()}
       pagination={listing.data && { ...listing.data, change: (page) => url.update({ page: String(page) }) }}
       emptyAction={isFiltered ? <button className={secondaryButton} onClick={url.reset}>{t("resetFilters")}</button> : add} />
+    {exportOpen && <Dialog open onOpenChange={setExportOpen} title={l("Export products","تصدير المنتجات")}><ExportDialog close={() => setExportOpen(false)} filters={{search:filters.q, category:filters.categoryId, brand:filters.brandId, sellOnline:filters.sellOnline, missing:filters.missing}} /></Dialog>}
     {pending?.type === "row" && <ConfirmDialog open onOpenChange={(open) => { if (!open && !save.isPending) setPending(null); }} title={t("archiveTitle")} description={t("archiveBody")} action={t("archive")} onConfirm={() => { if (!save.isPending) save.mutate(pending.id); }} />}
     {pending?.type === "bulk" && <Dialog open onOpenChange={(open) => { if (!open && !save.isPending) setPending(null); }} title={t(bulkLabels[pending.action])} description={t(pending.action === "archive" ? "archiveBody" : "bulkConfirm")}>
       <form onSubmit={submitBulk} className="grid gap-3">

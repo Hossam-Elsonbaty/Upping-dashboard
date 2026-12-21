@@ -1,0 +1,26 @@
+[
+  {
+    "path": "/products/import",
+    "performance": 0.72,
+    "accessibility": 1,
+    "version": "13.7.0"
+  },
+  {
+    "path": "/products/update",
+    "performance": 0.73,
+    "accessibility": 1,
+    "version": "13.7.0"
+  },
+  {
+    "path": "/products/bulk-edit",
+    "performance": 0.72,
+    "accessibility": 1,
+    "version": "13.7.0"
+  },
+  {
+    "path": "/settings/website-price-list",
+    "performance": 0.72,
+    "accessibility": 1,
+    "version": "13.7.0"
+  }
+]

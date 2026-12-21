@@ -110,8 +110,8 @@ function Shell({ children }: { children: ReactNode }) {
             <LanguageSwitch />
             {canSeeOrders && <Link className={iconButton + " relative"} href="/orders" aria-label={t("newOrders") + " (" + newCount + ")"}><Bell size={19} />{newCount > 0 && <span className="absolute end-1 top-0.5 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[11px] font-bold text-white">{newCount}</span>}</Link>}
             <Dropdown.Root dir={locale === "ar" ? "rtl" : "ltr"}>
-              <Dropdown.Trigger aria-label={t("profile")} className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-1.5 hover:bg-blush-light sm:px-2">
-                <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-blush text-xs font-bold text-primary">{user.name.split(" ").map((name) => name[0]).slice(0, 2).join("")}</span>
+              <Dropdown.Trigger aria-label={t("profile") + " · " + user.name} className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-1.5 hover:bg-blush-light sm:px-2">
+                <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-blush text-primary"><UserCircle size={20} /></span>
                 <span className="hidden text-start text-sm font-semibold md:block">{user.name}</span><ChevronDown size={14} className="hidden sm:block" />
               </Dropdown.Trigger>
               <Dropdown.Portal>
