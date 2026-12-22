@@ -1,0 +1,36 @@
+{
+  "previewMs": 2881,
+  "previewTotals": {
+    "rows": 3700,
+    "toCreate": 3700,
+    "toUpdate": 0,
+    "withErrors": 0,
+    "withWarnings": 45
+  },
+  "uiTimerTicks": 52,
+  "issuePage2Items": 20,
+  "applyMs": 6467,
+  "importResult": {
+    "jobId": "01a29e39-39c6-74c9-8e9e-ed8450bcbe2f",
+    "created": 3700,
+    "updated": 0,
+    "unchanged": 0,
+    "skipped": 0,
+    "errors": 0
+  },
+  "reportName": "upping-import-01a29e39-39c6-74c9-8e9e-ed8450bcbe2f.xlsx",
+  "reportBytes": 75942,
+  "updatePreviewMs": 2180,
+  "updateApplyMs": 1104,
+  "gridBrowserProfile": {
+    "inputMs": 277,
+    "settledMs": 719,
+    "gridCommits": 1,
+    "renderMs": 9,
+    "longTasks": 2,
+    "longTaskMs": 426
+  },
+  "gridEditingMs": 738,
+  "gridSaveMs": 614,
+  "gridUpdated": 100
+}
