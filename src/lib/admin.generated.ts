@@ -179,7 +179,7 @@ export interface paths {
         head?: never;
         /**
          * Update selected products in bulk
-         * @description Required permission: catalog.write. Example request: PATCH /api/admin/v1/products/bulk. Accepts up to 200 grid changes. Each row returns its own status. The legacy action object remains supported.
+         * @description Required permission: catalog.write. Example request: PATCH /api/admin/v1/products/bulk. Accepts up to 200 grid changes. Each row returns its own status. Omitted price and costPrice leave values unchanged; explicit null clears them. Null tier values clear individual tiers. The legacy action object remains supported.
          */
         patch: operations["adminPatchProductsBulk"];
         trace?: never;
@@ -1942,6 +1942,8 @@ export interface components {
         GridRow: {
             rowVersion: string;
             /** Format: uuid */
+            productId: string;
+            /** Format: uuid */
             variantId: string;
             sku: string;
             nameAr: string;
@@ -1961,8 +1963,8 @@ export interface components {
              * @description Two decimal places. Monetary amounts are in EGP.
              * @example 475
              */
-            costPrice: null | number;
-            tiers: null | Record<string, never>;
+            costPrice?: null | number;
+            tiers?: null | Record<string, never>;
             sellOnline: boolean;
         };
         History: {
@@ -4093,6 +4095,7 @@ export interface operations {
                      *       "items": [
                      *         {
                      *           "rowVersion": "sample",
+                     *           "productId": "01955a19-1781-7301-b368-6ee3610853f8",
                      *           "variantId": "01955a19-1781-7301-b368-6ee3610853f8",
                      *           "sku": "CLEANSER-100",
                      *           "nameAr": "sample",
@@ -4238,21 +4241,21 @@ export interface operations {
                     /** Format: uuid */
                     variantId: string;
                     rowVersion: string;
-                    nameAr: null | string;
-                    nameEn: null | string;
+                    nameAr?: null | string;
+                    nameEn?: null | string;
                     /**
                      * Format: decimal
                      * @description Two decimal places. Monetary amounts are in EGP.
                      * @example 475
                      */
-                    costPrice: null | number;
+                    costPrice?: null | number;
                     /**
                      * Format: decimal
                      * @description Two decimal places. Monetary amounts are in EGP.
                      * @example 475
                      */
-                    price: null | number;
-                    tiers: null | Record<string, never>;
+                    price?: null | number;
+                    tiers?: null | Record<string, never>;
                 }[];
             };
         };
