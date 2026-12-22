@@ -80,6 +80,9 @@ export function MediaPicker({ multiple, excluded = [], onSelect, onClose }: {
   const dispatch = useAppDispatch();
   const client = useQueryClient();
   const data = useQuery({ queryKey: ["media", "picker", query.page, query.settled], queryFn: () => listMedia({ page: query.page, limit: 9, q: query.settled }) });
+  const selectedOutsidePage = selected
+    .filter((id) => !data.data?.items.some((asset) => asset.id === id))
+    .flatMap((id) => client.getQueryData<MediaAsset>(["media", "asset", id]) ?? []);
   const toggle = (asset: MediaAsset) => {
     client.setQueryData(["media", "asset", asset.id], asset);
     dispatch(pickerAssetToggled({ id: asset.id, multiple: !!multiple }));
@@ -106,6 +109,12 @@ export function MediaPicker({ multiple, excluded = [], onSelect, onClose }: {
         <span className="block truncate py-1">{asset.alt[locale] || asset.name}</span>
       </button>)}
     </div> : <EmptyState />)}
+    {!!selectedOutsidePage.length && <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" aria-label={t("selected")}>
+      {selectedOutsidePage.map((asset) => <button key={asset.id} type="button" className="overflow-hidden rounded-lg border border-primary bg-blush p-1.5 text-start text-sm" aria-pressed="true" onClick={() => toggle(asset)}>
+        <CatalogImage src={asset.thumbnailUrl} className="aspect-square w-full rounded-md" sizes="150px" />
+        <span className="block truncate py-1">{asset.alt[locale] || asset.name}</span>
+      </button>)}
+    </div>}
     {data.data && <PageControls {...data.data} change={(page) => setQuery((value) => ({ ...value, page }))} />}
     <div className="flex flex-wrap justify-end gap-2">
       <button type="button" className={secondaryButton} onClick={onClose}>{t("cancel")}</button>

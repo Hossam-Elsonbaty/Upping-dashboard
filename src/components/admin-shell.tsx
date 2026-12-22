@@ -108,7 +108,7 @@ function Shell({ children }: { children: ReactNode }) {
           </div>
           <div className="flex min-w-0 shrink-0 items-center gap-1 sm:gap-3">
             <LanguageSwitch />
-            {canSeeOrders && <Link className={iconButton + " relative"} href="/orders" aria-label={t("newOrders") + " (" + newCount + ")"}><Bell size={19} />{newCount > 0 && <span className="absolute end-1 top-0.5 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[11px] font-bold text-white">{newCount}</span>}</Link>}
+            {canSeeOrders && <div className="relative"><Link className={iconButton} href="/orders" aria-label={t("newOrders") + " (" + newCount + ")"}><Bell size={19} aria-hidden="true" /></Link>{newCount > 0 && <span aria-hidden="true" className="pointer-events-none absolute end-1 top-0.5 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[11px] font-bold text-white">{newCount}</span>}</div>}
             <Dropdown.Root dir={locale === "ar" ? "rtl" : "ltr"}>
               <Dropdown.Trigger aria-label={t("profile") + " · " + user.name} className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-1.5 hover:bg-blush-light sm:px-2">
                 <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-blush text-primary"><UserCircle size={20} /></span>
