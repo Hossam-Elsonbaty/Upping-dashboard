@@ -23,6 +23,8 @@ test.beforeEach(async ({ page, baseURL }) => {
   await page.context().addCookies([{ name: "upping_admin_locale", value: "en", url: baseURL! }]);
 });
 
+test.describe("Signed-out login", () => {
+test.use({ storageState: { cookies: [], origins: [] } });
 test("Staff login, /me permissions, HttpOnly session, live routes and logout", async ({ page, baseURL }) => {
   await page.goto("/products");
   await expect(page).toHaveURL(/login\?returnTo=/);
@@ -68,11 +70,12 @@ test("Staff login, /me permissions, HttpOnly session, live routes and logout", a
   await expired.getByRole("button", { name: t.signIn }).click();
   await expect(page).toHaveURL(/login\?returnTo=%2Fproducts/);
 });
+});
 
 test.describe("Seeded API", () => {
   let session: Awaited<ReturnType<BrowserContext["cookies"]>>;
-  test.beforeAll(async ({ request, baseURL }) => {
-    const result = await request.post(admin + "/auth/login", { data: owner, headers: { Origin: baseURL! } });
+  test.beforeAll(async ({ request }) => {
+    const result = await request.get(admin + "/auth/me");
     expect(result.status()).toBe(200);
     session = (await request.storageState()).cookies.filter(c => c.name === cookie && c.httpOnly);
     expect(session.length).toBe(1);

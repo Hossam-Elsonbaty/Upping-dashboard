@@ -6,12 +6,15 @@ const tls = cert && key ? ` --experimental-https-cert "${cert}" --experimental-h
   (ca ? ` --experimental-https-ca "${ca}"` : "") : "";
 
 export default defineConfig({
+  globalSetup: "./e2e-live/auth-setup.ts",
   testDir: "./e2e-live",
   outputDir: "test-results/live",
   workers: 1,
   timeout: 120000,
   expect: { timeout: 20000 },
   use: {
+    storageState: "test-results/auth/Owner.json",
+    extraHTTPHeaders: { Origin: url },
     baseURL: url,
     actionTimeout: 25000,
     channel: process.env.PLAYWRIGHT_CHANNEL || undefined,

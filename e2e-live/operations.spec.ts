@@ -1,3 +1,4 @@
+import { roleCookies } from "./auth-setup";
 import { test, expect, type APIRequestContext, type APIResponse, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -27,11 +28,16 @@ async function login(req:APIRequestContext,email:string, pass=password) {
   return (await checked(await req.post(admin+"/auth/login",{headers,data:{email,password:pass}}))).json();
 }
 async function fixture(req: APIRequestContext) {
-  const rows: ProductRow[] = (await get(req,"/products?limit=100")).items;
-  for(const row of rows.filter(r=>r.status==="active" && r.priceFrom < 500 && r.onHand >= 5).sort((a,b)=>a.priceFrom-b.priceFrom)) {
+  const rows: ProductRow[] = (await get(req,"/products?limit=100&sellOnline=true")).items;
+  for(const row of rows.filter(r=>r.status==="active" && r.sellOnline && r.priceFrom < 500 && r.onHand >= 5).sort((a,b)=>a.priceFrom-b.priceFrom)) {
     const product: ProductDetail = await get(req,"/products/"+row.id);
-    const variant = product.variants.find(v=>v.isActive && v.onHand >= 5);
-    if(variant) return {product,variant,items:[{variantId:variant.id,quantity:1}]};
+    for (const variant of product.variants.filter(v=>v.isActive && v.price > 0 && v.onHand >= 5)) {
+      const items = [{variantId:variant.id,quantity:1}];
+      const quote = await req.post(store+"/checkout/quote",{headers,data:{items}});
+      if (quote.status() === 409) continue;
+      await checked(quote);
+      return {product,variant,items};
+    }
   }
   throw Error("Seed a product with sufficient stock");
 }
@@ -64,7 +70,7 @@ async function transition(page:Page, action:string, status:string){
 let session: Awaited<ReturnType<APIRequestContext["storageState"]>>["cookies"];
 let order:string;
 test.beforeAll(async ({request})=>{
-  await login(request,owner);
+
   session=(await request.storageState()).cookies;
   order=(await place(request)).orderNumber;
 });
@@ -73,9 +79,10 @@ test.beforeEach(async ({page,baseURL})=>{
 });
 
 for(const role of ["Owner","Admin","SalesManager","ContentEditor","Warehouse"]){
-  test(role+" navigation, access boundaries and delivery contacts",async({page})=>{
+  test(role+" navigation, access boundaries and delivery contacts",async({page,baseURL})=>{
     if(role==="Owner") await page.context().addCookies(session);
-    else expect((await login(page.request,role.toLowerCase()+"@upping.test")).role).toBe(role);
+    else { await page.context().clearCookies(); await page.context().addCookies(await roleCookies(role)); }
+    await page.context().addCookies([{name:"upping_admin_locale",value:"en",url:baseURL!}]);
     const fulfillment=role!=="ContentEditor";
     const directory=fulfillment && role!=="Warehouse";
     const settings=role==="Owner"||role==="Admin";
@@ -95,7 +102,7 @@ for(const role of ["Owner","Admin","SalesManager","ContentEditor","Warehouse"]){
     }
     if(role!=="Owner"){
       await page.goto(directory?"/staff":"/customers");
-      await expect(page.getByRole("heading",{name:"Access denied"})).toBeVisible();
+      await expect(page.getByText("403",{exact:true})).toBeVisible();
     }
     const url="/orders/"+order;
     if(!fulfillment){

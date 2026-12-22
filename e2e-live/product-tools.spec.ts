@@ -1,3 +1,4 @@
+import { roleCookies } from "./auth-setup";
 import { test, expect, type Page, type BrowserContext } from "@playwright/test";
 import { workbook } from "./product-tools-fixture";
 import { inflateRawSync } from "node:zlib";
@@ -5,11 +6,8 @@ import { readFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
 const base = "/api/admin/v1";
 let cookies: Awaited<ReturnType<BrowserContext["cookies"]>>;
-test.beforeAll(async ({request}) => {
-  if (!process.env.UPPING_OWNER_PASSWORD) throw new Error("Set UPPING_OWNER_PASSWORD for the isolated seeded API");
-  const r = await request.post(base + "/auth/login", {data:{email:process.env.UPPING_OWNER_EMAIL || "dashboard-owner@upping.test",password:process.env.UPPING_OWNER_PASSWORD}});
-  expect(r.status()).toBe(200);
-  cookies = (await request.storageState()).cookies;
+test.beforeAll(async () => {
+  cookies = await roleCookies("Owner");
 });
 test.beforeEach(async ({page}) => {
   await page.context().addCookies(cookies);
@@ -122,6 +120,8 @@ test("Export downloads Arabic and English sheets with matching directions", asyn
     else expect(entries["xl/worksheets/sheet1.xml"].includes('rightToLeft="1"')).toBeFalsy();
     const strings=Object.values(entries).join("");
     expect(strings).toContain(language==="ar"?"سعر جمهور":"Public price");
+    expect(strings).toContain(language==="ar"?"ظاهر على الموقع":"Shown on website");
+    expect(strings).toContain(language==="ar"?"قائمة أسعار الموقع":"Website price list");
     if (language === "ar") await page.getByRole("button",{name:"Export",exact:true}).click();
   }
 });
@@ -147,26 +147,22 @@ test("Owner previews website list with warning and typed confirmation", async ({
   const preview=await reset.json();
   expect((await page.request.put(base+"/settings/website-price-list",{data:{code:"public",confirm:true,previewToken:preview.previewToken}})).ok()).toBeTruthy();
 });
-test("Role permissions hide import and owner settings", async ({page,request}) => {
-  const r=await request.post(base+"/auth/login",{data:{email:"salesmanager@upping.test",password:process.env.UPPING_OWNER_PASSWORD}});
-  expect(r.status()).toBe(200);
+test("Role permissions hide import and owner settings", async ({page}) => {
   await page.context().clearCookies();
-  await page.context().addCookies((await request.storageState()).cookies);
+  await page.context().addCookies(await roleCookies("SalesManager"));
   await page.goto("/products");
   await expect(page.getByRole("button",{name:/^Export$|^تصدير$/})).toBeVisible();
   await expect(page.getByRole("link",{name:/^Import$|^استيراد$/})).toHaveCount(0);
   await page.goto("/settings/website-price-list");
   await expect(page.getByText("403",{exact:true})).toBeVisible();
 });
-test("Content editor and warehouse cannot view private prices", async ({page,request}) => {
-  for (const role of ["contenteditor","warehouse"]) {
-    const login=await request.post(base+"/auth/login",{data:{email:role+"@upping.test",password:process.env.UPPING_OWNER_PASSWORD}});
-    expect(login.status()).toBe(200);
-    const data=await (await request.get(base+"/products/bulk",{params:{limit:1}})).json();
+test("Content editor and warehouse cannot view private prices", async ({page}) => {
+  for (const role of ["ContentEditor","Warehouse"]) {
+    await page.context().clearCookies();
+    await page.context().addCookies(await roleCookies(role));
+    const data=await (await page.request.get(base+"/products/bulk",{params:{limit:1}})).json();
     expect(data.items[0].costPrice).toBeFalsy();
     expect(data.items[0].tiers).toBeFalsy();
-    await page.context().clearCookies();
-    await page.context().addCookies((await request.storageState()).cookies);
     await page.goto("/products");
     await expect(page.getByRole("button",{name:/^Export$|^تصدير$/})).toBeVisible();
     await expect(page.getByRole("link",{name:/^Import$|^استيراد$/})).toHaveCount(0);
