@@ -34,7 +34,7 @@ export default function ResetPage({ searchParams }: { searchParams: Promise<{ em
       }}>
         <h1 className="text-2xl font-bold text-primary">{t("resetTitle")}</h1>
         <p className="text-muted">{t("resetHint")}</p>
-        <label className="grid gap-1">{t("email")}<input className={fieldStyles} name="email" type="email" dir="ltr" autoComplete="username" defaultValue={initialEmail} required /></label>
+        <label className="grid gap-1">{t("email")}<input key={initialEmail} className={fieldStyles} name="email" type="email" dir="ltr" autoComplete="username" defaultValue={initialEmail} readOnly={Boolean(initialEmail)} required /></label>
         <label className="grid gap-1">{t("resetCode")}<input className={fieldStyles} name="code" dir="ltr" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} autoComplete="one-time-code" required /></label>
         {(["newPassword","confirmation"] as const).map(name =>
           <label className="grid gap-1" key={name}>{t(name === "newPassword" ? name : "repeatPassword")}
