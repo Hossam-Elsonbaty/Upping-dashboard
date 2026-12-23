@@ -86,6 +86,24 @@ function user(record: StaffRecord) {
     permissions: rolePermissions[record.role],
   };
 }
+export function updateProfile(email: string, name: unknown, phone: unknown) {
+  if (typeof name !== "string" || !name.trim() || name.trim().length > 150) return null;
+  if (phone != null && (typeof phone !== "string" || phone.length > 40)) return null;
+  let normalized = typeof phone === "string" ? phone.trim() : "";
+  if (normalized) {
+    normalized = normalized.replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) - (digit <= "٩" ? 0x660 : 0x6f0)));
+    if (!/^[\d+ ()-]+$/.test(normalized)) return null;
+    normalized = normalized.replace(/\D/g, "").replace(/^00/, "");
+    if (/^01\d{9}$/.test(normalized)) normalized = "20" + normalized.slice(1);
+    if (!/^[1-9]\d{7,14}$/.test(normalized)) return null;
+    normalized = "+" + normalized;
+  }
+  const record = staffDirectory().find(s => s.email === email && s.active);
+  if (!record) return null;
+  record.name = name.trim();
+  record.phone = normalized || null;
+  return { name: record.name, email: record.email, phone: record.phone };
+}
 export function startSession(input: Partial<LoginInput>) {
   const email = typeof input.email === "string" ? input.email.toLowerCase().trim() : "";
   const record = staffDirectory().find((s) => s.active && s.email === email);

@@ -4,7 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { mockSessionCookie, sessionCookieName } from "@/lib/session";
 import { backendOrigin, liveAreas } from "@/lib/api-routing";
 import type { StaffUser } from "@/lib/permissions";
-import { finishReset, endSession, getSession, sessionSeconds, startSession, updatePassword } from "@/lib/mock/auth";
+import { finishReset, endSession, getSession, sessionSeconds, startSession, updatePassword, updateProfile } from "@/lib/mock/auth";
 import { mockDashboard } from "@/lib/mock/dashboard";
 import { handleCatalog } from "@/lib/mock/catalog-handlers";
 import { handleMarketing } from "@/lib/mock/marketing-handlers";
@@ -93,6 +93,15 @@ async function handle(request: NextRequest, context: RouteContext<"/api/admin/v1
         const user = backendUser ?? getSession(token);
         if (!user) return problem(401, "UNAUTHENTICATED", "Sign in to continue");
         if (key === "GET auth/me") return NextResponse.json(user);
+        if (key === "GET auth/profile") {
+          const record = staffDirectory().find(s => s.email === user.email);
+          return record ? NextResponse.json({ name: record.name, email: record.email, phone: record.phone ?? null }) : notFound();
+        }
+        if (key === "PATCH auth/profile") {
+          const input = await request.json().catch(() => null);
+          const profile = input && Object.keys(input).every(k => ["name", "phone"].includes(k)) && updateProfile(user.email, input.name, input.phone);
+          return profile ? NextResponse.json(profile) : problem(422, "VALIDATION_ERROR", "Check the profile fields");
+        }
         if (key === "POST auth/change-password") {
           const fields = updatePassword(user.email, (await request.json().catch(() => ({}))) ?? {});
           return fields

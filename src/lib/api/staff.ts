@@ -7,6 +7,7 @@ export interface StaffRecord {
   email: string;
   role: Role;
   active: boolean;
+  phone?: string | null;
 }
 export type StaffInput = Omit<components["schemas"]["StaffInput"], "role"> & { role: Role };
 export async function listStaff(params: { page: number; limit: number; q?: string }) {

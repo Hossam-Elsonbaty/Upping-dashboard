@@ -4,6 +4,16 @@ import type { StaffUser } from "@/lib/permissions";
 
 export type LoginInput = components["schemas"]["LoginInput"] & { turnstile?: string }
 export interface PasswordInput { currentPassword: string; newPassword: string }
+export interface StaffProfile { name: string; email: string; phone: string | null }
+export interface StaffProfileInput { name: string; phone: string | null }
+
+export async function getStaffProfile() {
+  return (await api.get<StaffProfile>("/auth/profile")).data;
+}
+
+export async function updateStaffProfile(input: StaffProfileInput) {
+  return (await api.patch<StaffProfile>("/auth/profile", input)).data;
+}
 
 export async function login({ turnstile, ...input }: LoginInput): Promise<StaffUser> {
   return (await api.post<StaffUser>("/auth/login", input, { headers: turnstile ? { "X-Turnstile-Token": turnstile } : {} })).data;
