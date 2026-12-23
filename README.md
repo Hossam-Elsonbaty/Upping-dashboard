@@ -71,7 +71,7 @@ Set the following Vercel variables before building. Rebuild when changing public
 - NEXT_PUBLIC_MEDIA_URL must be the actual public HTTPS R2 media origin matching Storage:CloudflareR2:PublicUrl. Replace the illustrative hostname in .env.example. It controls image optimization and CSP.
 - NEXT_PUBLIC_TURNSTILE_SITE_KEY enables the Cloudflare login challenge. Register the dashboard hostname and configure Turnstile:Secret only on the API. Leave the public key blank for local development or mocks.
 - NEXT_PUBLIC_USE_MOCKS=0 and empty NEXT_PUBLIC_MOCK_AREAS enable all live routes. NEXT_PUBLIC_STOREFRONT_URL points to the public store.
-- Apply backend migrations through StaffResetOtp. Configure email delivery and run the outbox job each minute. Staff creation sends a random, unshown initial password required by the API. The Owner then chooses Send reset email. The recipient visits /reset-password. In standalone mock mode only, use 123456 within five minutes of requesting a reset.
+- Apply backend migrations through StaffResetOtp and configure Brevo email delivery. Staff creation queues a setup code automatically. The recipient visits /reset-password with their email, code and chosen password. An Owner can also request a replacement code. In standalone mock mode only, use 123456 within five minutes of requesting a reset.
 
 Run `npm run api:generate` with the sibling UppingBackend/openapi/admin.json present. Commit src/lib/admin.generated.ts. Run `npm run api:check` in CI with both checkouts to reject drift. The openapi-typescript development dependency produces deterministic TypeScript declarations directly from the API without adding runtime dependencies to the browser bundle.
 
