@@ -2,6 +2,10 @@
 
 Standalone staff dashboard for Upping. Node 20.19+ is required.
 
+## Deployment mode
+
+Set `NEXT_PUBLIC_APP_ENV` to `staging` or `production` in Vercel under **Project Settings → Environment Variables**, then redeploy. See [LAUNCH_ENV.md](./LAUNCH_ENV.md) for dashboard behavior and the storefront staging requirements. The dashboard remains private and noindex in both modes.
+
 Keep this repository private. It contains the staff dashboard and mock implementations of admin workflows.
 
 ```sh

@@ -36,6 +36,8 @@ All admin groups are live by default. The generated schemas in src/lib/admin.gen
 
 | Client function | Method and path | Query | Request body | Success status and response |
 |---|---|---|---|---|
+| `getStaffProfile` | `GET /auth/profile` | — | — | `200 StaffProfile` |
+| `updateStaffProfile` | `PATCH /auth/profile` | — | `StaffProfileInput` | `200 StaffProfile` |
 | `login` | `POST /auth/login` | — | `LoginInput` | `200 StaffUser` |
 | `getMe` | `GET /auth/me` | — | — | `200 StaffUser` |
 | `logout` | `POST /auth/logout` | — | `{}` | `204` |
@@ -518,6 +520,7 @@ interface StaffRecord {
   email: string;
   role: Role;
   active: boolean;
+  phone?: string | null;
 }
 type StaffInput = Omit<components["schemas"]["StaffInput"], "role"> & { role: Role };
 type Permission =
@@ -541,6 +544,10 @@ type Locale = "ar" | "en";
 
 ```ts
 type S = components["schemas"];
+
+ interface StaffProfile { name: string; email: string; phone: string | null }
+
+ interface StaffProfileInput { name: string; phone: string | null }
 
 type GridRow = S["GridRow"];
 
