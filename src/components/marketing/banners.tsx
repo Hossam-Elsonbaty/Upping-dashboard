@@ -1,4 +1,5 @@
 "use client";
+import { useIsOwner } from "../owner-deletion";
 
 import { useState, useEffect, useId } from "react";
 import { FormProvider, useForm, useWatch, type UseFormReturn } from "react-hook-form";
@@ -25,6 +26,7 @@ const choices = {
 } as const;
 
 export function BannersPage() {
+  const owner = useIsOwner();
   const { locale, t } = useLanguage();
   const list = useMarketingList("banners", listBanners);
   const client = useQueryClient();
@@ -67,7 +69,7 @@ export function BannersPage() {
         { id: "status", heading: t("status"), cell: (item) => <ScheduleBadge status={item.status} /> },
         { id: "actions", heading: t("actions"), cell: (item) => <div className="flex">
           <Link className={iconButton} aria-label={t("edit") + " · " + item.title[locale]} href={"/banners/" + encodeURIComponent(item.id)}><Pencil size={17} /></Link>
-          <button className={iconButton + " text-danger"} aria-label={t("delete") + " · " + item.title[locale]} onClick={() => setRemove(item)}><Trash2 size={17} /></button>
+          {owner && <button className={iconButton + " text-danger"} aria-label={t("delete") + " · " + item.title[locale]} onClick={() => setRemove(item)}><Trash2 size={17} /></button>}
         </div> },
       ]} />
     <ConfirmDialog open={!!remove} onOpenChange={(open) => { if (!open && !drop.isPending) setRemove(null); }} title={t("deleteBanner")} description={t("deleteBannerBody")} action={t("delete")}

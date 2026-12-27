@@ -14,11 +14,13 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { draftChanged, draftClosed, draftOpened, draftStepChanged, draftTargetToggled, selectOfferDraft, type OfferStep } from "@/store/offer-draft";
 import { DataTable } from "../data-table";
 import { useLanguage, useNavigationGuard, useToast } from "../providers";
+import { useOwnerDeletion } from "../owner-deletion";
 import { BilingualField, ConfirmDialog, ErrorState, fieldStyles, FormField, LoadingState, panelStyles, primaryButton, secondaryButton } from "../ui";
 import { apiMessage, CatalogHeading, messageKey, PageControls, SearchBox } from "../catalog/common";
 import { DateInput, DiscountText, MarketingBreadcrumb, MarketingList, ScheduleBadge, ScheduleCell, useFormGuard, useMarketingList } from "./shared";
 
 export function OffersPage() {
+  const deletion = useOwnerDeletion("offers");
   const { locale, t } = useLanguage();
   const notify = useToast();
   const client = useQueryClient();
@@ -42,13 +44,17 @@ export function OffersPage() {
         { id: "value", heading: t("discountValue"), cell: (item) => <DiscountText {...item} /> },
         { id: "schedule", heading: t("schedule"), cell: (item) => <ScheduleCell {...item} /> },
         { id: "status", heading: t("status"), cell: (item) => <ScheduleBadge status={item.status} /> },
-        { id: "actions", heading: t("actions"), cell: (item) => item.status !== "ended" && <div className="flex flex-wrap gap-1 whitespace-nowrap">
+        { id: "actions", heading: t("actions"), cell: (item) => <div className="flex flex-wrap gap-1 whitespace-nowrap">
+          {item.status !== "ended" && <>
           <Link className={secondaryButton} href={"/offers/" + encodeURIComponent(item.id)} aria-label={t("edit") + " · " + item.name[locale]}>{t("edit")}</Link>
           <button className={secondaryButton + " text-danger"} aria-label={t("endNow") + " · " + item.name[locale]} onClick={() => setEnding(item)}>{t("endNow")}</button>
+          </>}
+          {deletion.owner && <button className={secondaryButton + " text-danger"} disabled={deletion.busy} onClick={() => void deletion.request(item.id, item.name[locale])}>{t("delete")}</button>}
         </div> },
       ]} />
     <ConfirmDialog open={!!ending} onOpenChange={(open) => { if (!open && !end.isPending) setEnding(null); }} title={t("endOffer")} description={t("endOfferBody")} action={t("endNow")}
       onConfirm={() => { if (ending && !end.isPending) end.mutate(ending.id); }} />
+    {deletion.dialog}
   </>;
 }
 

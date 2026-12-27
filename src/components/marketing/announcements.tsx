@@ -1,4 +1,5 @@
 "use client";
+import { useIsOwner } from "../owner-deletion";
 
 import { useState, type FormEvent } from "react";
 import { useForm, FormProvider } from "react-hook-form";
@@ -58,6 +59,7 @@ function AnnouncementForm({ current, close }: { current?: Announcement; close: (
 }
 
 export function AnnouncementsPage() {
+  const owner = useIsOwner();
   const { locale, t } = useLanguage();
   const notify = useToast();
   const client = useQueryClient();
@@ -80,7 +82,7 @@ export function AnnouncementsPage() {
         { id: "status", heading: t("status"), cell: (item) => <ScheduleBadge status={item.status} /> },
         { id: "actions", heading: t("actions"), cell: (item) => <div className="flex">
           <button className={iconButton} aria-label={t("edit") + " · " + item.text[locale]} onClick={() => setForm(item)}><Pencil size={17} /></button>
-          <button className={iconButton + " text-danger"} aria-label={t("delete") + " · " + item.text[locale]} onClick={() => setRemove(item)}><Trash2 size={17} /></button>
+          {owner && <button className={iconButton + " text-danger"} aria-label={t("delete") + " · " + item.text[locale]} onClick={() => setRemove(item)}><Trash2 size={17} /></button>}
         </div> },
       ]} />
     {form && <AnnouncementForm current={form === "new" ? undefined : form} close={() => setForm(null)} />}

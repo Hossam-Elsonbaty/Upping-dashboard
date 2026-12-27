@@ -1,4 +1,5 @@
 "use client";
+import { useIsOwner } from "../owner-deletion";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link2, Pencil, Trash2 } from "lucide-react";
@@ -55,6 +56,7 @@ function AssetDetails({ asset, onClose }: { asset: MediaAsset; onClose: () => vo
 }
 
 export function MediaPage() {
+  const owner = useIsOwner();
   const { locale, t } = useLanguage();
   const notify = useToast();
   const client = useQueryClient();
@@ -112,7 +114,7 @@ export function MediaPage() {
             <div className="flex flex-wrap">
               <button className={iconButton} aria-label={t("editMedia") + " · " + asset.name} onClick={() => setDetails(asset)}><Pencil size={16} /></button>
               <button className={iconButton} aria-label={t("copyUrl") + " · " + asset.name} onClick={() => void copy(asset)}><Link2 size={17} /></button>
-              <button className={iconButton + " text-danger"} aria-label={t("delete") + " · " + asset.name} title={asset.usedIn.length ? t("mediaUsed") : t("delete")} disabled={asset.usedIn.length > 0} onClick={() => setRemove(asset)}><Trash2 size={16} /></button>
+              {owner && <button className={iconButton + " text-danger"} aria-label={t("delete") + " · " + asset.name} title={asset.usedIn.length ? t("mediaUsed") : t("delete")} disabled={asset.usedIn.length > 0} onClick={() => setRemove(asset)}><Trash2 size={16} /></button>}
             </div>
           </div>
         </li>)}

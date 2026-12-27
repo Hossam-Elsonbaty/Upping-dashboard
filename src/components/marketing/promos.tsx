@@ -4,7 +4,8 @@ import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ClipboardList, Pencil, Plus } from "lucide-react";
+import { ClipboardList, Pencil, Plus, Trash2 } from "lucide-react";
+import { useOwnerDeletion } from "../owner-deletion";
 import { listPromoRedemptions, listPromos, savePromo } from "@/lib/api/promos";
 import type { Promo, PromoInput } from "@/lib/api/marketing-types";
 import type { ApiError } from "@/lib/api/client";
@@ -88,6 +89,7 @@ function UsageDialog({ promo, close }: { promo: Promo; close: () => void }) {
 }
 
 export function PromoCodesPage() {
+  const deletion = useOwnerDeletion("promo-codes");
   const { locale, t } = useLanguage();
   const [form, setForm] = useState<Promo | "new" | null>(null);
   const [usage, setUsage] = useState<Promo | null>(null);
@@ -104,9 +106,11 @@ export function PromoCodesPage() {
         { id: "actions", heading: t("actions"), cell: (item) => <div className="flex">
           <button className={iconButton} aria-label={t("edit") + " · " + item.code} onClick={() => setForm(item)}><Pencil size={17} /></button>
           <button className={iconButton} aria-label={t("viewUsage") + " · " + item.code} onClick={() => setUsage(item)}><ClipboardList size={17} /></button>
+          {deletion.owner && <button className={iconButton + " text-danger"} disabled={deletion.busy} aria-label={t("delete") + " · " + item.code} onClick={() => void deletion.request(item.id, item.code)}><Trash2 size={17} /></button>}
         </div> },
       ]} />
     {form && <PromoForm current={form === "new" ? undefined : form} close={() => setForm(null)} />}
     {usage && <UsageDialog promo={usage} close={() => setUsage(null)} />}
+    {deletion.dialog}
   </>;
 }

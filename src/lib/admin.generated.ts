@@ -656,6 +656,54 @@ export interface paths {
         patch: operations["adminPatchReviewsStatus"];
         trace?: never;
     };
+    "/api/admin/v1/products/{id}/deletion-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Check permanent deletion dependencies
+         * @description Required permission: role Owner. Example request: GET /api/admin/v1/products/{id}/deletion-check. Owner-only dependency counts for permanent deletion.
+         */
+        get: operations["adminGetProductsIdDeletionCheck"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/v1/products/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get product
+         * @description Required permission: catalog.write or inventory.adjust. Example request: GET /api/admin/v1/products/{id}.
+         */
+        get: operations["adminGetProductsId"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete product
+         * @description Required permission: role Owner. Example request: DELETE /api/admin/v1/products/{id}.
+         */
+        delete: operations["adminDeleteProductsId"];
+        options?: never;
+        head?: never;
+        /**
+         * Update product
+         * @description Required permission: catalog.write. Example request: PATCH /api/admin/v1/products/{id}.
+         */
+        patch: operations["adminPatchProductsId"];
+        trace?: never;
+    };
     "/api/admin/v1/products": {
         parameters: {
             query?: never;
@@ -678,30 +726,6 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
-        trace?: never;
-    };
-    "/api/admin/v1/products/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get product
-         * @description Required permission: catalog.write or inventory.adjust. Example request: GET /api/admin/v1/products/{id}.
-         */
-        get: operations["adminGetProductsId"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Update product
-         * @description Required permission: catalog.write. Example request: PATCH /api/admin/v1/products/{id}.
-         */
-        patch: operations["adminPatchProductsId"];
         trace?: never;
     };
     "/api/admin/v1/products/{id}/duplicate": {
@@ -744,6 +768,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/v1/categories/{id}/deletion-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Check permanent deletion dependencies
+         * @description Required permission: catalog.write and role Owner. Example request: GET /api/admin/v1/categories/{id}/deletion-check. Owner-only dependency counts for permanent deletion.
+         */
+        get: operations["adminGetCategoriesIdDeletionCheck"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/v1/categories/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete category
+         * @description Required permission: catalog.write and role Owner. Example request: DELETE /api/admin/v1/categories/{id}.
+         */
+        delete: operations["adminDeleteCategoriesId"];
+        options?: never;
+        head?: never;
+        /**
+         * Update category
+         * @description Required permission: catalog.write. Example request: PATCH /api/admin/v1/categories/{id}.
+         */
+        patch: operations["adminPatchCategoriesId"];
+        trace?: never;
+    };
     "/api/admin/v1/categories": {
         parameters: {
             query?: never;
@@ -768,26 +836,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/v1/categories/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Update category
-         * @description Required permission: catalog.write. Example request: PATCH /api/admin/v1/categories/{id}.
-         */
-        patch: operations["adminPatchCategoriesId"];
-        trace?: never;
-    };
     "/api/admin/v1/categories/reorder": {
         parameters: {
             query?: never;
@@ -806,6 +854,50 @@ export interface paths {
          * @description Required permission: catalog.write. Example request: PATCH /api/admin/v1/categories/reorder.
          */
         patch: operations["adminPatchCategoriesReorder"];
+        trace?: never;
+    };
+    "/api/admin/v1/brands/{id}/deletion-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Check permanent deletion dependencies
+         * @description Required permission: catalog.write and role Owner. Example request: GET /api/admin/v1/brands/{id}/deletion-check. Owner-only dependency counts for permanent deletion.
+         */
+        get: operations["adminGetBrandsIdDeletionCheck"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/v1/brands/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete brand
+         * @description Required permission: catalog.write and role Owner. Example request: DELETE /api/admin/v1/brands/{id}.
+         */
+        delete: operations["adminDeleteBrandsId"];
+        options?: never;
+        head?: never;
+        /**
+         * Update brand
+         * @description Required permission: catalog.write. Example request: PATCH /api/admin/v1/brands/{id}.
+         */
+        patch: operations["adminPatchBrandsId"];
         trace?: never;
     };
     "/api/admin/v1/brands": {
@@ -830,26 +922,6 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
-        trace?: never;
-    };
-    "/api/admin/v1/brands/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Update brand
-         * @description Required permission: catalog.write. Example request: PATCH /api/admin/v1/brands/{id}.
-         */
-        patch: operations["adminPatchBrandsId"];
         trace?: never;
     };
     "/api/admin/v1/brands/reorder": {
@@ -1111,7 +1183,7 @@ export interface paths {
         put?: never;
         /**
          * Upload a product or banner image
-         * @description Required permission: catalog.write or content.write. Example request: POST /api/admin/v1/media.
+         * @description Required permission: catalog.write or content.write. Example request: POST /api/admin/v1/media. Upload one JPEG, PNG or WebP file, up to 5 MB and 25 megapixels.
          */
         post: operations["adminPostMedia"];
         delete?: never;
@@ -1132,7 +1204,7 @@ export interface paths {
         post?: never;
         /**
          * Delete media asset
-         * @description Required permission: catalog.write or content.write. Example request: DELETE /api/admin/v1/media/{id}.
+         * @description Required permission: catalog.write or content.write and role Owner. Example request: DELETE /api/admin/v1/media/{id}.
          */
         delete: operations["adminDeleteMediaId"];
         options?: never;
@@ -1224,7 +1296,7 @@ export interface paths {
         post?: never;
         /**
          * Delete banner
-         * @description Required permission: content.write. Example request: DELETE /api/admin/v1/banners/{id}.
+         * @description Required permission: content.write and role Owner. Example request: DELETE /api/admin/v1/banners/{id}.
          */
         delete: operations["adminDeleteBannersId"];
         options?: never;
@@ -1292,7 +1364,7 @@ export interface paths {
         post?: never;
         /**
          * Delete announcement
-         * @description Required permission: content.write. Example request: DELETE /api/admin/v1/announcements/{id}.
+         * @description Required permission: content.write and role Owner. Example request: DELETE /api/admin/v1/announcements/{id}.
          */
         delete: operations["adminDeleteAnnouncementsId"];
         options?: never;
@@ -1464,6 +1536,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/v1/offers/{id}/deletion-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Check permanent deletion dependencies
+         * @description Required permission: offers.manage and role Owner. Example request: GET /api/admin/v1/offers/{id}/deletion-check. Owner-only dependency counts for permanent deletion.
+         */
+        get: operations["adminGetOffersIdDeletionCheck"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/v1/offers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get offer
+         * @description Required permission: offers.manage. Example request: GET /api/admin/v1/offers/{id}.
+         */
+        get: operations["adminGetOffersId"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete offer
+         * @description Required permission: offers.manage and role Owner. Example request: DELETE /api/admin/v1/offers/{id}.
+         */
+        delete: operations["adminDeleteOffersId"];
+        options?: never;
+        head?: never;
+        /**
+         * Update offer
+         * @description Required permission: offers.manage. Example request: PATCH /api/admin/v1/offers/{id}.
+         */
+        patch: operations["adminPatchOffersId"];
+        trace?: never;
+    };
     "/api/admin/v1/offers": {
         parameters: {
             query?: never;
@@ -1486,30 +1606,6 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
-        trace?: never;
-    };
-    "/api/admin/v1/offers/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get offer
-         * @description Required permission: offers.manage. Example request: GET /api/admin/v1/offers/{id}.
-         */
-        get: operations["adminGetOffersId"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Update offer
-         * @description Required permission: offers.manage. Example request: PATCH /api/admin/v1/offers/{id}.
-         */
-        patch: operations["adminPatchOffersId"];
         trace?: never;
     };
     "/api/admin/v1/offers/{id}/end": {
@@ -1572,6 +1668,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/v1/promo-codes/{id}/deletion-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Check permanent deletion dependencies
+         * @description Required permission: offers.manage and role Owner. Example request: GET /api/admin/v1/promo-codes/{id}/deletion-check. Owner-only dependency counts for permanent deletion.
+         */
+        get: operations["adminGetPromoCodesIdDeletionCheck"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/v1/promo-codes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete promo code
+         * @description Required permission: offers.manage and role Owner. Example request: DELETE /api/admin/v1/promo-codes/{id}.
+         */
+        delete: operations["adminDeletePromoCodesId"];
+        options?: never;
+        head?: never;
+        /**
+         * Update promo code
+         * @description Required permission: offers.manage. Example request: PATCH /api/admin/v1/promo-codes/{id}.
+         */
+        patch: operations["adminPatchPromoCodesId"];
+        trace?: never;
+    };
     "/api/admin/v1/promo-codes": {
         parameters: {
             query?: never;
@@ -1594,26 +1734,6 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
-        trace?: never;
-    };
-    "/api/admin/v1/promo-codes/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Update promo code
-         * @description Required permission: offers.manage. Example request: PATCH /api/admin/v1/promo-codes/{id}.
-         */
-        patch: operations["adminPatchPromoCodesId"];
         trace?: never;
     };
     "/api/admin/v1/promo-codes/{id}/usage": {
@@ -1890,6 +2010,14 @@ export interface components {
             latestOrders: components["schemas"]["RecentOrder"][];
             salesByChannel: Record<string, never>;
             ordersByStatus: {
+                [key: string]: number;
+            };
+        };
+        DeletionCheck: {
+            blockers: {
+                [key: string]: number;
+            };
+            ownedRecords: {
                 [key: string]: number;
             };
         };
@@ -3063,6 +3191,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3229,6 +3359,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3348,6 +3480,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3492,6 +3626,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3642,6 +3778,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3757,6 +3895,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3916,6 +4056,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4050,6 +4192,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4169,6 +4313,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4334,6 +4480,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4489,6 +4637,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4686,6 +4836,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4850,6 +5002,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4913,7 +5067,16 @@ export interface operations {
                      *           "row": 1,
                      *           "sku": "CLEANSER-100",
                      *           "productId": "01955a19-1781-7301-b368-6ee3610853f8",
-                     *           "mutation": "sample",
+                     *           "mutation": {
+                     *             "variantId": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *             "rowVersion": "sample",
+                     *             "nameAr": "sample",
+                     *             "nameEn": "sample",
+                     *             "setCost": true,
+                     *             "cost": 475,
+                     *             "amounts": {},
+                     *             "sellOnline": true
+                     *           },
                      *           "changes": [
                      *             {
                      *               "field": "sample",
@@ -5016,6 +5179,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -5174,6 +5339,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -5296,6 +5463,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -5427,6 +5596,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -5619,6 +5790,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -5741,6 +5914,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -5904,6 +6079,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -6055,6 +6232,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -6214,6 +6393,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -6361,6 +6542,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -6473,6 +6656,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -6605,6 +6790,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -6767,6 +6954,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -6945,6 +7134,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7108,6 +7299,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7266,6 +7459,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7424,6 +7619,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7571,6 +7768,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7703,6 +7902,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7815,6 +8016,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7958,6 +8161,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -8098,6 +8303,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -8250,6 +8457,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -8283,34 +8492,14 @@ export interface operations {
             };
         };
     };
-    adminGetProducts: {
+    adminGetProductsIdDeletionCheck: {
         parameters: {
-            query?: {
-                /** @example 1 */
-                page?: number;
-                /** @example 24 */
-                limit?: number;
-                /** @example cleanser */
-                q?: string;
-                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
-                categoryId?: string;
-                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
-                brandId?: string;
-                /** @example active */
-                status?: string;
-                /** @example sample */
-                stock?: string;
-                /** @example true */
-                onOffer?: boolean;
-                /** @example sample */
-                sort?: string;
-                /** @example true */
-                sellOnline?: boolean;
-                /** @example sample */
-                missing?: string;
-            };
+            query?: never;
             header?: never;
-            path?: never;
+            path: {
+                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
+                id: string;
+            };
             cookie?: never;
         };
         requestBody?: never;
@@ -8323,308 +8512,11 @@ export interface operations {
                 content: {
                     /**
                      * @example {
-                     *       "items": [
-                     *         {
-                     *           "id": "01955a19-1781-7301-b368-6ee3610853f8",
-                     *           "slug": "cleanser",
-                     *           "name": {
-                     *             "en": "Cleanser",
-                     *             "ar": "غسول"
-                     *           },
-                     *           "category": {
-                     *             "en": "Cleanser",
-                     *             "ar": "غسول"
-                     *           },
-                     *           "brand": {
-                     *             "en": "Cleanser",
-                     *             "ar": "غسول"
-                     *           },
-                     *           "thumbnailUrl": "sample",
-                     *           "priceFrom": 475,
-                     *           "priceTo": 475,
-                     *           "onHand": 1,
-                     *           "stockStatus": "in_stock",
-                     *           "status": "active",
-                     *           "onOffer": true,
-                     *           "sellOnline": true,
-                     *           "missing": [
-                     *             "sample"
-                     *           ],
-                     *           "readyToPublish": true
-                     *         }
-                     *       ],
-                     *       "page": 1,
-                     *       "limit": 24,
-                     *       "total": 1,
-                     *       "pages": 1
+                     *       "blockers": {},
+                     *       "ownedRecords": {}
                      *     }
                      */
-                    "application/json": components["schemas"]["PagedOfProductRow"];
-                };
-            };
-            /** @description UNAUTHENTICATED */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "message": "Sign in to continue."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description FORBIDDEN */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "message": "You do not have permission."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description VALIDATION_ERROR */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "VALIDATION_ERROR",
-                     *         "message": "Check the submitted values.",
-                     *         "fields": {
-                     *           "email": "INVALID"
-                     *         }
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description RATE_LIMITED */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "message": "Try again later."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description INTERNAL_ERROR */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INTERNAL_ERROR",
-                     *         "message": "The request could not be completed."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    adminPostProducts: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                /**
-                 * @example {
-                 *       "name": {
-                 *         "en": "Cleanser",
-                 *         "ar": "غسول"
-                 *       },
-                 *       "tagline": {
-                 *         "en": "Cleanser",
-                 *         "ar": "غسول"
-                 *       },
-                 *       "description": {
-                 *         "en": "Cleanser",
-                 *         "ar": "غسول"
-                 *       },
-                 *       "slug": "cleanser",
-                 *       "categoryId": "01955a19-1781-7301-b368-6ee3610853f8",
-                 *       "brandId": "01955a19-1781-7301-b368-6ee3610853f8",
-                 *       "skinTypes": [
-                 *         "dry"
-                 *       ],
-                 *       "maxPerOrder": 1,
-                 *       "isActive": true,
-                 *       "variants": [
-                 *         {
-                 *           "id": null,
-                 *           "label": {
-                 *             "en": "Cleanser",
-                 *             "ar": "غسول"
-                 *           },
-                 *           "sku": "CLEANSER-100",
-                 *           "barcode": "6221234567890",
-                 *           "price": 475,
-                 *           "compareAtPrice": 525,
-                 *           "salePrice": 425,
-                 *           "saleStartsAt": "2027-01-01T00:00:00Z",
-                 *           "saleEndsAt": "2027-02-01T00:00:00Z",
-                 *           "reorderLevel": 1,
-                 *           "isActive": true,
-                 *           "isDefault": true
-                 *         }
-                 *       ],
-                 *       "images": [
-                 *         {
-                 *           "mediaId": "01955a19-1781-7301-b368-6ee3610853f8",
-                 *           "url": "sample",
-                 *           "thumbnailUrl": "sample",
-                 *           "alt": {
-                 *             "en": "Cleanser",
-                 *             "ar": "غسول"
-                 *           },
-                 *           "sortOrder": 1
-                 *         }
-                 *       ],
-                 *       "ingredients": [
-                 *         {
-                 *           "en": "Cleanser",
-                 *           "ar": "غسول"
-                 *         }
-                 *       ],
-                 *       "metaTitle": {
-                 *         "en": "Cleanser",
-                 *         "ar": "غسول"
-                 *       },
-                 *       "metaDescription": {
-                 *         "en": "Cleanser",
-                 *         "ar": "غسول"
-                 *       },
-                 *       "rowVersion": null,
-                 *       "sellOnline": true
-                 *     }
-                 */
-                "application/json": components["schemas"]["ProductInput"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "id": "01955a19-1781-7301-b368-6ee3610853f8",
-                     *       "name": {
-                     *         "en": "Cleanser",
-                     *         "ar": "غسول"
-                     *       },
-                     *       "tagline": {
-                     *         "en": "Cleanser",
-                     *         "ar": "غسول"
-                     *       },
-                     *       "description": {
-                     *         "en": "Cleanser",
-                     *         "ar": "غسول"
-                     *       },
-                     *       "slug": "cleanser",
-                     *       "categoryId": "01955a19-1781-7301-b368-6ee3610853f8",
-                     *       "brandId": "01955a19-1781-7301-b368-6ee3610853f8",
-                     *       "skinTypes": [
-                     *         "dry"
-                     *       ],
-                     *       "maxPerOrder": 1,
-                     *       "isActive": true,
-                     *       "variants": [
-                     *         {
-                     *           "id": "01955a19-1781-7301-b368-6ee3610853f8",
-                     *           "label": {
-                     *             "en": "Cleanser",
-                     *             "ar": "غسول"
-                     *           },
-                     *           "sku": "CLEANSER-100",
-                     *           "barcode": "6221234567890",
-                     *           "price": 475,
-                     *           "compareAtPrice": 525,
-                     *           "salePrice": 425,
-                     *           "saleStartsAt": "2027-01-01T00:00:00Z",
-                     *           "saleEndsAt": "2027-02-01T00:00:00Z",
-                     *           "reorderLevel": 1,
-                     *           "isActive": true,
-                     *           "isDefault": true,
-                     *           "onHand": 1,
-                     *           "batches": [
-                     *             {
-                     *               "batchNo": "sample",
-                     *               "expiryDate": "sample",
-                     *               "quantityRemaining": 1
-                     *             }
-                     *           ]
-                     *         }
-                     *       ],
-                     *       "images": [
-                     *         {
-                     *           "mediaId": "01955a19-1781-7301-b368-6ee3610853f8",
-                     *           "url": "sample",
-                     *           "thumbnailUrl": "sample",
-                     *           "alt": {
-                     *             "en": "Cleanser",
-                     *             "ar": "غسول"
-                     *           },
-                     *           "sortOrder": 1
-                     *         }
-                     *       ],
-                     *       "ingredients": [
-                     *         {
-                     *           "en": "Cleanser",
-                     *           "ar": "غسول"
-                     *         }
-                     *       ],
-                     *       "metaTitle": {
-                     *         "en": "Cleanser",
-                     *         "ar": "غسول"
-                     *       },
-                     *       "metaDescription": {
-                     *         "en": "Cleanser",
-                     *         "ar": "غسول"
-                     *       },
-                     *       "archivedAt": "2027-01-01T00:00:00Z",
-                     *       "createdAt": "2027-01-01T00:00:00Z",
-                     *       "rowVersion": "sample",
-                     *       "sellOnline": true
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ProductDetail"];
+                    "application/json": components["schemas"]["DeletionCheck"];
                 };
             };
             /** @description UNAUTHENTICATED */
@@ -8678,23 +8570,6 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorEnvelope"];
                 };
             };
-            /** @description CONFLICT */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "CONFLICT",
-                     *         "message": "The record changed. Reload and try again."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
             /** @description VALIDATION_ERROR */
             422: {
                 headers: {
@@ -8718,6 +8593,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -8928,6 +8805,153 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminDeleteProductsId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content. The response body is empty. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description CONFLICT */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "The record changed. Reload and try again."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -9230,6 +9254,480 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminGetProducts: {
+        parameters: {
+            query?: {
+                /** @example 1 */
+                page?: number;
+                /** @example 24 */
+                limit?: number;
+                /** @example cleanser */
+                q?: string;
+                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
+                categoryId?: string;
+                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
+                brandId?: string;
+                /** @example active */
+                status?: string;
+                /** @example sample */
+                stock?: string;
+                /** @example true */
+                onOffer?: boolean;
+                /** @example sample */
+                sort?: string;
+                /** @example true */
+                sellOnline?: boolean;
+                /** @example sample */
+                missing?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "id": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *           "slug": "cleanser",
+                     *           "name": {
+                     *             "en": "Cleanser",
+                     *             "ar": "غسول"
+                     *           },
+                     *           "category": {
+                     *             "en": "Cleanser",
+                     *             "ar": "غسول"
+                     *           },
+                     *           "brand": {
+                     *             "en": "Cleanser",
+                     *             "ar": "غسول"
+                     *           },
+                     *           "thumbnailUrl": "sample",
+                     *           "priceFrom": 475,
+                     *           "priceTo": 475,
+                     *           "onHand": 1,
+                     *           "stockStatus": "in_stock",
+                     *           "status": "active",
+                     *           "onOffer": true,
+                     *           "sellOnline": true,
+                     *           "missing": [
+                     *             "sample"
+                     *           ],
+                     *           "readyToPublish": true
+                     *         }
+                     *       ],
+                     *       "page": 1,
+                     *       "limit": 24,
+                     *       "total": 1,
+                     *       "pages": 1
+                     *     }
+                     */
+                    "application/json": components["schemas"]["PagedOfProductRow"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminPostProducts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "name": {
+                 *         "en": "Cleanser",
+                 *         "ar": "غسول"
+                 *       },
+                 *       "tagline": {
+                 *         "en": "Cleanser",
+                 *         "ar": "غسول"
+                 *       },
+                 *       "description": {
+                 *         "en": "Cleanser",
+                 *         "ar": "غسول"
+                 *       },
+                 *       "slug": "cleanser",
+                 *       "categoryId": "01955a19-1781-7301-b368-6ee3610853f8",
+                 *       "brandId": "01955a19-1781-7301-b368-6ee3610853f8",
+                 *       "skinTypes": [
+                 *         "dry"
+                 *       ],
+                 *       "maxPerOrder": 1,
+                 *       "isActive": true,
+                 *       "variants": [
+                 *         {
+                 *           "id": null,
+                 *           "label": {
+                 *             "en": "Cleanser",
+                 *             "ar": "غسول"
+                 *           },
+                 *           "sku": "CLEANSER-100",
+                 *           "barcode": "6221234567890",
+                 *           "price": 475,
+                 *           "compareAtPrice": 525,
+                 *           "salePrice": 425,
+                 *           "saleStartsAt": "2027-01-01T00:00:00Z",
+                 *           "saleEndsAt": "2027-02-01T00:00:00Z",
+                 *           "reorderLevel": 1,
+                 *           "isActive": true,
+                 *           "isDefault": true
+                 *         }
+                 *       ],
+                 *       "images": [
+                 *         {
+                 *           "mediaId": "01955a19-1781-7301-b368-6ee3610853f8",
+                 *           "url": "sample",
+                 *           "thumbnailUrl": "sample",
+                 *           "alt": {
+                 *             "en": "Cleanser",
+                 *             "ar": "غسول"
+                 *           },
+                 *           "sortOrder": 1
+                 *         }
+                 *       ],
+                 *       "ingredients": [
+                 *         {
+                 *           "en": "Cleanser",
+                 *           "ar": "غسول"
+                 *         }
+                 *       ],
+                 *       "metaTitle": {
+                 *         "en": "Cleanser",
+                 *         "ar": "غسول"
+                 *       },
+                 *       "metaDescription": {
+                 *         "en": "Cleanser",
+                 *         "ar": "غسول"
+                 *       },
+                 *       "rowVersion": null,
+                 *       "sellOnline": true
+                 *     }
+                 */
+                "application/json": components["schemas"]["ProductInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *       "name": {
+                     *         "en": "Cleanser",
+                     *         "ar": "غسول"
+                     *       },
+                     *       "tagline": {
+                     *         "en": "Cleanser",
+                     *         "ar": "غسول"
+                     *       },
+                     *       "description": {
+                     *         "en": "Cleanser",
+                     *         "ar": "غسول"
+                     *       },
+                     *       "slug": "cleanser",
+                     *       "categoryId": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *       "brandId": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *       "skinTypes": [
+                     *         "dry"
+                     *       ],
+                     *       "maxPerOrder": 1,
+                     *       "isActive": true,
+                     *       "variants": [
+                     *         {
+                     *           "id": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *           "label": {
+                     *             "en": "Cleanser",
+                     *             "ar": "غسول"
+                     *           },
+                     *           "sku": "CLEANSER-100",
+                     *           "barcode": "6221234567890",
+                     *           "price": 475,
+                     *           "compareAtPrice": 525,
+                     *           "salePrice": 425,
+                     *           "saleStartsAt": "2027-01-01T00:00:00Z",
+                     *           "saleEndsAt": "2027-02-01T00:00:00Z",
+                     *           "reorderLevel": 1,
+                     *           "isActive": true,
+                     *           "isDefault": true,
+                     *           "onHand": 1,
+                     *           "batches": [
+                     *             {
+                     *               "batchNo": "sample",
+                     *               "expiryDate": "sample",
+                     *               "quantityRemaining": 1
+                     *             }
+                     *           ]
+                     *         }
+                     *       ],
+                     *       "images": [
+                     *         {
+                     *           "mediaId": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *           "url": "sample",
+                     *           "thumbnailUrl": "sample",
+                     *           "alt": {
+                     *             "en": "Cleanser",
+                     *             "ar": "غسول"
+                     *           },
+                     *           "sortOrder": 1
+                     *         }
+                     *       ],
+                     *       "ingredients": [
+                     *         {
+                     *           "en": "Cleanser",
+                     *           "ar": "غسول"
+                     *         }
+                     *       ],
+                     *       "metaTitle": {
+                     *         "en": "Cleanser",
+                     *         "ar": "غسول"
+                     *       },
+                     *       "metaDescription": {
+                     *         "en": "Cleanser",
+                     *         "ar": "غسول"
+                     *       },
+                     *       "archivedAt": "2027-01-01T00:00:00Z",
+                     *       "createdAt": "2027-01-01T00:00:00Z",
+                     *       "rowVersion": "sample",
+                     *       "sellOnline": true
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ProductDetail"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description CONFLICT */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "The record changed. Reload and try again."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -9461,6 +9959,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -9608,6 +10108,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -9641,18 +10143,14 @@ export interface operations {
             };
         };
     };
-    adminGetCategories: {
+    adminGetCategoriesIdDeletionCheck: {
         parameters: {
-            query?: {
-                /** @example 1 */
-                page?: number;
-                /** @example 24 */
-                limit?: number;
-                /** @example cleanser */
-                q?: string;
-            };
+            query?: never;
             header?: never;
-            path?: never;
+            path: {
+                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
+                id: string;
+            };
             cookie?: never;
         };
         requestBody?: never;
@@ -9665,28 +10163,11 @@ export interface operations {
                 content: {
                     /**
                      * @example {
-                     *       "items": [
-                     *         {
-                     *           "id": "01955a19-1781-7301-b368-6ee3610853f8",
-                     *           "name": {
-                     *             "en": "Cleanser",
-                     *             "ar": "غسول"
-                     *           },
-                     *           "slug": "cleanser",
-                     *           "mediaId": "01955a19-1781-7301-b368-6ee3610853f8",
-                     *           "isActive": true,
-                     *           "sortOrder": 1,
-                     *           "productCount": 1,
-                     *           "thumbnailUrl": "sample"
-                     *         }
-                     *       ],
-                     *       "page": 1,
-                     *       "limit": 24,
-                     *       "total": 1,
-                     *       "pages": 1
+                     *       "blockers": {},
+                     *       "ownedRecords": {}
                      *     }
                      */
-                    "application/json": components["schemas"]["PagedOfTaxonomyRow"];
+                    "application/json": components["schemas"]["DeletionCheck"];
                 };
             };
             /** @description UNAUTHENTICATED */
@@ -9723,6 +10204,23 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorEnvelope"];
                 };
             };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
             /** @description VALIDATION_ERROR */
             422: {
                 headers: {
@@ -9746,6 +10244,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -9779,53 +10279,24 @@ export interface operations {
             };
         };
     };
-    adminPostCategories: {
+    adminDeleteCategoriesId: {
         parameters: {
             query?: never;
             header?: never;
-            path?: never;
+            path: {
+                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
+                id: string;
+            };
             cookie?: never;
         };
-        requestBody: {
-            content: {
-                /**
-                 * @example {
-                 *       "name": {
-                 *         "en": "Cleanser",
-                 *         "ar": "غسول"
-                 *       },
-                 *       "slug": "cleanser",
-                 *       "mediaId": "01955a19-1781-7301-b368-6ee3610853f8",
-                 *       "isActive": true
-                 *     }
-                 */
-                "application/json": components["schemas"]["TaxonomyInput"];
-            };
-        };
+        requestBody?: never;
         responses: {
-            /** @description Created */
-            201: {
+            /** @description No content. The response body is empty. */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    /**
-                     * @example {
-                     *       "id": "01955a19-1781-7301-b368-6ee3610853f8",
-                     *       "name": {
-                     *         "en": "Cleanser",
-                     *         "ar": "غسول"
-                     *       },
-                     *       "slug": "cleanser",
-                     *       "mediaId": "01955a19-1781-7301-b368-6ee3610853f8",
-                     *       "isActive": true,
-                     *       "sortOrder": 1,
-                     *       "productCount": 1,
-                     *       "thumbnailUrl": "sample"
-                     *     }
-                     */
-                    "application/json": components["schemas"]["TaxonomyRow"];
-                };
+                content?: never;
             };
             /** @description UNAUTHENTICATED */
             401: {
@@ -9918,6 +10389,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -10093,6 +10566,322 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminGetCategories: {
+        parameters: {
+            query?: {
+                /** @example 1 */
+                page?: number;
+                /** @example 24 */
+                limit?: number;
+                /** @example cleanser */
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "id": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *           "name": {
+                     *             "en": "Cleanser",
+                     *             "ar": "غسول"
+                     *           },
+                     *           "slug": "cleanser",
+                     *           "mediaId": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *           "isActive": true,
+                     *           "sortOrder": 1,
+                     *           "productCount": 1,
+                     *           "thumbnailUrl": "sample"
+                     *         }
+                     *       ],
+                     *       "page": 1,
+                     *       "limit": 24,
+                     *       "total": 1,
+                     *       "pages": 1
+                     *     }
+                     */
+                    "application/json": components["schemas"]["PagedOfTaxonomyRow"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminPostCategories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "name": {
+                 *         "en": "Cleanser",
+                 *         "ar": "غسول"
+                 *       },
+                 *       "slug": "cleanser",
+                 *       "mediaId": "01955a19-1781-7301-b368-6ee3610853f8",
+                 *       "isActive": true
+                 *     }
+                 */
+                "application/json": components["schemas"]["TaxonomyInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *       "name": {
+                     *         "en": "Cleanser",
+                     *         "ar": "غسول"
+                     *       },
+                     *       "slug": "cleanser",
+                     *       "mediaId": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *       "isActive": true,
+                     *       "sortOrder": 1,
+                     *       "productCount": 1,
+                     *       "thumbnailUrl": "sample"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["TaxonomyRow"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description CONFLICT */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "The record changed. Reload and try again."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -10243,6 +11032,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -10276,18 +11067,14 @@ export interface operations {
             };
         };
     };
-    adminGetBrands: {
+    adminGetBrandsIdDeletionCheck: {
         parameters: {
-            query?: {
-                /** @example 1 */
-                page?: number;
-                /** @example 24 */
-                limit?: number;
-                /** @example cleanser */
-                q?: string;
-            };
+            query?: never;
             header?: never;
-            path?: never;
+            path: {
+                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
+                id: string;
+            };
             cookie?: never;
         };
         requestBody?: never;
@@ -10300,28 +11087,11 @@ export interface operations {
                 content: {
                     /**
                      * @example {
-                     *       "items": [
-                     *         {
-                     *           "id": "01955a19-1781-7301-b368-6ee3610853f8",
-                     *           "name": {
-                     *             "en": "Cleanser",
-                     *             "ar": "غسول"
-                     *           },
-                     *           "slug": "cleanser",
-                     *           "mediaId": "01955a19-1781-7301-b368-6ee3610853f8",
-                     *           "isActive": true,
-                     *           "sortOrder": 1,
-                     *           "productCount": 1,
-                     *           "thumbnailUrl": "sample"
-                     *         }
-                     *       ],
-                     *       "page": 1,
-                     *       "limit": 24,
-                     *       "total": 1,
-                     *       "pages": 1
+                     *       "blockers": {},
+                     *       "ownedRecords": {}
                      *     }
                      */
-                    "application/json": components["schemas"]["PagedOfTaxonomyRow"];
+                    "application/json": components["schemas"]["DeletionCheck"];
                 };
             };
             /** @description UNAUTHENTICATED */
@@ -10358,6 +11128,23 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorEnvelope"];
                 };
             };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
             /** @description VALIDATION_ERROR */
             422: {
                 headers: {
@@ -10381,6 +11168,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -10414,53 +11203,24 @@ export interface operations {
             };
         };
     };
-    adminPostBrands: {
+    adminDeleteBrandsId: {
         parameters: {
             query?: never;
             header?: never;
-            path?: never;
+            path: {
+                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
+                id: string;
+            };
             cookie?: never;
         };
-        requestBody: {
-            content: {
-                /**
-                 * @example {
-                 *       "name": {
-                 *         "en": "Cleanser",
-                 *         "ar": "غسول"
-                 *       },
-                 *       "slug": "cleanser",
-                 *       "mediaId": "01955a19-1781-7301-b368-6ee3610853f8",
-                 *       "isActive": true
-                 *     }
-                 */
-                "application/json": components["schemas"]["TaxonomyInput"];
-            };
-        };
+        requestBody?: never;
         responses: {
-            /** @description Created */
-            201: {
+            /** @description No content. The response body is empty. */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    /**
-                     * @example {
-                     *       "id": "01955a19-1781-7301-b368-6ee3610853f8",
-                     *       "name": {
-                     *         "en": "Cleanser",
-                     *         "ar": "غسول"
-                     *       },
-                     *       "slug": "cleanser",
-                     *       "mediaId": "01955a19-1781-7301-b368-6ee3610853f8",
-                     *       "isActive": true,
-                     *       "sortOrder": 1,
-                     *       "productCount": 1,
-                     *       "thumbnailUrl": "sample"
-                     *     }
-                     */
-                    "application/json": components["schemas"]["TaxonomyRow"];
-                };
+                content?: never;
             };
             /** @description UNAUTHENTICATED */
             401: {
@@ -10553,6 +11313,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -10728,6 +11490,322 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminGetBrands: {
+        parameters: {
+            query?: {
+                /** @example 1 */
+                page?: number;
+                /** @example 24 */
+                limit?: number;
+                /** @example cleanser */
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "id": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *           "name": {
+                     *             "en": "Cleanser",
+                     *             "ar": "غسول"
+                     *           },
+                     *           "slug": "cleanser",
+                     *           "mediaId": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *           "isActive": true,
+                     *           "sortOrder": 1,
+                     *           "productCount": 1,
+                     *           "thumbnailUrl": "sample"
+                     *         }
+                     *       ],
+                     *       "page": 1,
+                     *       "limit": 24,
+                     *       "total": 1,
+                     *       "pages": 1
+                     *     }
+                     */
+                    "application/json": components["schemas"]["PagedOfTaxonomyRow"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminPostBrands: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "name": {
+                 *         "en": "Cleanser",
+                 *         "ar": "غسول"
+                 *       },
+                 *       "slug": "cleanser",
+                 *       "mediaId": "01955a19-1781-7301-b368-6ee3610853f8",
+                 *       "isActive": true
+                 *     }
+                 */
+                "application/json": components["schemas"]["TaxonomyInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *       "name": {
+                     *         "en": "Cleanser",
+                     *         "ar": "غسول"
+                     *       },
+                     *       "slug": "cleanser",
+                     *       "mediaId": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *       "isActive": true,
+                     *       "sortOrder": 1,
+                     *       "productCount": 1,
+                     *       "thumbnailUrl": "sample"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["TaxonomyRow"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description CONFLICT */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "The record changed. Reload and try again."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -10878,6 +11956,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -11000,6 +12080,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -11160,6 +12242,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -11333,6 +12417,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -11453,6 +12539,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -11565,6 +12653,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -11762,6 +12852,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -11934,6 +13026,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -12122,6 +13216,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -12278,6 +13374,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -12424,6 +13522,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -12590,6 +13690,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -12726,6 +13828,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -12872,6 +13976,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -12920,7 +14026,8 @@ export interface operations {
                  *     }
                  */
                 "multipart/form-data": {
-                    file: components["schemas"]["IFormFile"];
+                    /** Format: binary */
+                    file: string;
                 };
             };
         };
@@ -13065,6 +14172,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -13208,6 +14317,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -13388,6 +14499,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -13517,6 +14630,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -13646,6 +14761,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -13804,6 +14921,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -14010,6 +15129,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -14171,6 +15292,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -14314,6 +15437,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -14523,6 +15648,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -14673,6 +15800,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -14812,6 +15941,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -14984,6 +16115,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -15127,6 +16260,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -15302,6 +16437,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -15452,6 +16589,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -15574,6 +16713,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -15687,6 +16828,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -15867,6 +17010,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -16061,6 +17206,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -16272,6 +17419,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -16478,6 +17627,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -16679,6 +17830,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -16712,20 +17865,14 @@ export interface operations {
             };
         };
     };
-    adminGetOffers: {
+    adminGetOffersIdDeletionCheck: {
         parameters: {
-            query?: {
-                /** @example 1 */
-                page?: number;
-                /** @example 24 */
-                limit?: number;
-                /** @example cleanser */
-                q?: string;
-                /** @example active */
-                status?: string;
-            };
+            query?: never;
             header?: never;
-            path?: never;
+            path: {
+                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
+                id: string;
+            };
             cookie?: never;
         };
         requestBody?: never;
@@ -16738,185 +17885,11 @@ export interface operations {
                 content: {
                     /**
                      * @example {
-                     *       "items": [
-                     *         {
-                     *           "id": "01955a19-1781-7301-b368-6ee3610853f8",
-                     *           "name": {
-                     *             "en": "Cleanser",
-                     *             "ar": "غسول"
-                     *           },
-                     *           "type": "percent",
-                     *           "value": 10,
-                     *           "targets": [
-                     *             {
-                     *               "kind": "product",
-                     *               "id": "01955a19-1781-7301-b368-6ee3610853f8"
-                     *             }
-                     *           ],
-                     *           "startsAt": "2027-01-01T00:00:00Z",
-                     *           "endsAt": "2027-02-01T00:00:00Z",
-                     *           "endedAt": "2027-01-01T00:00:00Z",
-                     *           "status": "active"
-                     *         }
-                     *       ],
-                     *       "page": 1,
-                     *       "limit": 24,
-                     *       "total": 1,
-                     *       "pages": 1
+                     *       "blockers": {},
+                     *       "ownedRecords": {}
                      *     }
                      */
-                    "application/json": components["schemas"]["PagedOfOfferRow"];
-                };
-            };
-            /** @description UNAUTHENTICATED */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "message": "Sign in to continue."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description FORBIDDEN */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "message": "You do not have permission."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description VALIDATION_ERROR */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "VALIDATION_ERROR",
-                     *         "message": "Check the submitted values.",
-                     *         "fields": {
-                     *           "email": "INVALID"
-                     *         }
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description RATE_LIMITED */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "message": "Try again later."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description INTERNAL_ERROR */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INTERNAL_ERROR",
-                     *         "message": "The request could not be completed."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    adminPostOffers: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                /**
-                 * @example {
-                 *       "name": {
-                 *         "en": "Cleanser",
-                 *         "ar": "غسول"
-                 *       },
-                 *       "type": "percent",
-                 *       "value": 10,
-                 *       "targets": [
-                 *         {
-                 *           "kind": "product",
-                 *           "id": "01955a19-1781-7301-b368-6ee3610853f8"
-                 *         }
-                 *       ],
-                 *       "startsAt": "2027-01-01T00:00:00Z",
-                 *       "endsAt": "2027-02-01T00:00:00Z"
-                 *     }
-                 */
-                "application/json": components["schemas"]["OfferInput"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "id": "01955a19-1781-7301-b368-6ee3610853f8",
-                     *       "name": {
-                     *         "en": "Cleanser",
-                     *         "ar": "غسول"
-                     *       },
-                     *       "type": "percent",
-                     *       "value": 10,
-                     *       "targets": [
-                     *         {
-                     *           "kind": "product",
-                     *           "id": "01955a19-1781-7301-b368-6ee3610853f8"
-                     *         }
-                     *       ],
-                     *       "startsAt": "2027-01-01T00:00:00Z",
-                     *       "endsAt": "2027-02-01T00:00:00Z",
-                     *       "endedAt": "2027-01-01T00:00:00Z",
-                     *       "status": "active"
-                     *     }
-                     */
-                    "application/json": components["schemas"]["OfferRow"];
+                    "application/json": components["schemas"]["DeletionCheck"];
                 };
             };
             /** @description UNAUTHENTICATED */
@@ -16970,23 +17943,6 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorEnvelope"];
                 };
             };
-            /** @description CONFLICT */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "CONFLICT",
-                     *         "message": "The record changed. Reload and try again."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
             /** @description VALIDATION_ERROR */
             422: {
                 headers: {
@@ -17010,6 +17966,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -17159,6 +18117,153 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminDeleteOffersId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content. The response body is empty. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description CONFLICT */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "The record changed. Reload and try again."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -17347,6 +18452,343 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminGetOffers: {
+        parameters: {
+            query?: {
+                /** @example 1 */
+                page?: number;
+                /** @example 24 */
+                limit?: number;
+                /** @example cleanser */
+                q?: string;
+                /** @example active */
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "id": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *           "name": {
+                     *             "en": "Cleanser",
+                     *             "ar": "غسول"
+                     *           },
+                     *           "type": "percent",
+                     *           "value": 10,
+                     *           "targets": [
+                     *             {
+                     *               "kind": "product",
+                     *               "id": "01955a19-1781-7301-b368-6ee3610853f8"
+                     *             }
+                     *           ],
+                     *           "startsAt": "2027-01-01T00:00:00Z",
+                     *           "endsAt": "2027-02-01T00:00:00Z",
+                     *           "endedAt": "2027-01-01T00:00:00Z",
+                     *           "status": "active"
+                     *         }
+                     *       ],
+                     *       "page": 1,
+                     *       "limit": 24,
+                     *       "total": 1,
+                     *       "pages": 1
+                     *     }
+                     */
+                    "application/json": components["schemas"]["PagedOfOfferRow"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminPostOffers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "name": {
+                 *         "en": "Cleanser",
+                 *         "ar": "غسول"
+                 *       },
+                 *       "type": "percent",
+                 *       "value": 10,
+                 *       "targets": [
+                 *         {
+                 *           "kind": "product",
+                 *           "id": "01955a19-1781-7301-b368-6ee3610853f8"
+                 *         }
+                 *       ],
+                 *       "startsAt": "2027-01-01T00:00:00Z",
+                 *       "endsAt": "2027-02-01T00:00:00Z"
+                 *     }
+                 */
+                "application/json": components["schemas"]["OfferInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *       "name": {
+                     *         "en": "Cleanser",
+                     *         "ar": "غسول"
+                     *       },
+                     *       "type": "percent",
+                     *       "value": 10,
+                     *       "targets": [
+                     *         {
+                     *           "kind": "product",
+                     *           "id": "01955a19-1781-7301-b368-6ee3610853f8"
+                     *         }
+                     *       ],
+                     *       "startsAt": "2027-01-01T00:00:00Z",
+                     *       "endsAt": "2027-02-01T00:00:00Z",
+                     *       "endedAt": "2027-01-01T00:00:00Z",
+                     *       "status": "active"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["OfferRow"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description CONFLICT */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "The record changed. Reload and try again."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -17517,6 +18959,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -17710,6 +19154,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -17848,6 +19294,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -17881,20 +19329,14 @@ export interface operations {
             };
         };
     };
-    adminGetPromoCodes: {
+    adminGetPromoCodesIdDeletionCheck: {
         parameters: {
-            query?: {
-                /** @example 1 */
-                page?: number;
-                /** @example 24 */
-                limit?: number;
-                /** @example cleanser */
-                q?: string;
-                /** @example active */
-                status?: string;
-            };
+            query?: never;
             header?: never;
-            path?: never;
+            path: {
+                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
+                id: string;
+            };
             cookie?: never;
         };
         requestBody?: never;
@@ -17907,34 +19349,11 @@ export interface operations {
                 content: {
                     /**
                      * @example {
-                     *       "items": [
-                     *         {
-                     *           "id": "01955a19-1781-7301-b368-6ee3610853f8",
-                     *           "code": "123456",
-                     *           "description": {
-                     *             "en": "Cleanser",
-                     *             "ar": "غسول"
-                     *           },
-                     *           "type": "percent",
-                     *           "value": 10,
-                     *           "minSubtotal": 475,
-                     *           "maxDiscount": 475,
-                     *           "usageLimit": 1,
-                     *           "perUserLimit": 1,
-                     *           "usedCount": 1,
-                     *           "startsAt": "2027-01-01T00:00:00Z",
-                     *           "endsAt": "2027-02-01T00:00:00Z",
-                     *           "isActive": true,
-                     *           "status": "active"
-                     *         }
-                     *       ],
-                     *       "page": 1,
-                     *       "limit": 24,
-                     *       "total": 1,
-                     *       "pages": 1
+                     *       "blockers": {},
+                     *       "ownedRecords": {}
                      *     }
                      */
-                    "application/json": components["schemas"]["PagedOfPromoRow"];
+                    "application/json": components["schemas"]["DeletionCheck"];
                 };
             };
             /** @description UNAUTHENTICATED */
@@ -17971,6 +19390,23 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorEnvelope"];
                 };
             };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
             /** @description VALIDATION_ERROR */
             422: {
                 headers: {
@@ -17994,6 +19430,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -18027,66 +19465,24 @@ export interface operations {
             };
         };
     };
-    adminPostPromoCodes: {
+    adminDeletePromoCodesId: {
         parameters: {
             query?: never;
             header?: never;
-            path?: never;
+            path: {
+                /** @example 01955a19-1781-7301-b368-6ee3610853f8 */
+                id: string;
+            };
             cookie?: never;
         };
-        requestBody: {
-            content: {
-                /**
-                 * @example {
-                 *       "code": "123456",
-                 *       "description": {
-                 *         "en": "Cleanser",
-                 *         "ar": "غسول"
-                 *       },
-                 *       "type": "percent",
-                 *       "value": 10,
-                 *       "minSubtotal": 475,
-                 *       "maxDiscount": 475,
-                 *       "usageLimit": 1,
-                 *       "perUserLimit": 1,
-                 *       "startsAt": "2027-01-01T00:00:00Z",
-                 *       "endsAt": "2027-02-01T00:00:00Z",
-                 *       "isActive": true
-                 *     }
-                 */
-                "application/json": components["schemas"]["PromoInput"];
-            };
-        };
+        requestBody?: never;
         responses: {
-            /** @description Created */
-            201: {
+            /** @description No content. The response body is empty. */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    /**
-                     * @example {
-                     *       "id": "01955a19-1781-7301-b368-6ee3610853f8",
-                     *       "code": "123456",
-                     *       "description": {
-                     *         "en": "Cleanser",
-                     *         "ar": "غسول"
-                     *       },
-                     *       "type": "percent",
-                     *       "value": 10,
-                     *       "minSubtotal": 475,
-                     *       "maxDiscount": 475,
-                     *       "usageLimit": 1,
-                     *       "perUserLimit": 1,
-                     *       "usedCount": 1,
-                     *       "startsAt": "2027-01-01T00:00:00Z",
-                     *       "endsAt": "2027-02-01T00:00:00Z",
-                     *       "isActive": true,
-                     *       "status": "active"
-                     *     }
-                     */
-                    "application/json": components["schemas"]["PromoRow"];
-                };
+                content?: never;
             };
             /** @description UNAUTHENTICATED */
             401: {
@@ -18179,6 +19575,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -18367,6 +19765,343 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminGetPromoCodes: {
+        parameters: {
+            query?: {
+                /** @example 1 */
+                page?: number;
+                /** @example 24 */
+                limit?: number;
+                /** @example cleanser */
+                q?: string;
+                /** @example active */
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "id": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *           "code": "123456",
+                     *           "description": {
+                     *             "en": "Cleanser",
+                     *             "ar": "غسول"
+                     *           },
+                     *           "type": "percent",
+                     *           "value": 10,
+                     *           "minSubtotal": 475,
+                     *           "maxDiscount": 475,
+                     *           "usageLimit": 1,
+                     *           "perUserLimit": 1,
+                     *           "usedCount": 1,
+                     *           "startsAt": "2027-01-01T00:00:00Z",
+                     *           "endsAt": "2027-02-01T00:00:00Z",
+                     *           "isActive": true,
+                     *           "status": "active"
+                     *         }
+                     *       ],
+                     *       "page": 1,
+                     *       "limit": 24,
+                     *       "total": 1,
+                     *       "pages": 1
+                     *     }
+                     */
+                    "application/json": components["schemas"]["PagedOfPromoRow"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Try again later."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description INTERNAL_ERROR */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_ERROR",
+                     *         "message": "The request could not be completed."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    adminPostPromoCodes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "code": "123456",
+                 *       "description": {
+                 *         "en": "Cleanser",
+                 *         "ar": "غسول"
+                 *       },
+                 *       "type": "percent",
+                 *       "value": 10,
+                 *       "minSubtotal": 475,
+                 *       "maxDiscount": 475,
+                 *       "usageLimit": 1,
+                 *       "perUserLimit": 1,
+                 *       "startsAt": "2027-01-01T00:00:00Z",
+                 *       "endsAt": "2027-02-01T00:00:00Z",
+                 *       "isActive": true
+                 *     }
+                 */
+                "application/json": components["schemas"]["PromoInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "01955a19-1781-7301-b368-6ee3610853f8",
+                     *       "code": "123456",
+                     *       "description": {
+                     *         "en": "Cleanser",
+                     *         "ar": "غسول"
+                     *       },
+                     *       "type": "percent",
+                     *       "value": 10,
+                     *       "minSubtotal": 475,
+                     *       "maxDiscount": 475,
+                     *       "usageLimit": 1,
+                     *       "perUserLimit": 1,
+                     *       "usedCount": 1,
+                     *       "startsAt": "2027-01-01T00:00:00Z",
+                     *       "endsAt": "2027-02-01T00:00:00Z",
+                     *       "isActive": true,
+                     *       "status": "active"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["PromoRow"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "message": "Sign in to continue."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "message": "The requested record was not found."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description CONFLICT */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "The record changed. Reload and try again."
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Check the submitted values.",
+                     *         "fields": {
+                     *           "email": "INVALID"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -18515,6 +20250,8 @@ export interface operations {
             /** @description RATE_LIMITED */
             429: {
                 headers: {
+                    /** @description Seconds until retry. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {

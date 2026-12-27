@@ -2,6 +2,7 @@
   "storePrice": "Current store price",
   "storePriceUnavailable": "The store price is unavailable for this product.",
   "imageDecode": "The image could not be decoded.",
+  "imageUploadInvalid": "The upload could not be read. Choose one image up to 5 MB and try again.",
   "imageDimensions": "Choose a supported image under 25 megapixels.",
   "imageConvert": "The image could not be converted to WebP.",
   "rateLimited": "Too many attempts. Try again later.",

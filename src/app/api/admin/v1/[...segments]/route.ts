@@ -1,4 +1,5 @@
 import { withSharedIdentity } from "@/lib/mock/shared-identity";
+import { mockOwnerDeletion } from "@/lib/mock/owner-deletion";
 import { setTimeout } from "node:timers/promises";
 import { NextResponse, type NextRequest } from "next/server";
 import { mockSessionCookie, sessionCookieName } from "@/lib/session";
@@ -115,6 +116,8 @@ async function handle(request: NextRequest, context: RouteContext<"/api/admin/v1
         }
 
         const [area, id, action] = segments;
+        const deletion = mockOwnerDeletion(request, user, area, id, action);
+        if (deletion) return deletion;
         if (["settings", "cache", "staff", "audit"].includes(area))
           return handleAdmin(request, user, area, id, action);
         if (["orders", "customers", "reviews", "newsletter"].includes(area))

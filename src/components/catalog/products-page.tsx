@@ -2,7 +2,8 @@
 
 import * as Dropdown from "@radix-ui/react-dropdown-menu";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Copy, Ellipsis, ExternalLink, Package, Pencil, Plus, Archive } from "lucide-react";
+import { Copy, Ellipsis, ExternalLink, Package, Pencil, Plus, Archive, Trash2 } from "lucide-react";
+import { useOwnerDeletion } from "../owner-deletion";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { archiveProduct, bulkUpdateProducts, duplicateProduct, listProducts } from "@/lib/api/products";
@@ -29,8 +30,8 @@ function optionsKey<T extends string>(options: Record<T, unknown>, value: string
   return value && Object.hasOwn(options, value) ? value as T : undefined;
 }
 
-function ProductActions({ row, canEdit, archive, duplicate }: {
-  row: ProductRow; canEdit: boolean; archive: () => void; duplicate: () => void;
+function ProductActions({ row, canEdit, archive, duplicate, remove }: {
+  row: ProductRow; canEdit: boolean; archive: () => void; duplicate: () => void; remove?: () => void;
 }) {
   const { locale, t } = useLanguage();
   const href = "/products/" + encodeURIComponent(row.id);
@@ -42,6 +43,7 @@ function ProductActions({ row, canEdit, archive, duplicate }: {
         <Dropdown.Item asChild><Link className={menuItem} href={href}><Pencil size={16} />{t(canEdit ? "edit" : "view")}</Link></Dropdown.Item>
         {canEdit && <Dropdown.Item className={menuItem} onSelect={duplicate}><Copy size={16} />{t("duplicate")}</Dropdown.Item>}
         {canEdit && row.status !== "archived" && <Dropdown.Item className={menuItem + " text-danger"} onSelect={archive}><Archive size={16} />{t("archive")}</Dropdown.Item>}
+        {remove && <Dropdown.Item className={menuItem + " text-danger"} onSelect={remove}><Trash2 size={16} />{t("delete")}</Dropdown.Item>}
         <Dropdown.Item asChild><a className={menuItem} href={`${storefrontBase}/${locale}/product/${encodeURIComponent(row.slug)}`} target="_blank" rel="noreferrer"><ExternalLink size={16} />{t("viewStore")}</a></Dropdown.Item>
       </Dropdown.Content>
     </Dropdown.Portal>
@@ -53,6 +55,7 @@ type Pending = { type: "row"; id: string } | { type: "bulk"; action: BulkKind; i
 const bulkLabels = { activate: "activate", archive: "archive", category: "changeCategory", discount: "applyDiscount" } as const;
 
 export function ProductsPage() {
+  const deletion = useOwnerDeletion("products");
   const { locale, t } = useLanguage();
   const l = useToolText();
   const [exportOpen, setExportOpen] = useState(false);
@@ -129,6 +132,7 @@ export function ProductsPage() {
     { id: "stock", heading: t("stock"), cell: (row) => <div className="flex items-center gap-2 whitespace-nowrap"><span className="min-w-5 text-sm font-bold">{row.onHand}</span><StatusPill tone={row.stockStatus === "in" ? "positive" : row.stockStatus === "low" ? "warning" : "danger"}>{t(stockLabels[row.stockStatus])}</StatusPill></div> },
     { id: "status", heading: t("status"), cell: (row) => <StatusPill tone={row.status === "active" ? "positive" : "neutral"}>{t(row.status)}</StatusPill> },
     { id: "actions", heading: t("actions"), cell: (row) => <ProductActions row={row} canEdit={canEdit}
+      remove={deletion.owner ? () => void deletion.request(row.id, row.name[locale]) : undefined}
       archive={() => setPending({ type: "row", id: row.id })} duplicate={() => { if (!duplicate.isPending) duplicate.mutate(row.id); }} /> },
   ];
 
@@ -187,6 +191,7 @@ export function ProductsPage() {
     <DataTable caption={t("products")} columns={columns} rows={rows} rowKey={(item) => item.id} loading={listing.isPending} error={listing.isError} retry={() => void listing.refetch()}
       pagination={listing.data && { ...listing.data, change: (page) => url.update({ page: String(page) }) }}
       emptyAction={isFiltered ? <button className={secondaryButton} onClick={url.reset}>{t("resetFilters")}</button> : add} />
+    {deletion.dialog}
     {exportOpen && <Dialog open onOpenChange={setExportOpen} title={l("Export products","تصدير المنتجات")}><ExportDialog close={() => setExportOpen(false)} filters={{search:filters.q, category:filters.categoryId, brand:filters.brandId, sellOnline:filters.sellOnline, missing:filters.missing}} /></Dialog>}
     {pending?.type === "row" && <ConfirmDialog open onOpenChange={(open) => { if (!open && !save.isPending) setPending(null); }} title={t("archiveTitle")} description={t("archiveBody")} action={t("archive")} onConfirm={() => { if (!save.isPending) save.mutate(pending.id); }} />}
     {pending?.type === "bulk" && <Dialog open onOpenChange={(open) => { if (!open && !save.isPending) setPending(null); }} title={t(bulkLabels[pending.action])} description={t(pending.action === "archive" ? "archiveBody" : "bulkConfirm")}>

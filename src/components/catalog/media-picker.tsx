@@ -11,7 +11,7 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { pickerAssetToggled, pickerClosed, pickerOpened, selectPickedIds, selectPickerOwner } from "@/store/media-picker";
 import { useLanguage, useToast } from "../providers";
 import { Dialog, EmptyState, ErrorState, LoadingState, primaryButton, secondaryButton } from "../ui";
-import { apiMessage, CatalogImage, PageControls, SearchBox } from "./common";
+import { apiMessage, CatalogImage, messageKey, PageControls, SearchBox } from "./common";
 
 export function MediaUpload({ onUploaded, primary = false, multiple = false }: { onUploaded?: (asset: MediaAsset) => void; primary?: boolean; multiple?: boolean }) {
   const { t } = useLanguage();
@@ -33,7 +33,11 @@ export function MediaUpload({ onUploaded, primary = false, multiple = false }: {
       return results;
     },
     onSuccess: ({ assets, error }) => {
-      if (error) setError(t(apiMessage(error)));
+      if (error) {
+        const fileError = error.fields?.file;
+        setError(fileError ? t(messageKey(fileError, "imageDecode")) :
+          error.status === 403 || error.status === 429 ? t(apiMessage(error)) : error.message || t("requestError"));
+      }
       if (!assets.length) return;
       void client.invalidateQueries({ queryKey: ["media"] });
       notify(t("uploadSuccess"));

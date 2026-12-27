@@ -2,7 +2,8 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowDown, ArrowUp, ImagePlus, Pencil, Plus } from "lucide-react";
+import { ArrowDown, ArrowUp, ImagePlus, Pencil, Plus, Trash2 } from "lucide-react";
+import { useOwnerDeletion } from "../owner-deletion";
 import { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { listBrands, reorderBrand, saveBrand } from "@/lib/api/brands";
@@ -100,6 +101,7 @@ function TaxonomyForm({ kind, row, close }: { kind: Kind; row?: TaxonomyRow; clo
 }
 
 export function TaxonomyPage({ kind }: { kind: Kind }) {
+  const deletion = useOwnerDeletion(kind);
   const { locale, t } = useLanguage();
   const client = useQueryClient();
   const notify = useToast();
@@ -126,7 +128,10 @@ export function TaxonomyPage({ kind }: { kind: Kind }) {
     </div> },
     { id: "count", heading: t("categoryCount"), cell: (item) => item.productCount },
     { id: "status", heading: t("status"), cell: (item) => <StatusPill tone={item.isActive ? "positive" : "neutral"}>{t(item.isActive ? "active" : "inactive")}</StatusPill> },
-    { id: "actions", heading: t("actions"), cell: (item) => <button className={iconButton} onClick={() => setForm(item)} aria-label={t("edit") + " · " + item.name[locale]}><Pencil size={17} /></button> },
+    { id: "actions", heading: t("actions"), cell: (item) => <div className="flex">
+      <button className={iconButton} onClick={() => setForm(item)} aria-label={t("edit") + " · " + item.name[locale]}><Pencil size={17} /></button>
+      {deletion.owner && <button className={iconButton + " text-danger"} disabled={deletion.busy} onClick={() => void deletion.request(item.id, item.name[locale])} aria-label={t("delete") + " · " + item.name[locale]}><Trash2 size={17} /></button>}
+    </div> },
   ];
 
   return <>
@@ -138,5 +143,6 @@ export function TaxonomyPage({ kind }: { kind: Kind }) {
     <DataTable caption={t(kind)} columns={columns} rows={list.data?.items ?? []} rowKey={(item) => item.id} loading={list.isPending} error={list.isError} retry={() => void list.refetch()} emptyAction={url.query ? <button className={secondaryButton} onClick={url.reset}>{t("resetFilters")}</button> : add}
       pagination={list.data && { ...list.data, change: (page) => url.update({ page: String(page) }) }} />
     {form && <TaxonomyForm kind={kind} row={form === "new" ? undefined : form} close={() => setForm(null)} />}
+    {deletion.dialog}
   </>;
 }
