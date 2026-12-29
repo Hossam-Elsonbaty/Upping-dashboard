@@ -97,8 +97,10 @@ async function products(request: NextRequest, user: StaffUser, id?: string, acti
     const targets = db.products.filter((item) => input.ids.includes(item.id));
     if (targets.length !== new Set(input.ids).size) return notFound();
     if (input.action === "discount" && targets.some((target) => target.variants.some(({ price }) => price <= 0.01))) return validation({ percent: "saleBelowPrice" });
+    let alreadyArchivedCount = 0;
     for (const target of targets) {
       if (input.action === "archive") {
+        if (target.archivedAt) { alreadyArchivedCount++; continue; }
         archive(target);
         continue;
       }
@@ -115,14 +117,15 @@ async function products(request: NextRequest, user: StaffUser, id?: string, acti
       }
       target.rowVersion = String(Number(target.rowVersion) + 1);
     }
-    return noContent();
+    return input.action === "archive" ? NextResponse.json({ archivedCount: targets.length - alreadyArchivedCount, alreadyArchivedCount }) : noContent();
   }
 
   let current = id ? db.products.find((item) => item.id === id) : undefined;
   if (id && !current) return notFound();
   if (current && action === "archive" && method === "POST") {
-    archive(current);
-    return noContent();
+    const alreadyArchived = !!current.archivedAt;
+    if (!alreadyArchived) archive(current);
+    return NextResponse.json({ archivedCount: alreadyArchived ? 0 : 1, alreadyArchivedCount: alreadyArchived ? 1 : 0 });
   }
 
   if (current && action === "duplicate" && method === "POST") {

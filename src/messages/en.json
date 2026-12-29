@@ -173,6 +173,8 @@
   "saving": "Saving",
   "save": "Save changes",
   "saved": "Changes saved",
+  "productAlreadyArchived": "This product was already archived.",
+  "productsAlreadyArchived": "Some selected products were already archived.",
   "tryAgain": "Try again",
   "requestError": "Something went wrong. Try again.",
   "empty": "No results",

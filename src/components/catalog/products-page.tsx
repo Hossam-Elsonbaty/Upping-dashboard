@@ -42,7 +42,7 @@ function ProductActions({ row, canEdit, archive, duplicate, remove }: {
       <Dropdown.Content sideOffset={6} align="end" className="z-30 min-w-44 rounded-xl border border-border bg-surface p-1.5 shadow-lg">
         <Dropdown.Item asChild><Link className={menuItem} href={href}><Pencil size={16} />{t(canEdit ? "edit" : "view")}</Link></Dropdown.Item>
         {canEdit && <Dropdown.Item className={menuItem} onSelect={duplicate}><Copy size={16} />{t("duplicate")}</Dropdown.Item>}
-        {canEdit && row.status !== "archived" && <Dropdown.Item className={menuItem + " text-danger"} onSelect={archive}><Archive size={16} />{t("archive")}</Dropdown.Item>}
+        {canEdit && <Dropdown.Item className={menuItem + " text-danger"} onSelect={archive}><Archive size={16} />{t("archive")}</Dropdown.Item>}
         {remove && <Dropdown.Item className={menuItem + " text-danger"} onSelect={remove}><Trash2 size={16} />{t("delete")}</Dropdown.Item>}
         <Dropdown.Item asChild><a className={menuItem} href={`${storefrontBase}/${locale}/product/${encodeURIComponent(row.slug)}`} target="_blank" rel="noreferrer"><ExternalLink size={16} />{t("viewStore")}</a></Dropdown.Item>
       </Dropdown.Content>
@@ -102,7 +102,12 @@ export function ProductsPage() {
   });
   const save = useMutation({
     mutationFn: (operation: string | BulkProductAction) => typeof operation === "string" ? archiveProduct(operation) : bulkUpdateProducts(operation),
-    onSuccess: () => { refresh(); setPending(null); clearSelection(); notify(t("saved")); },
+    onSuccess: (result) => {
+      refresh(); setPending(null); clearSelection(); notify(t("saved"));
+      if (result?.alreadyArchivedCount) {
+        notify(t(result.archivedCount + result.alreadyArchivedCount === 1 ? "productAlreadyArchived" : "productsAlreadyArchived"));
+      }
+    },
     onError: (error: ApiError) => notify(t(apiMessage(error))),
   });
   const add = <div className="flex flex-wrap gap-2">

@@ -42,10 +42,15 @@ export async function duplicateProduct(id: string): Promise<ProductDetail> {
   return (await api.post<ProductDetail>(`/products/${encodeURIComponent(id)}/duplicate`, {})).data;
 }
 
-export async function archiveProduct(id: string): Promise<void> {
-  await api.post(`/products/${encodeURIComponent(id)}/archive`, {});
+export interface ArchiveResult {
+  archivedCount: number;
+  alreadyArchivedCount: number;
 }
 
-export async function bulkUpdateProducts(input: BulkProductAction): Promise<void> {
-  await api.patch("/products/bulk", input);
+export async function archiveProduct(id: string): Promise<ArchiveResult> {
+  return (await api.post<ArchiveResult>(`/products/${encodeURIComponent(id)}/archive`, {})).data;
+}
+
+export async function bulkUpdateProducts(input: BulkProductAction): Promise<ArchiveResult | undefined> {
+  return (await api.patch<ArchiveResult>("/products/bulk", input)).data || undefined;
 }

@@ -173,6 +173,8 @@
   "saving": "جارٍ الحفظ",
   "save": "حفظ التغييرات",
   "saved": "تم حفظ التغييرات",
+  "productAlreadyArchived": "هذا المنتج مؤرشف بالفعل.",
+  "productsAlreadyArchived": "بعض المنتجات المحددة مؤرشفة بالفعل.",
   "tryAgain": "حاول مرة أخرى",
   "requestError": "حدث خطأ. حاول مرة أخرى.",
   "empty": "لا توجد نتائج",
