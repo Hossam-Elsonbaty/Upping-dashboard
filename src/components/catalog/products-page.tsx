@@ -1,12 +1,12 @@
 "use client";
 
 import * as Dropdown from "@radix-ui/react-dropdown-menu";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Copy, Ellipsis, ExternalLink, Package, Pencil, Plus, Archive, Trash2 } from "lucide-react";
 import { useOwnerDeletion } from "../owner-deletion";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { archiveProduct, bulkUpdateProducts, duplicateProduct, listProducts } from "@/lib/api/products";
+import { archiveProduct, bulkUpdateProducts, duplicateProduct, getProduct, listProducts } from "@/lib/api/products";
 import type { BulkProductAction, ProductFilters, ProductRow } from "@/lib/api/catalog-types";
 import type { ApiError } from "@/lib/api/client";
 import { formatCurrency } from "@/lib/i18n";
@@ -42,7 +42,7 @@ function ProductActions({ row, canEdit, archive, duplicate, remove }: {
       <Dropdown.Content sideOffset={6} align="end" className="z-30 min-w-44 rounded-xl border border-border bg-surface p-1.5 shadow-lg">
         <Dropdown.Item asChild><Link className={menuItem} href={href}><Pencil size={16} />{t(canEdit ? "edit" : "view")}</Link></Dropdown.Item>
         {canEdit && <Dropdown.Item className={menuItem} onSelect={duplicate}><Copy size={16} />{t("duplicate")}</Dropdown.Item>}
-        {canEdit && <Dropdown.Item className={menuItem + " text-danger"} onSelect={archive}><Archive size={16} />{t("archive")}</Dropdown.Item>}
+        {canEdit && <Dropdown.Item disabled={row.status === "archived"} className={menuItem + " text-danger data-[disabled]:opacity-50"} onSelect={archive}><Archive size={16} />{t("archive")}</Dropdown.Item>}
         {remove && <Dropdown.Item className={menuItem + " text-danger"} onSelect={remove}><Trash2 size={16} />{t("delete")}</Dropdown.Item>}
         <Dropdown.Item asChild><a className={menuItem} href={`${storefrontBase}/${locale}/product/${encodeURIComponent(row.slug)}`} target="_blank" rel="noreferrer"><ExternalLink size={16} />{t("viewStore")}</a></Dropdown.Item>
       </Dropdown.Content>
@@ -83,6 +83,12 @@ export function ProductsPage() {
   };
   const listing = useQuery({ queryKey: ["products", "list", filters], queryFn: () => listProducts(filters) });
   const rows = listing.data?.items ?? [];
+  const selectedOffPage = selected.filter((id) => !rows.some((row) => row.id === id));
+  const offPageProducts = useQueries({ queries: selectedOffPage.map((id) => ({
+    queryKey: ["products", "detail", id], queryFn: () => getProduct(id),
+  })) });
+  const canArchive = selected.some((id) => rows.some((row) => row.id === id && row.status !== "archived")) ||
+    offPageProducts.some((query) => query.isSuccess && !query.data.archivedAt);
   const visible = rows.map((item) => item.id);
   const allSelected = visible.length > 0 && visible.every((id) => selected.includes(id));
   const isFiltered = [...url.params.keys()].some((key) => key !== "page");
@@ -103,10 +109,9 @@ export function ProductsPage() {
   const save = useMutation({
     mutationFn: (operation: string | BulkProductAction) => typeof operation === "string" ? archiveProduct(operation) : bulkUpdateProducts(operation),
     onSuccess: (result) => {
-      refresh(); setPending(null); clearSelection(); notify(t("saved"));
-      if (result?.alreadyArchivedCount) {
-        notify(t(result.archivedCount + result.alreadyArchivedCount === 1 ? "productAlreadyArchived" : "productsAlreadyArchived"));
-      }
+      refresh(); setPending(null); clearSelection();
+      notify(result ? l(`Changes saved. ${result.archivedCount} archived, ${result.alreadyArchivedCount} already archived.`,
+        `تم حفظ التغييرات. تمت أرشفة ${result.archivedCount}، وكان ${result.alreadyArchivedCount} مؤرشفًا بالفعل.`) : t("saved"));
     },
     onError: (error: ApiError) => notify(t(apiMessage(error))),
   });
@@ -191,7 +196,7 @@ export function ProductsPage() {
     </section>
     {selected.length > 0 && <div className={panelStyles + " flex flex-wrap items-center gap-2 p-3 text-sm"}>
       <span className="me-2 font-bold text-primary" aria-live="polite">{selected.length} {t("selected")}</span>
-      {(Object.keys(bulkLabels) as BulkKind[]).map((action) => <button key={action} className={secondaryButton} onClick={() => chooseBulk(action)}>{t(bulkLabels[action])}</button>)}
+      {(Object.keys(bulkLabels) as BulkKind[]).map((action) => <button key={action} disabled={action === "archive" && !canArchive} className={secondaryButton + " disabled:cursor-not-allowed disabled:opacity-50"} onClick={() => chooseBulk(action)}>{t(bulkLabels[action])}</button>)}
     </div>}
     <DataTable caption={t("products")} columns={columns} rows={rows} rowKey={(item) => item.id} loading={listing.isPending} error={listing.isError} retry={() => void listing.refetch()}
       pagination={listing.data && { ...listing.data, change: (page) => url.update({ page: String(page) }) }}
