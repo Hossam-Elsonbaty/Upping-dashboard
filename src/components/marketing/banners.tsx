@@ -54,7 +54,7 @@ export function BannersPage() {
       columns={[
         { id: "banner", heading: t("bannerTitle"), cell: (item) => <div className="flex min-w-[13rem] items-center gap-3">
           <CatalogImage src={item.thumbnailUrl} className="h-11 w-16 rounded-md" />
-          <Link className="font-bold hover:text-primary hover:underline" href={"/banners/" + encodeURIComponent(item.id)}>{item.title[locale]}</Link>
+          <Link className="font-bold hover:text-green-900 hover:underline" href={"/banners/" + encodeURIComponent(item.id)}>{item.title[locale]}</Link>
         </div> },
         { id: "order", heading: t("displayOrder"), cell: (item) => <div className="flex items-center">
           <span className="min-w-5">{item.sortOrder + 1}</span>
@@ -69,7 +69,7 @@ export function BannersPage() {
         { id: "status", heading: t("status"), cell: (item) => <ScheduleBadge status={item.status} /> },
         { id: "actions", heading: t("actions"), cell: (item) => <div className="flex">
           <Link className={iconButton} aria-label={t("edit") + " · " + item.title[locale]} href={"/banners/" + encodeURIComponent(item.id)}><Pencil size={17} /></Link>
-          {owner && <button className={iconButton + " text-danger"} aria-label={t("delete") + " · " + item.title[locale]} onClick={() => setRemove(item)}><Trash2 size={17} /></button>}
+          {owner && <button className={iconButton + " text-error"} aria-label={t("delete") + " · " + item.title[locale]} onClick={() => setRemove(item)}><Trash2 size={17} /></button>}
         </div> },
       ]} />
     <ConfirmDialog open={!!remove} onOpenChange={(open) => { if (!open && !drop.isPending) setRemove(null); }} title={t("deleteBanner")} description={t("deleteBannerBody")} action={t("delete")}
@@ -93,18 +93,18 @@ function ProductDestination({ selected, change, error }: { selected: string; cha
   const active = useQuery({ queryKey: ["products", "banner-selection", selected], queryFn: async () => (liveBanners ? await getStoreProduct(selected) : await getProduct(selected)).name, enabled: Boolean(selected) });
   return <div className="grid gap-2">
     <SearchBox label={t("productSearch")} value={input} onChange={setInput} />
-    {active.data && <p className="text-sm font-semibold text-primary">{t("selectedProduct")} · {active.data[locale]}</p>}
+    {active.data && <p className="text-sm font-semibold text-green-900">{t("selectedProduct")} · {active.data[locale]}</p>}
     {result.isPending && <LoadingState />}
     {result.isError && <ErrorState retry={() => void result.refetch()} />}
     {result.data && <>
       {result.data.items.length === 0 && <p className="text-sm text-muted">{t("empty")}</p>}
       <div className="grid grid-cols-2 gap-2" role="group" aria-label={t("chooseProduct")}>
-        {result.data.items.map((product) => <button type="button" key={product.id} className={secondaryButton + " min-w-0 break-words aria-pressed:border-primary aria-pressed:bg-blush"}
+        {result.data.items.map((product) => <button type="button" key={product.id} className={secondaryButton + " min-w-0 break-words aria-pressed:border-green-900 aria-pressed:bg-green-100"}
           aria-pressed={selected === destination(product)} onClick={() => change(destination(product))}>{product.name[locale]}</button>)}
       </div>
       <PageControls {...result.data} change={(page) => setSearch((previous) => ({ ...previous, page }))} />
     </>}
-    {error && <p role="alert" className="text-sm text-danger">{error}</p>}
+    {error && <p role="alert" className="text-sm text-error">{error}</p>}
   </div>;
 }
 
@@ -151,7 +151,7 @@ function BannerImageSlot({ kind, image, choose, error }: {
     <h3 className="text-sm font-bold">{title}</h3>
     <CatalogImage src={image} className={"w-full rounded-md " + (kind === "desktop" ? "aspect-[16/7]" : "aspect-[4/5] max-w-32")} sizes="240px" />
     <p id={hint} className="text-sm text-muted">{t(kind === "desktop" ? "desktopRatio" : "mobileRatio")}</p>
-    {error && <p role="alert" className="text-sm text-danger">{error}</p>}
+    {error && <p role="alert" className="text-sm text-error">{error}</p>}
     <button type="button" className={secondaryButton + " justify-self-start"} aria-label={t("chooseImage") + " · " + title} aria-describedby={hint} onClick={picker.show}>
       <ImagePlus size={17} />{t("chooseImage")}
     </button>
@@ -166,12 +166,12 @@ function BannerPreview({ form, urls }: { form: UseFormReturn<BannerInput>; urls:
     <h2 className="text-lg font-bold">{t("bannerPreview")}</h2>
     {(["desktop", "mobile"] as const).map((kind) => <section key={kind} className="grid gap-2" aria-label={t(kind === "desktop" ? "desktopPreview" : "mobilePreview")}>
       <h3 className="text-sm font-semibold text-muted">{t(kind === "desktop" ? "desktopPreview" : "mobilePreview")}</h3>
-      <figure className={"relative isolate overflow-hidden rounded-xl border border-border bg-blush-light " + (kind === "desktop" ? "aspect-[16/7]" : "aspect-[4/5] w-full max-w-60")}>
+      <figure className={"relative isolate overflow-hidden rounded-xl border border-sand-200 bg-green-50 " + (kind === "desktop" ? "aspect-[16/7]" : "aspect-[4/5] w-full max-w-60")}>
         {urls[kind] && <Image fill src={urls[kind]} alt={alt[locale]} sizes={kind === "desktop" ? "500px" : "240px"} unoptimized className="object-cover" />}
-        {(title[locale] || subtitle[locale] || label[locale]) && <figcaption className={"absolute inset-x-0 bottom-0 grid max-h-full gap-1 overflow-auto bg-plum/90 p-2.5 text-white sm:p-3 " + (kind === "mobile" ? "pb-3" : "")}>
+        {(title[locale] || subtitle[locale] || label[locale]) && <figcaption className={"absolute inset-x-0 bottom-0 grid max-h-full gap-1 overflow-auto bg-green-900/90 p-2.5 text-white sm:p-3 " + (kind === "mobile" ? "pb-3" : "")}>
           {title[locale] && <strong className="break-words text-[clamp(0.875rem,1.7vw,1.25rem)] leading-tight">{title[locale]}</strong>}
           {subtitle[locale] && <span className="break-words text-xs leading-snug sm:text-sm">{subtitle[locale]}</span>}
-          {label[locale] && <span className="justify-self-start rounded-md bg-cream px-2 py-1 text-xs font-bold text-primary">{label[locale]}</span>}
+          {label[locale] && <span className="justify-self-start rounded-md bg-sand-50 px-2 py-1 text-xs font-bold text-green-900">{label[locale]}</span>}
         </figcaption>}
         {!urls[kind] && !title[locale] && !subtitle[locale] && !label[locale] && <p className="grid h-full place-content-center px-3 text-center text-sm text-muted">{t("imageMissing")}</p>}
       </figure>
@@ -232,7 +232,7 @@ function Editor({ current }: { current?: Banner }) {
         </div>
         <MarketingPair<BannerInput> name="alt" label="alt" required />
         <ScheduleFields<BannerInput> />
-        <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-4">
+        <div className="flex flex-wrap justify-end gap-2 border-t border-sand-200 pt-4">
           <Link className={secondaryButton} href="/banners">{t("cancel")}</Link>
           <button className={primaryButton} disabled={save.isPending}><Save size={17} />{t(save.isPending ? "saving" : "save")}</button>
         </div>

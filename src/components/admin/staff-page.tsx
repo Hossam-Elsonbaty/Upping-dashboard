@@ -68,7 +68,7 @@ function StaffDialog({ edit, close }: { edit: Edit; close: () => void }) {
           (["name", "email"] as const).map((k) => (
             <label className="grid gap-1" key={k}>
               {t(k)}
-              {error?.[k] && <span className="text-danger">{t(error[k] === "duplicateValue" ? "duplicateValue" : "checkForm")}</span>}
+              {error?.[k] && <span className="text-error">{t(error[k] === "duplicateValue" ? "duplicateValue" : "checkForm")}</span>}
               <input aria-invalid={Boolean(error?.[k])} name={k} type={k === "email" ? "email" : "text"} required className={fieldStyles} />
             </label>
           ))}
@@ -133,7 +133,7 @@ export function StaffPage() {
       ) : (
         <section className={card} data-testid="staff-list">
           {list.data.items.map((person) => (
-            <article className="grid gap-2 border-b border-border pb-3" key={person.id}>
+            <article className="grid gap-2 border-b border-sand-200 pb-3" key={person.id}>
               <div>
                 <strong>{person.name}</strong> · {t(person.role)} ·{" "}
                 {t(person.active ? "active" : "inactiveStaff")}
@@ -180,7 +180,7 @@ export function StaffPage() {
               </thead>
               <tbody>
                 {matrix.data.Owner.map((p) => (
-                  <tr key={p} className="border-t border-border">
+                  <tr key={p} className="border-t border-sand-200">
                     <th scope="row" className="p-2 text-start">
                       <bdi>{p}</bdi>
                     </th>

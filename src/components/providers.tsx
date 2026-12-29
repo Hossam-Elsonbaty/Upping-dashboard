@@ -1,6 +1,7 @@
 "use client";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Info } from "lucide-react";
 import * as Toast from "@radix-ui/react-toast";
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -123,8 +124,8 @@ function AppProviders({ children }: { children: ReactNode }) {
     <DirtyContext.Provider value={{ setDirty, navigate, guardAction }}>
       <Toast.Provider duration={4500}>
         {children}
-        {toast && <Toast.Root key={toast.id} defaultOpen onOpenChange={(open) => { if (!open) dispatch(toastDismissed(toast.id)); }} className="rounded-xl bg-plum p-4 text-white shadow-lg">
-          <Toast.Title>{toast.message}</Toast.Title>
+        {toast && <Toast.Root key={toast.id} defaultOpen onOpenChange={(open) => { if (!open) dispatch(toastDismissed(toast.id)); }} className="rounded-xl bg-green-900 p-4 text-sand-100 shadow-lg">
+          <Toast.Title><Info className="me-2 inline" aria-hidden="true" size={18} />{toast.message}</Toast.Title>
         </Toast.Root>}
         <Toast.Viewport className="fixed end-4 bottom-4 z-[60] grid w-[min(22rem,calc(100%-2rem))] gap-2" />
       </Toast.Provider>

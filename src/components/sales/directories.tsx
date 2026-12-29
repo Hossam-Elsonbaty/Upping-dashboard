@@ -32,12 +32,12 @@ export function Customers() {
         <div className={card} data-testid="customers-list">
           {query.data.items.map((c) => (
             <div
-              className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3"
+              className="flex flex-wrap items-center justify-between gap-2 border-b border-sand-200 pb-3"
               key={c.id}
             >
               <div>
                 <Link
-                  className="inline-flex min-h-11 items-center font-bold text-primary underline"
+                  className="inline-flex min-h-11 items-center font-bold text-green-900 underline"
                   href={"/customers/" + c.id}
                 >
                   {c.name}
@@ -73,7 +73,7 @@ export function CustomerDetail({ id }: { id: string }) {
   const c = query.data;
   return (
     <>
-      <Link href="/customers" className="text-primary underline">
+      <Link href="/customers" className="text-green-900 underline">
         {t("customers")}
       </Link>
       <h1 className="text-3xl font-bold">{c.name}</h1>
@@ -86,7 +86,7 @@ export function CustomerDetail({ id }: { id: string }) {
         {c.orders.map((o) => (
           <div className={row} key={o.orderNumber}>
             <Link
-              className="inline-flex min-h-11 items-center font-bold text-primary underline"
+              className="inline-flex min-h-11 items-center font-bold text-green-900 underline"
               href={"/orders/" + o.orderNumber}
             >
               {o.orderNumber}
@@ -152,7 +152,7 @@ export function Reviews() {
       ) : (
         <div className={card} data-testid="reviews-list">
           {query.data.items.map((r) => (
-            <article key={r.id} className="grid gap-2 border-b border-border pb-3">
+            <article key={r.id} className="grid gap-2 border-b border-sand-200 pb-3">
               <label className="flex min-h-11 items-center gap-3 font-bold">
                 <input
                   type="checkbox"
@@ -201,7 +201,7 @@ export function Newsletter() {
           {query.data.items.map((s) => (
             <div
               key={s.id}
-              className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3"
+              className="flex flex-wrap items-center justify-between gap-2 border-b border-sand-200 pb-3"
             >
               <div>
                 <strong>{s.email}</strong>

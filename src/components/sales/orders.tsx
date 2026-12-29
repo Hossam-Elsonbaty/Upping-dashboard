@@ -131,7 +131,7 @@ export function Orders() {
           {query.data.items.map((o) => (
             <div
               key={o.orderNumber}
-              className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 border-b border-border pb-3 last:border-0"
+              className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 border-b border-sand-200 pb-3 last:border-0"
             >
               <label className="grid size-11 place-items-center">
                 <input
@@ -143,7 +143,7 @@ export function Orders() {
               </label>
               <div className="min-w-0">
                 <Link
-                  className="inline-flex min-h-11 items-center font-bold text-primary underline"
+                  className="inline-flex min-h-11 items-center font-bold text-green-900 underline"
                   href={"/orders/" + o.orderNumber}
                 >
                   {o.orderNumber}

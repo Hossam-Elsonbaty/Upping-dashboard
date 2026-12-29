@@ -119,9 +119,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 export function Forbidden({ signIn = false }: { signIn?: boolean }) {
   const { t } = useLanguage();
   return (
-    <div className="grid justify-items-center gap-4 rounded-2xl border border-border bg-surface p-8 text-center">
-      <ShieldAlert className="text-primary" size={35} />
-      <span className="font-semibold text-primary">403</span>
+    <div className="grid justify-items-center gap-4 rounded-2xl border border-sand-200 bg-white p-8 text-center">
+      <ShieldAlert className="text-green-900" size={35} />
+      <span className="font-semibold text-green-900">403</span>
       <h1 className="text-2xl font-bold">{t("forbidden")}</h1>
       <p className="text-muted">{t("forbiddenBody")}</p>
       <Link href={signIn ? "/login" : "/"} className={secondaryButton}>{t(signIn ? "signIn" : "backHome")}</Link>

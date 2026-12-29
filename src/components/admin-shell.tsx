@@ -4,7 +4,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import * as Dropdown from "@radix-ui/react-dropdown-menu";
 import {
   Bell, Boxes, ChevronDown, CircleHelp, ClipboardList, FileClock, Image, LayoutGrid, LogOut, Mail,
-  Megaphone, Menu, Package, PanelLeftClose, PanelLeftOpen, Settings, ShoppingBag, Star, Tag, Ticket,
+  Megaphone, Menu, Package, PanelLeftClose, PanelLeftOpen, Settings, Star, Tag, Ticket,
   UserCircle, Users, X, type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
@@ -25,20 +25,14 @@ const icons: Record<string, LucideIcon> = {
   announcements: Megaphone, media: Image, settings: Settings, staff: Users, audit: FileClock,
 };
 
-export function Wordmark({ compact = false }: { compact?: boolean }) {
-  return (
-    <span className="flex shrink-0 items-center gap-2.5 whitespace-nowrap" dir="ltr">
-      <span className="grid size-9 shrink-0 place-items-center rounded-[11px] bg-primary text-white"><ShoppingBag size={19} aria-hidden="true" /></span>
-      {!compact && <span className="text-[23px] font-extrabold tracking-[-0.07em] text-primary" lang="en">upping<span className="text-[#a45b6b]">.</span></span>}
-    </span>
-  );
-}
+export { Logo as Wordmark } from "./logo";
+import { Logo as Wordmark } from "./logo";
 
 export function LanguageSwitch() {
   const { locale, t, setLocale } = useLanguage();
   return (
-    <div className="flex shrink-0 items-center rounded-lg border border-border bg-cream p-0.5 text-sm font-bold" dir="ltr" role="group" aria-label={t("switchLanguage")}>
-      {(["en", "ar"] as const).map((language) => <button key={language} type="button" onClick={() => setLocale(language)} aria-pressed={locale === language} className={"min-h-11 min-w-11 rounded-md px-2 " + (locale === language ? "bg-surface text-primary shadow-sm" : "text-muted hover:text-primary")}>{language.toUpperCase()}</button>)}
+    <div className="flex shrink-0 items-center rounded-lg border border-sand-200 bg-sand-50 p-0.5 text-sm font-bold" dir="ltr" role="group" aria-label={t("switchLanguage")}>
+      {(["en", "ar"] as const).map((language) => <button key={language} type="button" onClick={() => setLocale(language)} aria-pressed={locale === language} className={"min-h-11 min-w-11 rounded-md px-2 " + (locale === language ? "bg-white text-green-900 shadow-sm" : "text-muted hover:text-green-900")}>{language.toUpperCase()}</button>)}
     </div>
   );
 }
@@ -50,11 +44,11 @@ function Navigation({ compact, onSelect }: { compact?: boolean; onSelect?: (path
   return (
     <nav aria-label={t("admin")} className={"grid gap-4 overflow-y-auto px-3 pb-5 " + (compact ? "pt-2" : "pt-1")}>
       {visibleNavigation(user).map((group) => <div key={group.label} className="grid gap-0.5">
-        {!compact && <p className="px-3 pb-1 text-xs font-bold uppercase tracking-[0.05em] text-muted">{t(group.label)}</p>}
+        {!compact && <p className="px-3 pb-1 text-xs font-bold uppercase tracking-[0.05em] text-gold-300">{t(group.label)}</p>}
         {group.items.map((item) => {
           const Icon = icons[item.icon] ?? CircleHelp;
           const active = item.path === "/" ? path === "/" : path === item.path || path.startsWith(item.path + "/");
-          return <Link key={item.path} href={item.path} title={compact ? t(item.label) : undefined} aria-label={compact ? t(item.label) : undefined} aria-current={active ? "page" : undefined} onClick={onSelect ? (event) => { event.preventDefault(); onSelect(item.path); } : undefined} className={"flex min-h-11 items-center gap-2.5 rounded-lg py-2 text-sm font-semibold " + (compact ? "justify-center px-2 " : "px-3 ") + (active ? "bg-blush text-primary" : "text-muted hover:bg-blush-light hover:text-plum")}>
+          return <Link key={item.path} href={item.path} title={compact ? t(item.label) : undefined} aria-label={compact ? t(item.label) : undefined} aria-current={active ? "page" : undefined} onClick={onSelect ? (event) => { event.preventDefault(); onSelect(item.path); } : undefined} className={"flex min-h-11 items-center gap-2.5 rounded-lg py-2 text-sm font-semibold " + (compact ? "justify-center px-2 " : "px-3 ") + (active ? "bg-green-800 text-sand-100" : "text-sand-100 hover:bg-green-800")}>
             <Icon size={17} aria-hidden="true" />{!compact && t(item.label)}
           </Link>;
         })}
@@ -78,13 +72,13 @@ function Shell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[auto_minmax(0,1fr)]">
-      <a href="#main" className="sr-only z-50 rounded bg-surface p-3 focus:not-sr-only focus:absolute">{t("skipToContent")}</a>
-      <aside className={"sticky top-0 hidden h-dvh flex-col border-e border-border bg-surface lg:flex " + (compact ? "w-[74px]" : "w-[232px]")}>
+      <a href="#main" className="sr-only z-50 rounded bg-white p-3 focus:not-sr-only focus:absolute">{t("skipToContent")}</a>
+      <aside className={"sticky top-0 hidden h-dvh flex-col sidebar border-e border-green-800 text-sand-100 lg:flex " + (compact ? "w-[74px]" : "w-[232px]")}>
         <Link href="/" aria-label="Upping" className={"flex min-h-[70px] items-center " + (compact ? "justify-center" : "px-6")}><Wordmark compact={compact} /></Link>
         <Navigation compact={compact} />
       </aside>
       <div className="min-w-0">
-        <header className="flex min-h-[70px] items-center justify-between gap-2 border-b border-border bg-surface px-3 sm:px-6">
+        <header className="flex min-h-[70px] items-center justify-between gap-2 border-b border-sand-200 bg-sand-50 px-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-2">
             <div className="hidden lg:block">
               <button type="button" className={iconButton} aria-label={t(compact ? "expand" : "collapse")} onClick={() => { dispatch(sidebarChanged(!compact)); saveSidebarPreference(!compact); }}>
@@ -94,11 +88,11 @@ function Shell({ children }: { children: ReactNode }) {
             <Dialog.Root open={drawer} onOpenChange={setDrawer}>
               <Dialog.Trigger aria-label={t("menu")} className={iconButton + " lg:hidden"}><Menu size={21} /></Dialog.Trigger>
               <Dialog.Portal>
-                <Dialog.Overlay className="fixed inset-0 z-30 bg-plum/45" />
-                <Dialog.Content aria-describedby={undefined} className="fixed inset-y-0 start-0 z-40 flex w-[min(19rem,calc(100%-2rem))] flex-col border-e border-border bg-surface">
+                <Dialog.Overlay className="fixed inset-0 z-30 bg-green-900/45" />
+                <Dialog.Content aria-describedby={undefined} className="fixed inset-y-0 start-0 z-40 flex w-[min(19rem,calc(100%-2rem))] flex-col sidebar border-e border-green-800 text-sand-100">
                   <div className="flex min-h-[70px] items-center justify-between px-4">
                     <Dialog.Title><span className="sr-only">{t("admin")}</span><Wordmark /></Dialog.Title>
-                    <Dialog.Close className={iconButton} aria-label={t("close")}><X size={21} /></Dialog.Close>
+                    <Dialog.Close className="grid size-11 place-items-center text-sand-100" aria-label={t("close")}><X size={21} /></Dialog.Close>
                   </div>
                   <Navigation onSelect={(destination) => { setDrawer(false); navigate(destination); }} />
                 </Dialog.Content>
@@ -108,17 +102,17 @@ function Shell({ children }: { children: ReactNode }) {
           </div>
           <div className="flex min-w-0 shrink-0 items-center gap-1 sm:gap-3">
             <LanguageSwitch />
-            {canSeeOrders && <div className="relative"><Link className={iconButton} href="/orders" aria-label={t("newOrders") + " (" + newCount + ")"}><Bell size={19} aria-hidden="true" /></Link>{newCount > 0 && <span aria-hidden="true" className="pointer-events-none absolute end-1 top-0.5 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[11px] font-bold text-white">{newCount}</span>}</div>}
+            {canSeeOrders && <div className="relative"><Link className={iconButton} href="/orders" aria-label={t("newOrders") + " (" + newCount + ")"}><Bell size={19} aria-hidden="true" /></Link>{newCount > 0 && <span aria-hidden="true" className="pointer-events-none absolute end-1 top-0.5 grid min-w-4 place-items-center rounded-full bg-gold-500 px-1 text-[11px] font-bold text-green-900">{newCount}</span>}</div>}
             <Dropdown.Root dir={locale === "ar" ? "rtl" : "ltr"}>
-              <Dropdown.Trigger aria-label={t("profile") + " · " + user.name} className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-1.5 hover:bg-blush-light sm:px-2">
-                <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-blush text-primary"><UserCircle size={20} /></span>
+              <Dropdown.Trigger aria-label={t("profile") + " · " + user.name} className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-1.5 hover:bg-green-50 sm:px-2">
+                <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-green-100 text-green-900"><UserCircle size={20} /></span>
                 <span className="hidden text-start text-sm font-semibold md:block">{user.name}</span><ChevronDown size={14} className="hidden sm:block" />
               </Dropdown.Trigger>
               <Dropdown.Portal>
-                <Dropdown.Content align="end" sideOffset={8} className="z-30 min-w-44 rounded-xl border border-border bg-surface p-1.5 shadow-lg">
-                  <Dropdown.Item onSelect={() => navigate("/profile")} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-2 text-sm outline-none data-highlighted:bg-blush-light"><UserCircle size={16} />{t("profile")}</Dropdown.Item>
-                  <Dropdown.Item onSelect={() => navigate("/profile#password")} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-2 text-sm outline-none data-highlighted:bg-blush-light"><Settings size={16} />{t("changePassword")}</Dropdown.Item>
-                  <Dropdown.Item onSelect={() => guardAction(() => void signOut())} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-2 text-sm text-danger outline-none data-highlighted:bg-blush-light"><LogOut size={16} />{t("signOut")}</Dropdown.Item>
+                <Dropdown.Content align="end" sideOffset={8} className="z-30 min-w-44 rounded-xl border border-sand-200 bg-white p-1.5 shadow-lg">
+                  <Dropdown.Item onSelect={() => navigate("/profile")} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-2 text-sm outline-none data-highlighted:bg-green-50"><UserCircle size={16} />{t("profile")}</Dropdown.Item>
+                  <Dropdown.Item onSelect={() => navigate("/profile#password")} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-2 text-sm outline-none data-highlighted:bg-green-50"><Settings size={16} />{t("changePassword")}</Dropdown.Item>
+                  <Dropdown.Item onSelect={() => guardAction(() => void signOut())} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-2 text-sm text-error outline-none data-highlighted:bg-green-50"><LogOut size={16} />{t("signOut")}</Dropdown.Item>
                 </Dropdown.Content>
               </Dropdown.Portal>
             </Dropdown.Root>

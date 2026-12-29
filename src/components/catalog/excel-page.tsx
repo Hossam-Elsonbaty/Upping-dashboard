@@ -105,18 +105,18 @@ export function ExcelPage({ kind }: { kind: "import" | "update" }) {
   const p = draft?.preview;
   const totals = p && ("totals" in p ? p.totals : p);
   return <main className="grid min-w-0 gap-5">
-    <Link href="/products" className="text-primary underline">{l("Back to products", "العودة للمنتجات")}</Link>
+    <Link href="/products" className="text-green-900 underline">{l("Back to products", "العودة للمنتجات")}</Link>
     <h1 className="text-3xl font-bold">{kind === "import" ? l("Import products", "استيراد المنتجات") : l("Update from Excel", "تحديث من إكسل")}</h1>
     <ol className="flex flex-wrap gap-2 text-sm" aria-label={l("Steps", "الخطوات")}>
       {[l("Upload", "رفع"), l("Preview", "معاينة"), l("Confirm", "تأكيد"), l("Result", "النتيجة")].map((s,i) =>
         <li key={s} aria-current={(draft?.step ?? 1) === i+1 ? "step" : undefined} className={panelStyles + " px-3 py-2"}>{i+1} · {s}</li>)}
     </ol>
-    {error && <p role="alert" className="text-danger">{error}</p>}
+    {error && <p role="alert" className="text-error">{error}</p>}
     {!draft && <section className={panelStyles + " grid gap-4 p-4"}>
       {kind === "import" && <><FileLanguage value={language} onChange={setLanguage} />
         <button className={secondaryButton} disabled={template.isPending} onClick={() => template.mutate()}>{l("Download template", "تنزيل القالب")}</button>
         {template.isError && <p role="alert">{l("Template download failed.", "تعذر تنزيل القالب.")}</p>}</>}
-      <div className="rounded-xl border-2 border-dashed border-border p-6 text-center" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); accept(e.dataTransfer.files[0]); }}>
+      <div className="rounded-xl border-2 border-dashed border-sand-200 p-6 text-center" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); accept(e.dataTransfer.files[0]); }}>
         <p>{l("Drop an .xlsx file here or choose a file (up to 5 MB).", "أفلت ملف .xlsx هنا أو اختر ملفاً حتى 5 ميجابايت.")}</p>
         <input ref={input} type="file" accept=".xlsx" hidden onChange={e => accept(e.target.files?.[0])} />
         <button className={primaryButton + " mt-3"} disabled={upload.isPending} onClick={() => input.current?.click()}>{upload.isPending ? l("Validating…", "جار التحقق…") : l("Choose file", "اختيار ملف")}</button>
@@ -124,21 +124,21 @@ export function ExcelPage({ kind }: { kind: "import" | "update" }) {
     </section>}
     {draft && p && draft.step === 2 && <section className={panelStyles + " grid gap-4 p-4"}>
       <h2 className="text-xl font-bold">{l("Preview", "المعاينة")}</h2>
-      <div className="flex flex-wrap gap-3">{Object.entries(totals!).filter(([,v]) => typeof v === "number").map(([k,v]) => <div key={k} className="rounded-lg border border-border p-3">{labelCount(k,l)} <strong>{String(v)}</strong></div>)}</div>
+      <div className="flex flex-wrap gap-3">{Object.entries(totals!).filter(([,v]) => typeof v === "number").map(([k,v]) => <div key={k} className="rounded-lg border border-sand-200 p-3">{labelCount(k,l)} <strong>{String(v)}</strong></div>)}</div>
       {(["error","warning","info","other"] as const).map(severityGroup => {
         const entries = Object.entries(p.issueCounts).filter(([code]) => issueSeverity(code) === severityGroup);
         if (!entries.length) return null;
         const label = severityGroup === "error" ? l("Errors","أخطاء") : severityGroup === "warning" ? l("Warnings","تحذيرات") : severityGroup === "info" ? l("Information","معلومات") : l("Other","أخرى");
-        return <div key={severityGroup} className="grid gap-2"><strong>{label} · {entries.reduce((sum,[,n]) => sum+n,0)}</strong>
+        return <div key={severityGroup} className={"grid gap-2 " + (severityGroup === "warning" ? "bg-warning-bg text-warning" : severityGroup === "error" ? "bg-error-bg text-error" : "bg-info-bg text-info")}><strong>{label} · {entries.reduce((sum,[,n]) => sum+n,0)}</strong>
           <div className="flex flex-wrap gap-2">{entries.map(([k,v]) => kind === "import" ?
             <button className={secondaryButton} key={k} onClick={() => {setCode(k); setSeverity(""); setPage(1);}}>{k} · {v}</button> :
-            <span className="rounded-lg border border-border p-2" key={k}>{k} · {v}</span>)}</div></div>;
+            <span className="rounded-lg border border-sand-200 p-2" key={k}>{k} · {v}</span>)}</div></div>;
       })}
       {"brandsToCreate" in p && <><p>{l("Brands to create", "العلامات الجديدة")} · {p.brandsToCreate.join(", ") || "—"}</p>
         {!!p.unknownColumns.length && <p>{l("Ignored columns", "الأعمدة المتجاهلة")} · {p.unknownColumns.join(", ")}</p>}
         <h3 className="font-bold">{l("Sample rows", "عينة الصفوف")}</h3>
         <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr><th>{l("Row", "الصف")}</th><th>{l("Arabic name", "الاسم العربي")}</th><th>{l("English name", "الاسم الإنجليزي")}</th><th>{l("Public price", "سعر الجمهور")}</th></tr></thead>
-          <tbody>{p.sample.map(r => <tr key={r.row} className="border-t border-border"><td>{r.row}</td><td>{r.nameAr}</td><td>{r.nameEn}</td><td>{r.publicPrice}</td></tr>)}</tbody></table></div></>}
+          <tbody>{p.sample.map(r => <tr key={r.row} className="border-t border-sand-200"><td>{r.row}</td><td>{r.nameAr}</td><td>{r.nameEn}</td><td>{r.publicPrice}</td></tr>)}</tbody></table></div></>}
       {kind === "import" && <div className="flex flex-wrap gap-2">
         <select className={fieldStyles + " sm:w-auto"} aria-label={l("Severity", "الخطورة")} value={severity} onChange={e => {setSeverity(e.target.value); setPage(1);}}>
           <option value="">{l("All severities", "كل المستويات")}</option><option value="error">{l("Error", "خطأ")}</option><option value="warning">{l("Warning", "تحذير")}</option><option value="info">{l("Info", "معلومة")}</option>
@@ -147,11 +147,11 @@ export function ExcelPage({ kind }: { kind: "import" | "update" }) {
       </div>}
       {detail.isPending ? <p>{l("Loading…", "جار التحميل…")}</p> : detail.isError ? <button className={secondaryButton} onClick={() => void detail.refetch()}>{l("Retry", "إعادة المحاولة")}</button> :
         detail.data && <div className="grid gap-2">
-          {detail.data.type === "issues" ? detail.data.data.items.map((r,i) => <p key={i} className="border-b border-border py-2">{r.row} · {r.column} · {r.severity} · {r.code} · {locale === "ar" ? r.messageAr : r.messageEn}</p>) :
-            detail.data.data.items.map(r => <div key={r.row} className="rounded-lg border border-border p-3">
+          {detail.data.type === "issues" ? detail.data.data.items.map((r,i) => <p key={i} className={"border-b border-sand-200 py-2 " + (r.severity === "warning" ? "bg-warning-bg text-warning" : r.severity === "error" ? "bg-error-bg text-error" : "bg-info-bg text-info")}>{r.row} · {r.column} · {r.severity} · {r.code} · {locale === "ar" ? r.messageAr : r.messageEn}</p>) :
+            detail.data.data.items.map(r => <div key={r.row} className="rounded-lg border border-sand-200 p-3">
               <strong>{r.row} · {r.sku}</strong>
               {r.changes.map(c => <p key={c.field} className="py-1"><b>{c.field}</b> · <bdi>{displayValue(c.old)} → {displayValue(c.new)}</bdi></p>)}
-              {r.issues.map((i,j) => <p key={j} className="text-amber-700">{i.code} · {locale === "ar" ? i.messageAr : i.messageEn}</p>)}
+              {r.issues.map((i,j) => <p key={j} className="text-warning">{i.code} · {locale === "ar" ? i.messageAr : i.messageEn}</p>)}
             </div>)}
           <div className="flex items-center gap-3"><button className={secondaryButton} disabled={page <= 1} onClick={() => setPage(page-1)}>‹</button><span>{page} / {detail.data.data.pages}</span><button className={secondaryButton} disabled={page >= detail.data.data.pages} onClick={() => setPage(page+1)}>›</button></div>
         </div>}

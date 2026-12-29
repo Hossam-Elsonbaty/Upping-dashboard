@@ -98,7 +98,7 @@ export function PromoCodesPage() {
     <MarketingList title="promos" intro="promoIntro" list={list} rowKey={(item) => item.id}
       action={<button className={primaryButton} onClick={() => setForm("new")}><Plus size={17} />{t("addPromo")}</button>}
       columns={[
-        { id: "code", heading: t("promoCode"), cell: (item) => <div className="min-w-[10rem]"><bdi className="font-bold text-primary">{item.code}</bdi><p className="text-muted">{item.description[locale]}</p></div> },
+        { id: "code", heading: t("promoCode"), cell: (item) => <div className="min-w-[10rem]"><bdi className="font-bold text-green-900">{item.code}</bdi><p className="text-muted">{item.description[locale]}</p></div> },
         { id: "value", heading: t("discountValue"), cell: (item) => <DiscountText {...item} /> },
         { id: "schedule", heading: t("schedule"), cell: (item) => <ScheduleCell {...item} /> },
         { id: "uses", heading: t("uses"), cell: (item) => <bdi className="whitespace-nowrap">{item.usedCount}{item.usageLimit !== null && " / " + item.usageLimit}</bdi> },
@@ -106,7 +106,7 @@ export function PromoCodesPage() {
         { id: "actions", heading: t("actions"), cell: (item) => <div className="flex">
           <button className={iconButton} aria-label={t("edit") + " · " + item.code} onClick={() => setForm(item)}><Pencil size={17} /></button>
           <button className={iconButton} aria-label={t("viewUsage") + " · " + item.code} onClick={() => setUsage(item)}><ClipboardList size={17} /></button>
-          {deletion.owner && <button className={iconButton + " text-danger"} disabled={deletion.busy} aria-label={t("delete") + " · " + item.code} onClick={() => void deletion.request(item.id, item.code)}><Trash2 size={17} /></button>}
+          {deletion.owner && <button className={iconButton + " text-error"} disabled={deletion.busy} aria-label={t("delete") + " · " + item.code} onClick={() => void deletion.request(item.id, item.code)}><Trash2 size={17} /></button>}
         </div> },
       ]} />
     {form && <PromoForm current={form === "new" ? undefined : form} close={() => setForm(null)} />}

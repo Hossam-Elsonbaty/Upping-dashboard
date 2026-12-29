@@ -78,13 +78,13 @@ function TaxonomyForm({ kind, row, close }: { kind: Kind; row?: TaxonomyRow; clo
           <span className="text-sm font-semibold">{t("preview")}</span>
           <CatalogImage src={mediaId ? thumbnail : undefined} className={kind === "categories" ? "aspect-[5/4] w-full max-w-60 rounded-xl" : "size-28 rounded-xl"} sizes="240px" />
           {kind === "categories" && <p className="text-sm text-muted">{t("categoryImageHint")}</p>}
-          {formState.errors.mediaId?.message && <p className="text-sm text-danger">{error(formState.errors.mediaId.message)}</p>}
+          {formState.errors.mediaId?.message && <p className="text-sm text-error">{error(formState.errors.mediaId.message)}</p>}
           <div className="flex flex-wrap gap-2">
             <button className={secondaryButton} type="button" onClick={picker.show}><ImagePlus size={16} />{t("chooseImage")}</button>
             {mediaId && <button className={secondaryButton} type="button" onClick={() => setValue("mediaId", "", { shouldDirty: true })}>{t("remove")}</button>}
           </div>
         </div>
-        <label className="flex min-h-11 items-center gap-2 font-semibold"><input className="size-4 accent-primary" type="checkbox" {...register("isActive")} />{t("active")}</label>
+        <label className="flex min-h-11 items-center gap-2 font-semibold"><input className="size-4 accent-green-900" type="checkbox" {...register("isActive")} />{t("active")}</label>
         {kind === "categories" && row && row.productCount > 0 && <p className="text-sm text-muted">{t("categoryDeactivation")}</p>}
         <div className="flex flex-wrap justify-end gap-2">
           <button className={secondaryButton} type="button" onClick={requestClose}>{t("cancel")}</button>
@@ -130,7 +130,7 @@ export function TaxonomyPage({ kind }: { kind: Kind }) {
     { id: "status", heading: t("status"), cell: (item) => <StatusPill tone={item.isActive ? "positive" : "neutral"}>{t(item.isActive ? "active" : "inactive")}</StatusPill> },
     { id: "actions", heading: t("actions"), cell: (item) => <div className="flex">
       <button className={iconButton} onClick={() => setForm(item)} aria-label={t("edit") + " · " + item.name[locale]}><Pencil size={17} /></button>
-      {deletion.owner && <button className={iconButton + " text-danger"} disabled={deletion.busy} onClick={() => void deletion.request(item.id, item.name[locale])} aria-label={t("delete") + " · " + item.name[locale]}><Trash2 size={17} /></button>}
+      {deletion.owner && <button className={iconButton + " text-error"} disabled={deletion.busy} onClick={() => void deletion.request(item.id, item.name[locale])} aria-label={t("delete") + " · " + item.name[locale]}><Trash2 size={17} /></button>}
     </div> },
   ];
 

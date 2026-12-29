@@ -64,12 +64,12 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-7xl flex-col px-4 sm:px-8">
+    <main className="auth-page mx-auto flex min-h-dvh max-w-7xl flex-col px-4 sm:px-8">
       <header className="flex items-center justify-between py-5"><Wordmark /><LanguageSwitch /></header>
       <div className="grid grow place-items-center py-8">
         <section className={panelStyles + " grid w-full max-w-md gap-6 p-6 shadow-sm sm:p-8"}>
           <div className="grid gap-2">
-            <h1 className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">{t("loginTitle")}</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-green-900 sm:text-3xl">{t("loginTitle")}</h1>
             <p className="text-muted">{t("loginSubtitle")}</p>
           </div>
           <form onSubmit={submit} className="grid gap-4">
@@ -79,10 +79,10 @@ export default function LoginPage() {
               <button type="button" className={iconButton + " absolute end-0 top-0"} onClick={() => setVisible(!visible)} aria-label={t(visible ? "hidePassword" : "showPassword")}>{visible ? <EyeOff size={18} /> : <Eye size={18} />}</button>
             </div>}</FormField>
             {sitekey && <Challenge key={attempt} update={setToken} />}
-            {mutation.isError && <p className="text-sm text-danger" role="alert">{t(mutation.error.code === "SESSION_STORE_UNAVAILABLE" ? "sessionStoreUnavailable" : mutation.error.status === 429 ? "rateLimited" : mutation.error.status === 403 ? "forbidden" : mutation.error.status === 401 ? "invalidLogin" : "requestError")}</p>}
+            {mutation.isError && <p className="text-sm text-error" role="alert">{t(mutation.error.code === "SESSION_STORE_UNAVAILABLE" ? "sessionStoreUnavailable" : mutation.error.status === 429 ? "rateLimited" : mutation.error.status === 403 ? "forbidden" : mutation.error.status === 401 ? "invalidLogin" : "requestError")}</p>}
             <button className={primaryButton} disabled={mutation.isPending || Boolean(sitekey && !token)}>{t(mutation.isPending ? "loading" : "signIn")}</button>
           </form>
-          <Link className="text-primary underline" href="/reset-password">{t("resetTitle")}</Link>
+          <Link className="text-green-900 underline" href="/reset-password">{t("resetTitle")}</Link>
         </section>
       </div>
     </main>

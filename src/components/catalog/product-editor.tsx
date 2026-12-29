@@ -110,7 +110,7 @@ function ProductEditor({ product }: { product?: ProductDetail }) {
 
   return <>
     <nav aria-label={t("catalog") + " · " + t("products")} className="flex min-w-0 flex-wrap items-center gap-1 text-sm text-muted">
-      <Link href="/products" className="inline-flex min-h-11 items-center font-semibold hover:text-primary hover:underline">{t("products")}</Link>
+      <Link href="/products" className="inline-flex min-h-11 items-center font-semibold hover:text-green-900 hover:underline">{t("products")}</Link>
       <ChevronRight size={15} aria-hidden="true" className="rtl:rotate-180" /><span className="break-words" aria-current="page">{title}</span>
     </nav>
     <CatalogHeading title={title} description={subtitle} action={product && <StatusPill tone={product.isActive ? "positive" : "neutral"}>{t(product.archivedAt ? "archived" : product.isActive ? "active" : "inactive")}</StatusPill>} />
@@ -118,10 +118,10 @@ function ProductEditor({ product }: { product?: ProductDetail }) {
     <FormProvider {...form}>
       <form onSubmit={form.handleSubmit((input) => mutation.mutate(input), invalid)} noValidate className={panelStyles + " min-w-0"}>
         <Tabs.Root dir={locale === "ar" ? "rtl" : "ltr"} value={active} onValueChange={(value) => setActive(value as Tab)}>
-          <Tabs.List aria-label={t("existingProduct")} className="grid grid-cols-2 gap-1.5 border-b border-border p-3 sm:flex sm:flex-wrap sm:p-4">
-            {tabs.map(({ id, title, icon: Icon }) => <Tabs.Trigger type="button" key={id} value={id} className="flex min-h-11 items-center gap-1.5 rounded-lg border border-transparent px-2.5 text-start text-sm font-semibold text-muted hover:bg-blush-light data-[state=active]:border-border data-[state=active]:bg-blush data-[state=active]:text-primary">
+          <Tabs.List aria-label={t("existingProduct")} className="grid grid-cols-2 gap-1.5 border-b border-sand-200 p-3 sm:flex sm:flex-wrap sm:p-4">
+            {tabs.map(({ id, title, icon: Icon }) => <Tabs.Trigger type="button" key={id} value={id} className="flex min-h-11 items-center gap-1.5 rounded-lg border border-transparent px-2.5 text-start text-sm font-semibold text-muted hover:bg-green-50 data-[state=active]:border-sand-200 data-[state=active]:bg-green-100 data-[state=active]:text-green-900">
               <Icon size={16} className="shrink-0" aria-hidden="true" />{t(title)}
-              {errorTabs.has(id) && <span title={t("tabError")} className="ms-0.5 size-2 shrink-0 rounded-full bg-danger"><span className="sr-only">{t("tabError")}</span></span>}
+              {errorTabs.has(id) && <span title={t("tabError")} className="ms-0.5 size-2 shrink-0 rounded-full bg-error"><span className="sr-only">{t("tabError")}</span></span>}
             </Tabs.Trigger>)}
           </Tabs.List>
           {tabs.map(({ id, title, description }) => <Tabs.Content value={id} key={id} className="min-w-0 p-4 sm:p-6">
@@ -137,7 +137,7 @@ function ProductEditor({ product }: { product?: ProductDetail }) {
             </fieldset>}
           </Tabs.Content>)}
         </Tabs.Root>
-        {canEdit && <div className="flex flex-wrap justify-end gap-2 border-t border-border p-4 sm:px-6">
+        {canEdit && <div className="flex flex-wrap justify-end gap-2 border-t border-sand-200 p-4 sm:px-6">
           <Link className={secondaryButton} href="/products">{t("cancel")}</Link>
           <button className={primaryButton} disabled={mutation.isPending || categories.isPending || brands.isPending}><Save size={17} />{t(mutation.isPending ? "saving" : "saveProduct")}</button>
         </div>}

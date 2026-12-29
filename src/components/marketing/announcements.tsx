@@ -82,7 +82,7 @@ export function AnnouncementsPage() {
         { id: "status", heading: t("status"), cell: (item) => <ScheduleBadge status={item.status} /> },
         { id: "actions", heading: t("actions"), cell: (item) => <div className="flex">
           <button className={iconButton} aria-label={t("edit") + " · " + item.text[locale]} onClick={() => setForm(item)}><Pencil size={17} /></button>
-          {owner && <button className={iconButton + " text-danger"} aria-label={t("delete") + " · " + item.text[locale]} onClick={() => setRemove(item)}><Trash2 size={17} /></button>}
+          {owner && <button className={iconButton + " text-error"} aria-label={t("delete") + " · " + item.text[locale]} onClick={() => setRemove(item)}><Trash2 size={17} /></button>}
         </div> },
       ]} />
     {form && <AnnouncementForm current={form === "new" ? undefined : form} close={() => setForm(null)} />}

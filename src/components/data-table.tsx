@@ -21,16 +21,16 @@ export function DataTable<T>({ caption, columns, rows, rowKey, loading, error, r
         <div tabIndex={0} role="region" aria-label={caption} className="max-h-[70dvh] max-w-full overflow-auto focus-visible:outline-offset-[-3px]">
           <table className="w-full border-separate border-spacing-0 text-start text-sm">
             <caption className="sr-only">{caption}</caption>
-            <thead className="sticky top-0 z-10 bg-blush-light text-muted">
-              <tr>{columns.map(({ id, heading }) => <th key={id} scope="col" className={"border-b border-border py-3 text-start font-semibold " + padding + (compact ? "" : " whitespace-nowrap")}>{heading}</th>)}</tr>
+            <thead className="sticky top-0 z-10 bg-green-50 text-muted">
+              <tr>{columns.map(({ id, heading }) => <th key={id} scope="col" className={"border-b border-sand-200 py-3 text-start font-semibold " + padding + (compact ? "" : " whitespace-nowrap")}>{heading}</th>)}</tr>
             </thead>
-            <tbody>{rows.map((row) => <tr key={rowKey(row)} className="hover:bg-cream">
-              {columns.map(({ id, cell }) => <td key={id} className={"border-b border-border py-2.5 text-start " + padding}>{cell(row)}</td>)}
+            <tbody>{rows.map((row) => <tr key={rowKey(row)} className="hover:bg-sand-50">
+              {columns.map(({ id, cell }) => <td key={id} className={"border-b border-sand-200 py-2.5 text-start " + padding}>{cell(row)}</td>)}
             </tr>)}</tbody>
           </table>
         </div>
       )}
-      {pagination && pagination.total > 0 && <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-3 text-sm">
+      {pagination && pagination.total > 0 && <div className="flex flex-wrap items-center justify-between gap-3 border-t border-sand-200 px-4 py-3 text-sm">
         <span aria-live="polite">{t("page")} {pagination.page} {t("of")} {pagination.pages} · {pagination.total}</span>
         <div className="flex gap-2">
           <button type="button" aria-label={t("prev")} className={secondaryButton} disabled={pagination.page <= 1} onClick={() => pagination.change(pagination.page - 1)}><ChevronLeft size={16} className="rtl:rotate-180" /></button>

@@ -58,7 +58,7 @@ export function MediaUpload({ onUploaded, primary = false, multiple = false }: {
       if (valid.length) upload.mutate(valid);
     }} />
     <span id={hint} className="text-xs text-muted">{t("uploadHint")}</span>
-    {error && <span className="max-w-xs text-sm text-danger" role="alert">{error}</span>}
+    {error && <span className="max-w-xs text-sm text-error" role="alert">{error}</span>}
   </div>;
 }
 
@@ -108,13 +108,13 @@ export function MediaPicker({ multiple, excluded = [], onSelect, onClose }: {
     {data.isLoading && <LoadingState />}
     {data.isError && <ErrorState retry={() => void data.refetch()} />}
     {data.data && (data.data.items.length ? <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-      {data.data.items.map((asset) => <button key={asset.id} type="button" className="overflow-hidden rounded-lg border border-border p-1.5 text-start text-sm aria-pressed:border-primary aria-pressed:bg-blush disabled:opacity-40" aria-pressed={selected.includes(asset.id)} disabled={excluded.includes(asset.id)} onClick={() => toggle(asset)}>
+      {data.data.items.map((asset) => <button key={asset.id} type="button" className="overflow-hidden rounded-lg border border-sand-200 p-1.5 text-start text-sm aria-pressed:border-green-900 aria-pressed:bg-green-100 disabled:opacity-40" aria-pressed={selected.includes(asset.id)} disabled={excluded.includes(asset.id)} onClick={() => toggle(asset)}>
         <CatalogImage src={asset.thumbnailUrl} className="aspect-square w-full rounded-md" sizes="150px" />
         <span className="block truncate py-1">{asset.alt[locale] || asset.name}</span>
       </button>)}
     </div> : <EmptyState />)}
     {!!selectedOutsidePage.length && <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" aria-label={t("selected")}>
-      {selectedOutsidePage.map((asset) => <button key={asset.id} type="button" className="overflow-hidden rounded-lg border border-primary bg-blush p-1.5 text-start text-sm" aria-pressed="true" onClick={() => toggle(asset)}>
+      {selectedOutsidePage.map((asset) => <button key={asset.id} type="button" className="overflow-hidden rounded-lg border border-green-900 bg-green-100 p-1.5 text-start text-sm" aria-pressed="true" onClick={() => toggle(asset)}>
         <CatalogImage src={asset.thumbnailUrl} className="aspect-square w-full rounded-md" sizes="150px" />
         <span className="block truncate py-1">{asset.alt[locale] || asset.name}</span>
       </button>)}

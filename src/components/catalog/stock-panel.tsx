@@ -76,7 +76,7 @@ export function StockPanel({ product, canAdjust }: { product?: ProductDetail; ca
   const { locale, t } = useLanguage();
   const [adjustment, setAdjustment] = useState<Variant | null>(null);
   const [ledger, setLedger] = useState<string | null>(null);
-  if (!product) return <p className="rounded-lg bg-blush-light p-4 text-sm text-muted">{t("saveBeforeStock")}</p>;
+  if (!product) return <p className="rounded-lg bg-green-50 p-4 text-sm text-muted">{t("saveBeforeStock")}</p>;
 
   return <div className="grid gap-4">
     {product.variants.map((variant) => <section className={panelStyles + " grid gap-3 p-3 sm:p-4"} key={variant.id} aria-label={variant.label[locale]}>
@@ -87,8 +87,8 @@ export function StockPanel({ product, canAdjust }: { product?: ProductDetail; ca
         </StatusPill>
       </div>
       <div className="flex flex-wrap gap-3">
-        <span className="rounded-md bg-cream px-2.5 py-2 text-sm">{t("onHand")} <strong className="ms-1">{variant.onHand}</strong></span>
-        <span className="rounded-md bg-cream px-2.5 py-2 text-sm">{t("reorderLevel")} <strong className="ms-1">{variant.reorderLevel}</strong></span>
+        <span className="rounded-md bg-sand-50 px-2.5 py-2 text-sm">{t("onHand")} <strong className="ms-1">{variant.onHand}</strong></span>
+        <span className="rounded-md bg-sand-50 px-2.5 py-2 text-sm">{t("reorderLevel")} <strong className="ms-1">{variant.reorderLevel}</strong></span>
       </div>
       {!!variant.batches?.length && <section className="grid min-w-0 gap-2">
         <h4 className="text-sm font-bold">{t("batches")}</h4>

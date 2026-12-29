@@ -49,8 +49,8 @@ All admin groups are live by default. The generated schemas in src/lib/admin.gen
 | `createProduct` | `POST /products` | — | `ProductInput` | `201 ProductDetail` |
 | `updateProduct` | `PATCH /products/{id}` | — | `ProductInput & {rowVersion:string}` | `200 ProductDetail` |
 | `duplicateProduct` | `POST /products/{id}/duplicate` | — | `{}` | `201 ProductDetail` |
-| `archiveProduct` | `POST /products/{id}/archive` | — | `{}` | `204` |
-| `bulkUpdateProducts` | `PATCH /products/bulk` | — | `BulkProductAction` | `204` |
+| `archiveProduct` | `POST /products/{id}/archive` | — | `{}` | `ArchiveResult` |
+| `bulkUpdateProducts` | `PATCH /products/bulk` | — | `BulkProductAction` | `ArchiveResult` or `204` |
 | `listCategories` | `GET /categories` | `PageSearch` | — | `200 Page<TaxonomyRow>` |
 | `saveCategory` | `POST /categories, PATCH /categories/{id}` | — | `TaxonomyInput` | `201 / 200 TaxonomyRow` |
 | `reorderCategory` | `PATCH /categories/reorder` | — | `Reorder` | `204` |
@@ -277,6 +277,11 @@ interface ProductFilters {
   onOffer?: boolean;
   sort?: "newest" | "name" | "price_asc" | "price_desc" | "stock_asc";
 }
+interface ArchiveResult {
+  archivedCount: number;
+  alreadyArchivedCount: number;
+}
+
 type BulkProductAction =
   | { action: "activate" | "archive"; ids: string[] }
   | { action: "category"; ids: string[]; categoryId: string }

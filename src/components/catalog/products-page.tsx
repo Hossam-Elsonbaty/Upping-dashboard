@@ -24,7 +24,7 @@ import { apiMessage, CatalogHeading, CatalogImage, SearchBox, StatusPill, storef
 const sortLabels = { newest: "newest", name: "nameAsc", price_asc: "priceAsc", price_desc: "priceDesc", stock_asc: "stockAsc" } as const;
 const statusLabels = { active: "active", inactive: "inactive", archived: "archived" } as const;
 const stockLabels = { in: "inStock", low: "lowStock", out: "outOfStock" } as const;
-const menuItem = "flex min-h-11 cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-sm outline-none data-highlighted:bg-blush-light";
+const menuItem = "flex min-h-11 cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-sm outline-none data-highlighted:bg-green-50";
 
 function optionsKey<T extends string>(options: Record<T, unknown>, value: string | null) {
   return value && Object.hasOwn(options, value) ? value as T : undefined;
@@ -39,11 +39,11 @@ function ProductActions({ row, canEdit, archive, duplicate, remove }: {
   return <Dropdown.Root dir={locale === "ar" ? "rtl" : "ltr"}>
     <Dropdown.Trigger className={iconButton} aria-label={t("rowActions") + " · " + row.name[locale]}><Ellipsis size={20} /></Dropdown.Trigger>
     <Dropdown.Portal>
-      <Dropdown.Content sideOffset={6} align="end" className="z-30 min-w-44 rounded-xl border border-border bg-surface p-1.5 shadow-lg">
+      <Dropdown.Content sideOffset={6} align="end" className="z-30 min-w-44 rounded-xl border border-sand-200 bg-white p-1.5 shadow-lg">
         <Dropdown.Item asChild><Link className={menuItem} href={href}><Pencil size={16} />{t(canEdit ? "edit" : "view")}</Link></Dropdown.Item>
         {canEdit && <Dropdown.Item className={menuItem} onSelect={duplicate}><Copy size={16} />{t("duplicate")}</Dropdown.Item>}
-        {canEdit && <Dropdown.Item disabled={row.status === "archived"} className={menuItem + " text-danger data-[disabled]:opacity-50"} onSelect={archive}><Archive size={16} />{t("archive")}</Dropdown.Item>}
-        {remove && <Dropdown.Item className={menuItem + " text-danger"} onSelect={remove}><Trash2 size={16} />{t("delete")}</Dropdown.Item>}
+        {canEdit && <Dropdown.Item disabled={row.status === "archived"} className={menuItem + " text-error data-[disabled]:opacity-50"} onSelect={archive}><Archive size={16} />{t("archive")}</Dropdown.Item>}
+        {remove && <Dropdown.Item className={menuItem + " text-error"} onSelect={remove}><Trash2 size={16} />{t("delete")}</Dropdown.Item>}
         <Dropdown.Item asChild><a className={menuItem} href={`${storefrontBase}/${locale}/product/${encodeURIComponent(row.slug)}`} target="_blank" rel="noreferrer"><ExternalLink size={16} />{t("viewStore")}</a></Dropdown.Item>
       </Dropdown.Content>
     </Dropdown.Portal>
@@ -125,19 +125,19 @@ export function ProductsPage() {
   const columns: Column<ProductRow>[] = [
     ...(canEdit ? [{
       id: "select",
-      heading: <label className="flex size-11 cursor-pointer items-center justify-center"><input type="checkbox" className="size-4 accent-primary" aria-label={t("selectAll")} checked={allSelected} onChange={() => toggleRows(visible)} /></label>,
-      cell: (row: ProductRow) => <label className="flex size-11 cursor-pointer items-center justify-center"><input type="checkbox" className="size-4 accent-primary" aria-label={t("selectProduct") + " · " + row.name[locale]} checked={selected.includes(row.id)} onChange={() => toggleRows([row.id])} /></label>,
+      heading: <label className="flex size-11 cursor-pointer items-center justify-center"><input type="checkbox" className="size-4 accent-green-900" aria-label={t("selectAll")} checked={allSelected} onChange={() => toggleRows(visible)} /></label>,
+      cell: (row: ProductRow) => <label className="flex size-11 cursor-pointer items-center justify-center"><input type="checkbox" className="size-4 accent-green-900" aria-label={t("selectProduct") + " · " + row.name[locale]} checked={selected.includes(row.id)} onChange={() => toggleRows([row.id])} /></label>,
     }] : []),
     { id: "product", heading: t("product"), cell: (row) => <div className="flex min-w-[11rem] items-center gap-3">
       <CatalogImage src={row.thumbnailUrl} />
-      <div><Link href={"/products/" + encodeURIComponent(row.id)} className="font-bold text-plum hover:text-primary hover:underline">{row.name[locale]}</Link><div className="text-sm text-muted">{row.brand[locale]}</div>
+      <div><Link href={"/products/" + encodeURIComponent(row.id)} className="font-bold text-green-900 hover:text-green-900 hover:underline">{row.name[locale]}</Link><div className="text-sm text-muted">{row.brand[locale]}</div>
         {row.readyToPublish !== undefined && <div className="text-sm">{row.readyToPublish ? l("Ready to publish","جاهز للنشر") : l("Missing","ينقص") + " · " + (row.missing ?? []).join(", ")}</div>}
       </div>
     </div> },
     { id: "category", heading: t("category"), cell: (row) => <span className="whitespace-nowrap text-muted">{row.category[locale]}</span> },
     { id: "price", heading: t("price"), cell: (row) => <span className="font-semibold whitespace-nowrap">
       <bdi>{formatCurrency(row.priceFrom, locale, 2)}</bdi>{row.priceFrom !== row.priceTo && <> – <bdi>{formatCurrency(row.priceTo, locale, 2)}</bdi></>}
-      {row.onOffer && <span className="block text-sm text-primary">{t("onOffer")}</span>}
+      {row.onOffer && <span className="block text-sm text-green-900">{t("onOffer")}</span>}
     </span> },
     { id: "stock", heading: t("stock"), cell: (row) => <div className="flex items-center gap-2 whitespace-nowrap"><span className="min-w-5 text-sm font-bold">{row.onHand}</span><StatusPill tone={row.stockStatus === "in" ? "positive" : row.stockStatus === "low" ? "warning" : "danger"}>{t(stockLabels[row.stockStatus])}</StatusPill></div> },
     { id: "status", heading: t("status"), cell: (row) => <StatusPill tone={row.status === "active" ? "positive" : "neutral"}>{t(row.status)}</StatusPill> },
@@ -165,7 +165,7 @@ export function ProductsPage() {
     <section aria-label={t("search")} className={panelStyles + " grid gap-3 p-3 sm:p-4"}>
       <div className="flex flex-wrap items-center gap-3">
         <div className="min-w-0 grow sm:max-w-md"><SearchBox label={t("productSearch")} value={url.search} onChange={url.setSearch} /></div>
-        <label className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-border px-3 text-sm font-semibold"><input type="checkbox" className="size-4 accent-primary" checked={!!filters.onOffer} onChange={(event) => url.update({ onOffer: event.target.checked ? "true" : null })} />{t("onOffer")}</label>
+        <label className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-sand-200 px-3 text-sm font-semibold"><input type="checkbox" className="size-4 accent-green-900" checked={!!filters.onOffer} onChange={(event) => url.update({ onOffer: event.target.checked ? "true" : null })} />{t("onOffer")}</label>
         {isFiltered && <button className={secondaryButton} onClick={() => { url.reset(); clearSelection(); }}>{t("resetFilters")}</button>}
       </div>
       <div className="grid gap-2 sm:grid-cols-3 2xl:grid-cols-5">
@@ -195,7 +195,7 @@ export function ProductsPage() {
       </div>
     </section>
     {selected.length > 0 && <div className={panelStyles + " flex flex-wrap items-center gap-2 p-3 text-sm"}>
-      <span className="me-2 font-bold text-primary" aria-live="polite">{selected.length} {t("selected")}</span>
+      <span className="me-2 font-bold text-green-900" aria-live="polite">{selected.length} {t("selected")}</span>
       {(Object.keys(bulkLabels) as BulkKind[]).map((action) => <button key={action} disabled={action === "archive" && !canArchive} className={secondaryButton + " disabled:cursor-not-allowed disabled:opacity-50"} onClick={() => chooseBulk(action)}>{t(bulkLabels[action])}</button>)}
     </div>}
     <DataTable caption={t("products")} columns={columns} rows={rows} rowKey={(item) => item.id} loading={listing.isPending} error={listing.isError} retry={() => void listing.refetch()}

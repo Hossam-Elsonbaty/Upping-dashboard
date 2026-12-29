@@ -125,6 +125,6 @@ export function ScheduleFields<T extends Schedule>() {
         render={({ field, fieldState }) => <DateInput label={t(label)} value={field.value as string | null} onChange={field.onChange}
           error={fieldState.error?.message ? t(messageKey(fieldState.error.message, "invalidSchedule")) : undefined} />} />)}
     </div>
-    <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold"><input type="checkbox" className="size-4 accent-primary" {...form.register("isActive" as FieldPath<T>)} />{t("active")}</label>
+    <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold"><input type="checkbox" className="size-4 accent-green-900" {...form.register("isActive" as FieldPath<T>)} />{t("active")}</label>
   </fieldset>;
 }

@@ -52,15 +52,16 @@ const sections = await Promise.all(screens.map(async ([key, name]) => {
 
 await writeFile(new URL(index, evidence), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Upping Admin screenshots</title><style>
+:root { ${(await readFile("src/app/globals.css","utf8")).split(":root {")[1].split("}")[0]} }
 * { box-sizing: border-box; }
-body { margin: 0; padding: 2rem clamp(1rem, 4vw, 4rem); font: 16px/1.5 system-ui, sans-serif; background: #fbf7f2; color: #32222a; }
-header, main { max-width: 1550px; margin: auto; } h1,h2 { color: #71313f; } section { margin-block: 2rem; }
+body { margin: 0; padding: 2rem clamp(1rem, 4vw, 4rem); font: 16px/1.5 system-ui, sans-serif; background: var(--sand-50); color: var(--green-900); }
+header, main { max-width: 1550px; margin: auto; } h1,h2 { color: var(--green-900); } section { margin-block: 2rem; }
 .shots { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
 @media (min-width: 1050px) { .shots { grid-template-columns: 1fr 1fr 2fr 2fr; } }
-figure { margin: 0; overflow: hidden; border: 1px solid #e7d7d8; border-radius: .75rem; background: white; }
-figure a { display: block; background: #f4e5e3; }
+figure { margin: 0; overflow: hidden; border: 1px solid var(--sand-200); border-radius: .75rem; background: white; }
+figure a { display: block; background: var(--green-100); }
 img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: top; }
-figcaption { padding: .65rem; font-weight: 650; color: #54222e; } a:focus-visible { outline: 3px solid #71313f; outline-offset: -3px; }
+figcaption { padding: .65rem; font-weight: 650; color: var(--green-800); } a:focus-visible { outline: 3px solid var(--green-900); outline-offset: -3px; }
 </style></head><body><header><h1>Upping Admin screenshots</h1><p>${phaseC ? "Phase C" : "Phases A and B"} in mock mode. Select an image to open the full screenshot.</p></header><main>${sections.join("")}</main></body></html>
 `);
 console.log("Verified " + screens.length * combinations.length + " PNG screenshots and wrote evidence/" + index);

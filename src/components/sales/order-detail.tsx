@@ -1,4 +1,5 @@
 "use client";
+import { Logo } from "@/components/logo";
 import Link from "next/link";
 import { useState } from "react";
 import { useQueries, useQuery } from "@tanstack/react-query";
@@ -12,7 +13,7 @@ import { hasPermission } from "@/lib/permissions";
 import { useAuth } from "../auth-provider";
 import { CatalogImage } from "../catalog/common";
 import { useLanguage } from "../providers";
-import { Dialog, ErrorState, LoadingState, fieldStyles, primaryButton, secondaryButton } from "../ui";
+import { Dialog, ErrorState, LoadingState, fieldStyles, destructiveButton, primaryButton, secondaryButton } from "../ui";
 import { card, row, OrderPill, Section, useSalesAction } from "./shared";
 
 function Lines({ order, locale, packing = false }: { order: Order; locale: Locale; packing?: boolean }) {
@@ -95,7 +96,7 @@ export function PrintOrders() {
             dir={o.locale === "ar" ? "rtl" : "ltr"}
             className={card + " print-document"}
           >
-            <div className="grid gap-1"><strong className="text-primary">{store.storeName[o.locale]}</strong>
+            <div className="grid gap-1"><Logo variant="green" src={store.logoUrl} /><strong className="text-green-900">{store.storeName[o.locale]}</strong>
               <span>{store.address[o.locale]}</span><span><bdi>{store.contactEmail}</bdi> · <bdi>{store.contactPhone}</bdi></span></div>
             <h1 className="text-3xl font-bold">{packing ? m.packing : m.invoice}</h1>
             <strong>{o.orderNumber}</strong>
@@ -177,7 +178,7 @@ function ActionForm({ order, action, close }: { order: Order; action: Action; cl
           </label>
         )}
         <div className={row}>
-          <button className={primaryButton} disabled={job.isPending}>
+          <button className={action === "cancelled" || action === "refunded" ? destructiveButton : primaryButton} disabled={job.isPending}>
             {t("confirmAction")}
           </button>
           <button type="button" className={secondaryButton} onClick={close}>
@@ -200,7 +201,7 @@ export function OrderDetail({ id }: { id: string }) {
     links = o.contactPhone && contactLinks(o.contactPhone, id, o.locale);
   return (
     <>
-      <Link className="font-semibold text-primary underline" href="/orders">
+      <Link className="font-semibold text-green-900 underline" href="/orders">
         {t("orders")}
       </Link>
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -225,7 +226,7 @@ export function OrderDetail({ id }: { id: string }) {
             <li
               key={s}
               aria-current={o.status === s ? "step" : undefined}
-              className={o.history.some((h) => h.status === s) ? "font-bold text-primary" : "text-muted"}
+              className={o.history.some((h) => h.status === s) ? "font-bold text-green-900" : "text-muted"}
             >
               {i + 1}. {t(s)}
             </li>
@@ -270,7 +271,7 @@ export function OrderDetail({ id }: { id: string }) {
           <Section title={t("tracking")}>
             <p>{[o.carrier, o.trackingNumber].filter(Boolean).join(" · ") || "—"}</p>
             {o.trackingUrl && (
-              <a className="break-all text-primary underline" href={o.trackingUrl}>
+              <a className="break-all text-green-900 underline" href={o.trackingUrl}>
                 {o.trackingUrl}
               </a>
             )}

@@ -126,7 +126,7 @@ export function BulkPage() {
   }
   if (!hasPermission(user,["catalog.write"])) return <Forbidden />;
   return <main className="grid min-w-0 gap-4">
-    <Link className="text-primary underline" href="/products">{l("Back to products","العودة للمنتجات")}</Link>
+    <Link className="text-green-900 underline" href="/products">{l("Back to products","العودة للمنتجات")}</Link>
     <h1 className="text-3xl font-bold">{l("Bulk edit","تعديل جماعي")}</h1>
     <div className={panelStyles + " grid gap-3 p-4 sm:grid-cols-3"}>
       <label>{l("Search","بحث")}<input className={fieldStyles} value={search} onChange={e => {setSearch(e.target.value);setPage(1);}} /></label>
@@ -137,15 +137,15 @@ export function BulkPage() {
     </div>
     {query.isPending ? <p>{l("Loading…","جار التحميل…")}</p> : query.isError ? <button className={secondaryButton} onClick={() => void query.refetch()}>{l("Retry","إعادة المحاولة")}</button> :
       <><div className={panelStyles + " max-w-full overflow-x-auto"}><Profiler id="bulk-grid" onRender={profileGrid}><table className="min-w-max text-sm">
-        <thead><tr>{[l("SKU","رمز المنتج"),l("Brand","العلامة"),l("Category","الفئة"),l("Stock","المخزون"),...visible.map(f => fieldLabel(f,l) + ((f === "public" ? "public" : f) === query.data.websitePriceList ? " · " + l("Shown on website","معروض على الموقع") : ""))].map((h,i) => <th key={i} className="border-b border-border p-3 text-start">{h}</th>)}</tr></thead>
-        <tbody>{query.data.items.map(row => <tr key={row.variantId} className="border-b border-border">
-          <th className="p-3 text-start">{row.sku}{conflicts[row.variantId] && <span role="alert" className="block text-danger">{conflicts[row.variantId]}</span>}
-            {warnings(edits[row.variantId] ?? {row,values:{}}).map(w => <span key={w} className="block text-amber-700">{warningLabel(w,l)}</span>)}</th>
+        <thead><tr>{[l("SKU","رمز المنتج"),l("Brand","العلامة"),l("Category","الفئة"),l("Stock","المخزون"),...visible.map(f => fieldLabel(f,l) + ((f === "public" ? "public" : f) === query.data.websitePriceList ? " · " + l("Shown on website","معروض على الموقع") : ""))].map((h,i) => <th key={i} className="border-b border-sand-200 p-3 text-start">{h}</th>)}</tr></thead>
+        <tbody>{query.data.items.map(row => <tr key={row.variantId} className="border-b border-sand-200">
+          <th className="p-3 text-start">{row.sku}{conflicts[row.variantId] && <span role="alert" className="block text-error">{conflicts[row.variantId]}</span>}
+            {warnings(edits[row.variantId] ?? {row,values:{}}).map(w => <span key={w} className="block bg-warning-bg text-warning">{warningLabel(w,l)}</span>)}</th>
           <td className="p-3">{row.brand[locale]}</td><td className="p-3">{row.category[locale]}</td><td className="p-3">{row.quantity}</td>
           {visible.map(f => {
             const changed = sharedName(row,f) ?? edits[row.variantId]?.values[f];
             const editable = f === "nameAr" || f === "nameEn" || canPrice;
-            return <td key={f} className={"p-1 " + (changed !== undefined ? "bg-amber-100" : "")}>
+            return <td key={f} className={"p-1 " + (changed !== undefined ? "bg-warning-bg" : "")}>
               {editable ? <input key={row.variantId+":"+f+":"+original(row,f)} data-grid-field="" aria-label={row.sku + " · " + fieldLabel(f,l)} className={fieldStyles + " w-36"} dir={f === "nameAr" ? "rtl" : "ltr"} inputMode={f === "nameAr" || f === "nameEn" ? "text" : "decimal"} defaultValue={changed ?? original(row,f)} onChange={e => change(row,f,e.target.value)} onKeyDown={e => navigate(e,row,f)} /> :
                 <span>{original(row,f) ? formatCurrency(Number(original(row,f)),locale,2) : "—"}</span>}
             </td>;
@@ -155,8 +155,8 @@ export function BulkPage() {
       <div className="flex flex-wrap items-center gap-3"><button className={secondaryButton} disabled={page <= 1} onClick={() => setPage(page-1)}>{l("Previous","السابق")}</button><span>{page} / {query.data.pages}</span><button className={secondaryButton} disabled={page >= query.data.pages} onClick={() => setPage(page+1)}>{l("Next","التالي")}</button></div></>}
     {!!count && <div className={panelStyles + " sticky bottom-2 flex flex-wrap items-center gap-3 p-4 shadow-lg"}>
       <strong>{count} {l("unsaved changes","تغييرات غير محفوظة")}</strong>
-      {Object.values(edits).flatMap(e => warnings(e).map(w => <span key={e.row.variantId+w} className="text-amber-700">{e.row.sku}: {warningLabel(w,l)}</span>))}
-      {invalid && <span role="alert" className="text-danger">{l("Check names and amounts. Cost and public price cannot be cleared here.","تحقق من الأسماء والمبالغ. لا يمكن مسح التكلفة وسعر الجمهور هنا.")}</span>}
+      {Object.values(edits).flatMap(e => warnings(e).map(w => <span key={e.row.variantId+w} className="bg-warning-bg text-warning">{e.row.sku}: {warningLabel(w,l)}</span>))}
+      {invalid && <span role="alert" className="text-error">{l("Check names and amounts. Cost and public price cannot be cleared here.","تحقق من الأسماء والمبالغ. لا يمكن مسح التكلفة وسعر الجمهور هنا.")}</span>}
       <button className={primaryButton} disabled={invalid || save.isPending} onClick={() => {flush();if (!hasInvalidEdits(editsRef.current)) save.mutate();}}>{l("Save","حفظ")}</button>
       <button className={secondaryButton} disabled={save.isPending} onClick={() => {clearTimeout(timer.current);pending.current.clear();editsRef.current={};setEdits({});setConflicts({});}}>{l("Discard","تجاهل")}</button>
       {save.isError && <p role="alert">{l("Save failed. Refresh before retrying if some batches succeeded.","تعذر الحفظ. حدّث الصفحة قبل إعادة المحاولة إذا نجحت بعض الدفعات.")}</p>}

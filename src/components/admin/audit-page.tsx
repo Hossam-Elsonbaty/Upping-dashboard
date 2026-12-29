@@ -42,7 +42,7 @@ export function AuditPage() {
           {query.data.items.map((entry) => (
             <article
               key={entry.id}
-              className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3"
+              className="flex flex-wrap items-center justify-between gap-2 border-b border-sand-200 pb-3"
             >
               <div>
                 <strong>
@@ -78,7 +78,7 @@ export function AuditPage() {
               <h2 className="font-bold">{t(k)}</h2>
               <pre
                 dir="ltr"
-                className="whitespace-pre-wrap break-all rounded-lg bg-cream p-3 text-start text-sm"
+                className="whitespace-pre-wrap break-all rounded-lg bg-sand-50 p-3 text-start text-sm"
               >
                 {JSON.stringify(selected[k], null, 2)}
               </pre>

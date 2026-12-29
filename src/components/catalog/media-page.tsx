@@ -114,7 +114,7 @@ export function MediaPage() {
             <div className="flex flex-wrap">
               <button className={iconButton} aria-label={t("editMedia") + " · " + asset.name} onClick={() => setDetails(asset)}><Pencil size={16} /></button>
               <button className={iconButton} aria-label={t("copyUrl") + " · " + asset.name} onClick={() => void copy(asset)}><Link2 size={17} /></button>
-              {owner && <button className={iconButton + " text-danger"} aria-label={t("delete") + " · " + asset.name} title={asset.usedIn.length ? t("mediaUsed") : t("delete")} disabled={asset.usedIn.length > 0} onClick={() => setRemove(asset)}><Trash2 size={16} /></button>}
+              {owner && <button className={iconButton + " text-error"} aria-label={t("delete") + " · " + asset.name} title={asset.usedIn.length ? t("mediaUsed") : t("delete")} disabled={asset.usedIn.length > 0} onClick={() => setRemove(asset)}><Trash2 size={16} /></button>}
             </div>
           </div>
         </li>)}

@@ -3,7 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import { ImageIcon, Search } from "lucide-react";
+import { CircleCheck, CircleX, Info, TriangleAlert, ImageIcon, Search } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { listBrands } from "@/lib/api/brands";
 import { listCategories } from "@/lib/api/categories";
@@ -21,17 +21,18 @@ export function CatalogHeading({ title, description, action }: { title: string; 
 }
 
 export function CatalogImage({ src, alt = "", className = "size-11 rounded-md", sizes = "48px", eager = false }: { src?: string; alt?: string; className?: string; sizes?: string; eager?: boolean }) {
-  return <div className={"relative grid shrink-0 place-items-center overflow-hidden bg-blush-light text-muted " + className}>
+  return <div className={"relative grid shrink-0 place-items-center overflow-hidden bg-green-50 text-muted " + className}>
     {src ? <Image src={src} alt={alt} fill sizes={sizes} loading={eager ? "eager" : undefined} unoptimized className="object-cover" /> : <ImageIcon size={19} aria-hidden="true" />}
   </div>;
 }
 
 export function StatusPill({ children, tone = "neutral" }: { children: ReactNode; tone?: "positive" | "warning" | "danger" | "neutral" }) {
+  const Icon = { positive: CircleCheck, warning: TriangleAlert, danger: CircleX, neutral: Info }[tone];
   const colors = {
-    positive: "bg-[#e7f3eb] text-success", warning: "bg-[#fff1da] text-warning",
-    danger: "bg-[#fae8eb] text-danger", neutral: "bg-blush-light text-muted",
+    positive: "bg-success-bg text-success", warning: "bg-warning-bg text-warning",
+    danger: "bg-error-bg text-error", neutral: "bg-green-50 text-muted",
   };
-  return <span className={"inline-flex rounded-full px-2.5 py-1 text-sm font-semibold whitespace-nowrap " + colors[tone]}>{children}</span>;
+  return <span className={"inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-sm font-semibold whitespace-nowrap " + colors[tone]}><Icon size={15} aria-hidden="true" />{children}</span>;
 }
 
 export function SearchBox({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {

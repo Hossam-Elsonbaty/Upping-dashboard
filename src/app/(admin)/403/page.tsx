@@ -1,2 +1,5 @@
 import { Forbidden } from "@/components/auth-provider";
-export default Forbidden;
+
+export default function ForbiddenPage() {
+  return <Forbidden />;
+}

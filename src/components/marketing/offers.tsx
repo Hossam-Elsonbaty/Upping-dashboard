@@ -47,9 +47,9 @@ export function OffersPage() {
         { id: "actions", heading: t("actions"), cell: (item) => <div className="flex flex-wrap gap-1 whitespace-nowrap">
           {item.status !== "ended" && <>
           <Link className={secondaryButton} href={"/offers/" + encodeURIComponent(item.id)} aria-label={t("edit") + " · " + item.name[locale]}>{t("edit")}</Link>
-          <button className={secondaryButton + " text-danger"} aria-label={t("endNow") + " · " + item.name[locale]} onClick={() => setEnding(item)}>{t("endNow")}</button>
+          <button className={secondaryButton + " text-error"} aria-label={t("endNow") + " · " + item.name[locale]} onClick={() => setEnding(item)}>{t("endNow")}</button>
           </>}
-          {deletion.owner && <button className={secondaryButton + " text-danger"} disabled={deletion.busy} onClick={() => void deletion.request(item.id, item.name[locale])}>{t("delete")}</button>}
+          {deletion.owner && <button className={secondaryButton + " text-error"} disabled={deletion.busy} onClick={() => void deletion.request(item.id, item.name[locale])}>{t("delete")}</button>}
         </div> },
       ]} />
     <ConfirmDialog open={!!ending} onOpenChange={(open) => { if (!open && !end.isPending) setEnding(null); }} title={t("endOffer")} description={t("endOfferBody")} action={t("endNow")}
@@ -128,12 +128,12 @@ function Targets({ selected, toggle, error }: { selected: OfferTarget[]; toggle:
     {list.data && <>
       {!list.data.items.length && <p className="text-sm text-muted">{t("empty")}</p>}
       <div className="grid min-w-0 gap-2 sm:grid-cols-2" role="group" aria-label={t("availableTargets")}>
-        {list.data.items.map((item) => <button type="button" key={item.id} className={secondaryButton + " min-w-0 justify-start break-words text-start aria-pressed:border-primary aria-pressed:bg-blush"}
+        {list.data.items.map((item) => <button type="button" key={item.id} className={secondaryButton + " min-w-0 justify-start break-words text-start aria-pressed:border-green-900 aria-pressed:bg-green-100"}
           aria-pressed={selected.some((selection) => matching(selection, item))} onClick={() => toggle({ id: item.id, kind: item.kind })}>{item.name[locale]}</button>)}
       </div>
       <PageControls {...list.data} change={(page) => setFilter((previous) => ({ ...previous, page }))} />
     </>}
-    {error && <p role="alert" className="text-sm text-danger">{t(messageKey(error, "checkForm"))}</p>}
+    {error && <p role="alert" className="text-sm text-error">{t(messageKey(error, "checkForm"))}</p>}
   </div>;
 }
 
@@ -154,7 +154,7 @@ function Preview({ input, ready, onInvalid }: { input: OfferInput; ready: (valid
     columns={[
       { id: "product", heading: t("product"), cell: (item) => <div className="min-w-24 break-words sm:min-w-36"><p className="font-semibold">{item.name[locale]}</p><p className="text-muted">{item.label[locale]}</p></div> },
       { id: "old", heading: t("oldPrice"), cell: (item) => <bdi className="whitespace-nowrap text-muted">{formatCurrency(item.oldPrice, locale, 2)}</bdi> },
-      { id: "new", heading: t("newPrice"), cell: (item) => <bdi className="font-bold whitespace-nowrap text-primary">{formatCurrency(item.newPrice, locale, 2)}</bdi> },
+      { id: "new", heading: t("newPrice"), cell: (item) => <bdi className="font-bold whitespace-nowrap text-green-900">{formatCurrency(item.newPrice, locale, 2)}</bdi> },
     ]} />;
 }
 
@@ -227,9 +227,9 @@ function Wizard({ current }: { current?: Offer }) {
     <MarketingBreadcrumb area="offers" current={title} />
     <CatalogHeading title={title} description={t(current ? "editOffer" : "offersIntro")} action={current && <ScheduleBadge status={current.status} />} />
     <form className={panelStyles + " grid min-w-0"} onSubmit={submit} noValidate>
-      <ol className="grid grid-cols-2 gap-2 border-b border-border p-3 sm:grid-cols-4 sm:p-4" aria-label={t("currentStep")}>
+      <ol className="grid grid-cols-2 gap-2 border-b border-sand-200 p-3 sm:grid-cols-4 sm:p-4" aria-label={t("currentStep")}>
         {steps.map(({ title, icon: Icon }, index) => <li key={title} aria-current={index === step ? "step" : undefined}
-          className={"flex min-h-11 min-w-0 items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-semibold " + (index === step ? "bg-blush text-primary" : "text-muted")}>
+          className={"flex min-h-11 min-w-0 items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-semibold " + (index === step ? "bg-green-100 text-green-900" : "text-muted")}>
           <Icon size={16} className="shrink-0" aria-hidden="true" /><span>{t(title)}</span>
         </li>)}
       </ol>
@@ -243,7 +243,7 @@ function Wizard({ current }: { current?: Offer }) {
         </div>}
         {step === 3 && <Preview onInvalid={onInvalid} input={input} ready={setPreviewReady} />}
       </div>
-      <div className="flex flex-wrap justify-between gap-2 border-t border-border p-3 sm:p-4">
+      <div className="flex flex-wrap justify-between gap-2 border-t border-sand-200 p-3 sm:p-4">
         <button type="button" className={secondaryButton} onClick={() => guardAction(() => { dispatch(draftClosed(key)); router.push("/offers"); })}>{t("cancel")}</button>
         <div className="flex flex-wrap gap-2">
           {step > 0 && <button type="button" className={secondaryButton} onClick={() => goTo((step - 1) as OfferStep)}><ArrowLeft size={16} className="rtl:rotate-180" />{t("previousStep")}</button>}

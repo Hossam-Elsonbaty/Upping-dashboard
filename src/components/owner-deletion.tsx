@@ -6,7 +6,7 @@ import { api, type ApiError } from "@/lib/api/client";
 import { selectUser } from "@/store/auth";
 import { useAppSelector } from "@/store/hooks";
 import { useLanguage, useToast } from "./providers";
-import { Dialog, primaryButton, secondaryButton } from "./ui";
+import { Dialog, destructiveButton, secondaryButton } from "./ui";
 
 type Kind = "categories" | "brands" | "products" | "offers" | "promo-codes";
 const labels: Record<string, string> = {
@@ -67,10 +67,10 @@ export function useOwnerDeletion(kind: Kind) {
       {Object.keys(target.owned).length > 0 && <p>{locale === "ar" ? "سيتم حفظ سجل الأسعار في سجل التدقيق." : "Price history will be preserved in the audit log before deletion."}</p>}
       {kind === "offers" && <p>{locale === "ar" ? "سيتم حذف أهداف العرض التابعة له." : "Its target entries will also be deleted."}</p>}
     </>}
-    {error && <p role="alert" className="text-danger">{error}</p>}
+    {error && <p role="alert" className="text-error">{error}</p>}
     <div className="flex justify-end gap-2">
       <button className={secondaryButton} disabled={busy} onClick={() => { setTarget(null); setError(""); }}>{t("cancel")}</button>
-      {!blocked && <button className={primaryButton} disabled={busy} onClick={() => void confirm()}>{t("delete")}</button>}
+      {!blocked && <button className={destructiveButton} disabled={busy} onClick={() => void confirm()}>{t("delete")}</button>}
     </div>
   </Dialog>;
   return { owner, request, dialog, busy };
