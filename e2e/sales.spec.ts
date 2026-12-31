@@ -127,9 +127,16 @@ test("moderate multiple reviews, search newsletter and unsubscribe", async ({ pa
   await page.getByRole("button", { name: "Approve", exact: true }).first().click();
   await expect(page.locator("input:checked")).toHaveCount(0);
   await page.getByRole("button", { name: "Published", exact: true }).click();
-  const published = page.locator("article").first();
+  const published = page.locator("article").filter({
+    has: page.getByRole("checkbox", { name: "Velvet Lip Tint", exact: true })
+  });
+  await expect(published).toBeVisible();
   const product = (await published.locator("label").innerText()).trim();
+  const hiddenResponse = page.waitForResponse(response =>
+    response.url().includes("/reviews") && response.request().method() === "PATCH" && response.ok()
+  );
   await published.getByRole("button", { name: "Hide", exact: true }).click();
+  await hiddenResponse;
   await expect(page.getByRole("checkbox", { name: product, exact: true })).toHaveCount(0);
   await page.getByRole("button", { name: "Hidden", exact: true }).click();
   await expect(page.getByRole("checkbox", { name: product, exact: true })).toBeVisible();

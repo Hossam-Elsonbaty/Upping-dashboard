@@ -26,8 +26,8 @@ async function orders(request: NextRequest, user: StaffUser, id?: string, action
     if (id && id !== "export") {
       const order = sales.orders.find((o) => o.orderNumber === id);
       if (order && action === "invoice") {
-        const { storeName, contactEmail, contactPhone, address } = settings.values;
-        return json({ order, store: {storeName, contactEmail, contactPhone, address} });
+        const { storeName, contactEmail, contactPhone, address, printLogoUrl } = settings.values;
+        return json({ order, store: {storeName, contactEmail, contactPhone, address, printLogoUrl} });
       }
       return order ? json(order) : notFound();
     }

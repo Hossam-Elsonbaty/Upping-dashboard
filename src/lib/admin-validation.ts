@@ -6,6 +6,7 @@ const pair = z.object({ en: z.string().trim().min(1), ar: z.string().trim().min(
 const phone = z.string().regex(/^\+?[1-9]\d{7,14}$/);
 const amount = z.number().nonnegative().multipleOf(0.01);
 const social = z.union([z.literal(""), z.url({ protocol: /^https?$/ })]);
+export const printLogoUrlSchema = z.union([z.literal(""), z.url({ protocol: /^https$/ })]);
 export const settingsSchema = z
   .object({
     storeName: pair,
@@ -21,6 +22,7 @@ export const settingsSchema = z
     whatsAppNumber: phone,
     instagram: social,
     facebook: social,
+    printLogoUrl: printLogoUrlSchema,
   })
   .refine((s) => s.deliveryMaxDays >= s.deliveryMinDays, {
     path: ["deliveryMaxDays"],

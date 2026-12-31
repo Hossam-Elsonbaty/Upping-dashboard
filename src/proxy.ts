@@ -26,7 +26,7 @@ export function proxy(request: NextRequest) {
     "default-src 'self'",
     "script-src 'self' 'nonce-" + nonce + "' 'strict-dynamic'" + (dev ? " 'unsafe-eval'" : ""),
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' blob: data: " + mediaOrigin(),
+    "img-src 'self' blob: data: https: " + mediaOrigin(),
     "frame-src https://challenges.cloudflare.com",
     "font-src 'self'",
     "connect-src 'self'" + (dev ? " ws:" : ""),

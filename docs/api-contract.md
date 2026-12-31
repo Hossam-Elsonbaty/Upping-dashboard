@@ -509,6 +509,7 @@ interface StoreIdentity {
   contactPhone: string;
 }
 interface StoreSettings extends StoreIdentity {
+  printLogoUrl: string;
   shippingFee: number;
   freeShippingThreshold: number;
   maxQuantity: number;

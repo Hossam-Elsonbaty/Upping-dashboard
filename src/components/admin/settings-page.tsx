@@ -4,7 +4,8 @@ import { useForm, type FieldPath } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { getSettings, saveSettings, refreshStorefront, type StoreSettings } from "@/lib/api/settings";
-import { settingsSchema } from "@/lib/admin-validation";
+import { printLogoUrlSchema, settingsSchema } from "@/lib/admin-validation";
+import Image from "next/image";
 import { useFormGuard } from "../marketing/shared";
 import { useLanguage, useToast } from "../providers";
 import { ErrorState, LoadingState, FormField, fieldStyles, primaryButton, secondaryButton } from "../ui";
@@ -22,10 +23,13 @@ const amounts = [
   "vatRate",
 ] as const;
 function SettingsForm({ initial }: { initial: StoreSettings }) {
+  const l = useToolText();
   const { t } = useLanguage(),
     notify = useToast(),
     client = useQueryClient();
-  const form = useForm<StoreSettings>({ defaultValues: initial, resolver: zodResolver(settingsSchema) });
+  const form = useForm<StoreSettings>({ defaultValues: { ...initial, printLogoUrl: initial.printLogoUrl ?? "" }, resolver: zodResolver(settingsSchema) });
+  const printLogoUrl = form.watch("printLogoUrl");
+  const previewUrl = printLogoUrl && printLogoUrlSchema.safeParse(printLogoUrl).success ? printLogoUrl : "";
   useFormGuard(form.formState.isDirty);
   const save = useMutation({
     mutationFn: saveSettings,
@@ -84,6 +88,15 @@ function SettingsForm({ initial }: { initial: StoreSettings }) {
         <Section title={t("storeContact")}>
           <p>{t("storeContactHelp")}</p>
           <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-2 sm:col-span-2">
+              <FormField label={l("Print logo URL", "رابط شعار الطباعة")} error={form.formState.errors.printLogoUrl && l("Enter a valid HTTPS URL.", "أدخل رابط HTTPS صالحاً.")}>
+                {(attrs) => <input {...attrs} {...form.register("printLogoUrl")} type="url" dir="ltr" className={fieldStyles} />}
+              </FormField>
+              {previewUrl && <Image unoptimized src={previewUrl} alt={l("Print logo preview", "معاينة شعار الطباعة")} width={120} height={60} className="h-15 w-30 object-contain" />}
+              <button type="button" className={secondaryButton + " justify-self-start"} onClick={() => form.setValue("printLogoUrl", "", { shouldDirty: true, shouldValidate: true })}>
+                {l("Clear print logo", "مسح شعار الطباعة")}
+              </button>
+            </div>
             {(["storeName", "address"] as const).flatMap((k) =>
               (["en", "ar"] as const).map((l) => (
                 <FormField

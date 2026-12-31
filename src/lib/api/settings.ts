@@ -7,6 +7,7 @@ export interface StoreIdentity {
   contactPhone: string;
 }
 export interface StoreSettings extends StoreIdentity {
+  printLogoUrl: string;
   shippingFee: number;
   freeShippingThreshold: number;
   maxQuantity: number;
@@ -18,7 +19,8 @@ export interface StoreSettings extends StoreIdentity {
   facebook: string;
 }
 export async function getSettings() {
-  return (await api.get<components["schemas"]["SettingsForm"]>("/settings")).data;
+  const data = (await api.get<components["schemas"]["SettingsForm"] & { printLogoUrl?: string | null }>("/settings")).data;
+  return { ...data, printLogoUrl: data.printLogoUrl ?? "" };
 }
 export async function getStoreIdentity() {
   return (await api.get<StoreIdentity>("/settings/identity")).data;

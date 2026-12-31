@@ -76,7 +76,7 @@ for (const language of languages) {
     await page.route("**/orders/*/invoice", async route => {
       const response = await route.fetch();
       const json = await response.json();
-      json.store.logoUrl = "/images/brand/green-720.png";
+      json.store.printLogoUrl = "https://example.com/print-logo.png";
       await route.fulfill({response,json});
     });
     await page.emulateMedia({media:"print"});
@@ -84,7 +84,7 @@ for (const language of languages) {
       await page.goto("/orders/print?kind=" + kind + "&ids=" + (language === "en" ? "UP-48219" : "UP-48218"));
       const doc = page.locator("article[lang]");
       await expect(doc).toHaveAttribute("lang",language);
-      await expect(doc.locator("picture img")).toHaveAttribute("src","/images/brand/green-720.png");
+      await expect(doc.locator("picture img")).toHaveAttribute("src","https://example.com/print-logo.png");
       await expect(doc).toHaveCSS("color","rgb(0, 0, 0)");
       await contrast(page);
     }

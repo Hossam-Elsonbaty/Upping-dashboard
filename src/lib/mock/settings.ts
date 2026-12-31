@@ -1,5 +1,6 @@
 import type { StoreSettings } from "@/lib/api/settings";
 const defaults: StoreSettings = {
+  printLogoUrl: "",
   storeName: { en: "Upping", ar: "أبينغ" },
   address: { en: "", ar: "" },
   contactEmail: "hello@upping.com",

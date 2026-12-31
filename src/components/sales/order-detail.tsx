@@ -1,5 +1,7 @@
 "use client";
 import { Logo } from "@/components/logo";
+import { getSettings } from "@/lib/api/settings";
+import { printLogoUrlSchema } from "@/lib/admin-validation";
 import Link from "next/link";
 import { useState } from "react";
 import { useQueries, useQuery } from "@tanstack/react-query";
@@ -69,6 +71,12 @@ function Totals({ order, locale }: { order: Order; locale: Locale }) {
   );
 }
 export function PrintOrders() {
+  const { user } = useAuth();
+  const settings = useQuery({
+    queryKey: ["settings", "form"],
+    queryFn: getSettings,
+    enabled: hasPermission(user, ["settings.manage"]),
+  });
   const params = useSearchParams(),
     { t } = useLanguage(),
     ids = [...new Set((params.get("ids") ?? "").split(",").filter(Boolean))];
@@ -80,6 +88,7 @@ export function PrintOrders() {
   if (queries.some((q) => q.isPending)) return <LoadingState />;
   if (queries.some((q) => q.isError))
     return <ErrorState retry={() => queries.forEach((q) => void q.refetch())} />;
+  if (settings.isLoading && queries.some(q => !q.data?.store.printLogoUrl)) return <LoadingState />;
   return (
     <div className="print-orders grid gap-4">
       <button className={primaryButton + " justify-self-start print:hidden"} onClick={() => window.print()}>
@@ -88,6 +97,8 @@ export function PrintOrders() {
       {queries.map(({ data }) => {
         if (!data) return null;
         const { order: o, store } = data;
+        const logoUrl = store.printLogoUrl ?? settings.data?.printLogoUrl ?? "";
+        const safeLogoUrl = printLogoUrlSchema.safeParse(logoUrl).success ? logoUrl : "";
         const m = messages[o.locale];
         return (
           <article
@@ -96,7 +107,7 @@ export function PrintOrders() {
             dir={o.locale === "ar" ? "rtl" : "ltr"}
             className={card + " print-document"}
           >
-            <div className="grid gap-1"><Logo variant="green" src={store.logoUrl} /><strong className="text-green-900">{store.storeName[o.locale]}</strong>
+            <div className="grid gap-1"><Logo variant="green" src={safeLogoUrl} /><strong className="text-green-900">{store.storeName[o.locale]}</strong>
               <span>{store.address[o.locale]}</span><span><bdi>{store.contactEmail}</bdi> · <bdi>{store.contactPhone}</bdi></span></div>
             <h1 className="text-3xl font-bold">{packing ? m.packing : m.invoice}</h1>
             <strong>{o.orderNumber}</strong>

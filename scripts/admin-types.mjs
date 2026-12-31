@@ -1,7 +1,7 @@
 import openapiTS, { astToString } from "openapi-typescript";
 import { access, readFile, writeFile } from "node:fs/promises";
 
-let source = new URL("../../UppingBackend/openapi/admin.json", import.meta.url);
+let source = new URL("../../upping-backend/openapi/admin.json", import.meta.url);
 try {
   await access(source);
 } catch {

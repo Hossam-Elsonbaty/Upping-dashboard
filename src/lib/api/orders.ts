@@ -10,7 +10,7 @@ export async function getOrder(id: string) {
   return (await api.get<Order>("/orders/" + id)).data;
 }
 export async function getInvoice(id: string) {
-  return (await api.get<components["schemas"]["Invoice"] & { order: Order; store: { logoUrl?: string | null } }>("/orders/" + encodeURIComponent(id) + "/invoice")).data;
+  return (await api.get<components["schemas"]["Invoice"] & { order: Order; store: { printLogoUrl?: string | null } }>("/orders/" + encodeURIComponent(id) + "/invoice")).data;
 }
 export async function getNewOrderCount() {
   return (await api.get<{ count: number }>("/orders/new-count")).data.count;

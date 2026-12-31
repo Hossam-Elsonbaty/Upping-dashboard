@@ -11,7 +11,7 @@ test("profile changes the password and restores the staff language preference", 
   await page.getByLabel("كلمة المرور الجديدة").fill("UpdatedUpping123!");
   await page.getByRole("button", { name: "تغيير كلمة المرور", exact: true }).click();
   await expect(page.getByLabel("كلمة المرور الجديدة")).toHaveValue("");
-  await page.getByRole("button", { name: "الملف الشخصي", exact: true }).click();
+  await page.locator('header [aria-haspopup="menu"]').click();
   await page.getByRole("menuitem", { name: "تسجيل الخروج", exact: true }).click();
   await expect(page).toHaveURL(/\/login$/);
   await page.getByRole("button", { name: "EN", exact: true }).click();
