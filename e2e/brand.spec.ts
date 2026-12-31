@@ -84,7 +84,7 @@ for (const language of languages) {
       await page.goto("/orders/print?kind=" + kind + "&ids=" + (language === "en" ? "UP-48219" : "UP-48218"));
       const doc = page.locator("article[lang]");
       await expect(doc).toHaveAttribute("lang",language);
-      await expect(doc.locator("picture img")).toHaveAttribute("src","https://example.com/print-logo.png");
+      await expect(doc.getByRole("img", { name: "Upping" })).toHaveAttribute("src","https://example.com/print-logo.png");
       await expect(doc).toHaveCSS("color","rgb(0, 0, 0)");
       await contrast(page);
     }

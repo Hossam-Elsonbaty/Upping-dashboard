@@ -8,7 +8,7 @@ for (const language of languages) {
       await demoSession(page, language);
       await page.setViewportSize({ width, height: 960 });
       const url = "https://example.com/print-logo.png";
-      await page.route(url, route => route.fulfill({ path: "public/images/brand/green-360.png", contentType: "image/png" }));
+      await page.route(url, route => route.fulfill({ path: "public/images/brand/icon-192.png", contentType: "image/png" }));
       const original = await (await page.request.get("/api/admin/v1/settings")).json();
       await mkdir("evidence/print-logo", { recursive: true });
       try {
@@ -39,7 +39,7 @@ for (const language of languages) {
         await expect.poll(async () => (await (await page.request.get("/api/admin/v1/settings")).json()).printLogoUrl).toBe("");
         await page.emulateMedia({ media: "print" });
         await page.goto("/orders/print?kind=invoice&ids=" + id);
-        await expect(page.locator("article img").first()).toHaveAttribute("src", "/images/brand/green-360.png");
+        await expect(page.locator("article").getByRole("img", { name: "Upping" })).toHaveJSProperty("tagName", "svg");
       } finally {
         await page.request.patch("/api/admin/v1/settings", { data: original });
       }

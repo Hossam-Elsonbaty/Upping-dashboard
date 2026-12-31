@@ -96,6 +96,7 @@ body:has(.auth-page), .sidebar { background: var(--green-900); }
 :is(input, textarea, select):where(:not([aria-invalid="true"])) { border-color: var(--border-input); accent-color: var(--green-900); }
 [aria-invalid="true"] { border-color: var(--error); }
 .print-document, .print-document * { background: white; color: black; border-color: currentColor; }
+.print-document svg[aria-label="Upping"] { color: var(--green-900); }
 @media print {
   html, body:has(.print-orders) { background: white; }
   body:has(.print-orders) > div { display: block; }
