@@ -104,11 +104,8 @@ body:has(.auth-page), .sidebar { background: var(--green-900); }
 
 /* Scrollbars retain their space so content stays still as the thumb fades. */
 * {
-  --scroll-thumb: var(--border-input);
-  scrollbar-color: auto;
-}
-.sidebar, .sidebar *, [role="dialog"] .sidebar * {
   --scroll-thumb: var(--gold-300);
+  scrollbar-color: auto;
 }
 ::-webkit-scrollbar {
   width: 8px;

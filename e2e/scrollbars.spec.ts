@@ -7,6 +7,11 @@ test("sidebar and page scrollbar thumbs appear while scrolling and disappear aft
   await page.goto("/");
   const navigation = page.locator(".sidebar nav");
   await expect(navigation).toBeVisible();
+  const thumbs = await page.evaluate(() => [
+    getComputedStyle(document.documentElement).getPropertyValue("--scroll-thumb").trim(),
+    getComputedStyle(document.querySelector(".sidebar nav")!).getPropertyValue("--scroll-thumb").trim(),
+  ]);
+  expect(thumbs[0]).toBe(thumbs[1]);
   await expect(navigation).not.toHaveAttribute("data-scrolling", "true");
   await navigation.evaluate(element => { element.scrollTop = 150; });
   await expect(navigation).toHaveAttribute("data-scrolling", "true");
