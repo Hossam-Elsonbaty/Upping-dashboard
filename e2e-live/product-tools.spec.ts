@@ -37,7 +37,7 @@ async function shots(page:Page, name:string) {
   if (name === "export-dialog") await page.getByRole("button",{name:"Export",exact:true}).click();
   await page.setViewportSize(viewport || {width:1280,height:900});
 }
-function file(rows:string[][]) { return {name:"synthetic.xlsx",mimeType:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",buffer:workbook(rows)}; }
+function file(rows:string[][], brand?: string) { return {name:"synthetic.xlsx",mimeType:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",buffer:workbook(rows, brand)}; }
 function unzip(data:Buffer) {
   const out:Record<string,string>={}; let pos=0;
   while (pos+30<data.length && data.readUInt32LE(pos)===0x04034b50) {
@@ -52,7 +52,7 @@ function unzip(data:Buffer) {
 test("Import preview, refresh, apply and download report", async ({page}) => {
   const name="Synthetic dashboard import " + Date.now();
   await page.goto("/products/import");
-  await page.locator('input[type=file]').setInputFiles(file([["الصنف عربي","الصنف انجليزي","سعر جمهور","التكلفة","قطاعي "],["منتج تجريبي " + name,name,"100","50","80"]]));
+  await page.locator('input[type=file]').setInputFiles(file([["SKU","الصنف عربي","الصنف انجليزي","سعر جمهور","التكلفة","قطاعي "],["","منتج تجريبي " + name,name,"100","50","80"]], "Dashboard test brand"));
   await expect(page.getByText(name,{exact:true})).toBeVisible();
   await page.reload();
   await expect(page.getByText(name,{exact:true})).toBeVisible();
@@ -71,7 +71,7 @@ test("Excel update shows field diff and applies without changing stock", async (
   const data=await (await page.request.get(base+"/products/bulk",{params:{limit:1}})).json();
   const row=data.items[0];
   await page.goto("/products/update");
-  await page.locator('input[type=file]').setInputFiles(file([["SKU","Name (EN)","Public price","Quantity"],[row.sku,name,String((row.price||100)+50),"999999"]]));
+  await page.locator('input[type=file]').setInputFiles(file([["SKU","Name (EN)","Public price","Quantity"],[row.sku,name,String((row.price||100)+50),"999999"]], row.brand.en));
   await expect(page.getByText(name,{exact:false}).first()).toBeVisible();
   await shots(page,"update-diff");
   await page.getByRole("button",{name:/Continue|متابعة/}).click();
@@ -115,7 +115,7 @@ test("Export downloads Arabic and English sheets with matching directions", asyn
     const result=await download;
     expect(result.suggestedFilename()).toMatch(/xlsx$/);
     const entries=unzip(await readFile((await result.path())!));
-    expect(entries["xl/workbook.xml"]).toContain("Products");
+    expect(entries["xl/workbook.xml"]).toContain("<sheet ");
     if (language === "ar") expect(entries["xl/worksheets/sheet1.xml"].includes('rightToLeft="1"')).toBeTruthy();
     else expect(entries["xl/worksheets/sheet1.xml"].includes('rightToLeft="1"')).toBeFalsy();
     const strings=Object.values(entries).join("");

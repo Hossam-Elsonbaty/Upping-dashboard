@@ -99,6 +99,7 @@ export function ExcelPage({ kind }: { kind: "import" | "update" }) {
     onError: () => setError(l("Apply failed. You can retry with the same session.", "تعذر التطبيق. يمكنك إعادة المحاولة بنفس الجلسة.")),
   });
   const report = useMutation({ mutationFn: () => downloadFile("/products/import/jobs/" + draft!.result!.jobId + "/report", {}, "upping-report.xlsx") });
+  const exported = useMutation({ mutationFn: () => downloadFile("/products/export", { language }, "upping-products.xlsx") });
   const template = useMutation({ mutationFn: () => downloadFile("/products/import/template", { language }, "upping-template.xlsx") });
   function next(step: number) { setError(""); setDraft(d => d && ({ ...d, step })); }
   if (!hasPermission(user, ["catalog.import"])) return <Forbidden />;
@@ -134,11 +135,11 @@ export function ExcelPage({ kind }: { kind: "import" | "update" }) {
             <button className={secondaryButton} key={k} onClick={() => {setCode(k); setSeverity(""); setPage(1);}}>{k} · {v}</button> :
             <span className="rounded-lg border border-sand-200 p-2" key={k}>{k} · {v}</span>)}</div></div>;
       })}
-      {"brandsToCreate" in p && <><p>{l("Brands to create", "العلامات الجديدة")} · {p.brandsToCreate.join(", ") || "—"}</p>
+      {"brandsToCreate" in p && <><p>{l("Worksheet names set the brand. Company columns are ignored.", "تحدد أسماء الأوراق العلامة التجارية. يتم تجاهل أعمدة الشركة.")}</p><p>{l("Brands to create", "العلامات الجديدة")} · {p.brandsToCreate.join(", ") || "—"}</p>
         {!!p.unknownColumns.length && <p>{l("Ignored columns", "الأعمدة المتجاهلة")} · {p.unknownColumns.join(", ")}</p>}
         <h3 className="font-bold">{l("Sample rows", "عينة الصفوف")}</h3>
-        <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr><th>{l("Row", "الصف")}</th><th>{l("Arabic name", "الاسم العربي")}</th><th>{l("English name", "الاسم الإنجليزي")}</th><th>{l("Public price", "سعر الجمهور")}</th></tr></thead>
-          <tbody>{p.sample.map(r => <tr key={r.row} className="border-t border-sand-200"><td>{r.row}</td><td>{r.nameAr}</td><td>{r.nameEn}</td><td>{r.publicPrice}</td></tr>)}</tbody></table></div></>}
+        <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr><th>{l("Row", "الصف")}</th><th>{l("Arabic name", "الاسم العربي")}</th><th>{l("English name", "الاسم الإنجليزي")}</th><th>{l("Public price", "سعر الجمهور")}</th><th>SKU</th><th>{l("Brand", "العلامة")}</th></tr></thead>
+          <tbody>{p.sample.map(r => <tr key={`${r.sheet ?? ""}:${r.row}`} className="border-t border-sand-200"><td>{r.sheet ? `${r.sheet} · ` : ""}{r.row}</td><td>{r.nameAr}</td><td>{r.nameEn}</td><td>{r.publicPrice}</td><td>{r.sku ?? l("New", "جديد")}</td><td>{r.previousBrand && r.previousBrand !== r.brandEn ? `${r.previousBrand} → ${r.brandEn}` : r.brandEn}</td></tr>)}</tbody></table></div></>}
       {kind === "import" && <div className="flex flex-wrap gap-2">
         <select className={fieldStyles + " sm:w-auto"} aria-label={l("Severity", "الخطورة")} value={severity} onChange={e => {setSeverity(e.target.value); setPage(1);}}>
           <option value="">{l("All severities", "كل المستويات")}</option><option value="error">{l("Error", "خطأ")}</option><option value="warning">{l("Warning", "تحذير")}</option><option value="info">{l("Info", "معلومة")}</option>
@@ -147,9 +148,9 @@ export function ExcelPage({ kind }: { kind: "import" | "update" }) {
       </div>}
       {detail.isPending ? <p>{l("Loading…", "جار التحميل…")}</p> : detail.isError ? <button className={secondaryButton} onClick={() => void detail.refetch()}>{l("Retry", "إعادة المحاولة")}</button> :
         detail.data && <div className="grid gap-2">
-          {detail.data.type === "issues" ? detail.data.data.items.map((r,i) => <p key={i} className={"border-b border-sand-200 py-2 " + (r.severity === "warning" ? "bg-warning-bg text-warning" : r.severity === "error" ? "bg-error-bg text-error" : "bg-info-bg text-info")}>{r.row} · {r.column} · {r.severity} · {r.code} · {locale === "ar" ? r.messageAr : r.messageEn}</p>) :
-            detail.data.data.items.map(r => <div key={r.row} className="rounded-lg border border-sand-200 p-3">
-              <strong>{r.row} · {r.sku}</strong>
+          {detail.data.type === "issues" ? detail.data.data.items.map((r,i) => <p key={i} className={"border-b border-sand-200 py-2 " + (r.severity === "warning" ? "bg-warning-bg text-warning" : r.severity === "error" ? "bg-error-bg text-error" : "bg-info-bg text-info")}>{r.sheet ? `${r.sheet} · ` : ""}{r.row} · {r.column} · {r.severity} · {r.code} · {locale === "ar" ? r.messageAr : r.messageEn}</p>) :
+            detail.data.data.items.map(r => <div key={`${r.sheet ?? ""}:${r.row}`} className="rounded-lg border border-sand-200 p-3">
+              <strong>{r.sheet ? `${r.sheet} · ` : ""}{r.row} · {r.sku}</strong>
               {r.changes.map(c => <p key={c.field} className="py-1"><b>{c.field}</b> · <bdi>{displayValue(c.old)} → {displayValue(c.new)}</bdi></p>)}
               {r.issues.map((i,j) => <p key={j} className="text-warning">{i.code} · {locale === "ar" ? i.messageAr : i.messageEn}</p>)}
             </div>)}
@@ -160,7 +161,7 @@ export function ExcelPage({ kind }: { kind: "import" | "update" }) {
     </section>}
     {draft?.step === 3 && <section className={panelStyles + " grid gap-4 p-4"}>
       <h2 className="text-xl font-bold">{l("Confirm changes", "تأكيد التغييرات")}</h2>
-      {kind === "import" ? <><p>{l("Create brands and opening stock where needed. Products remain unpublished online. Existing names are skipped.", "تُنشأ العلامات والأرصدة الافتتاحية عند الحاجة. تبقى المنتجات غير منشورة. تُتخطى الأسماء الموجودة.")}</p>
+      {kind === "import" ? <><p>{l("Use one worksheet per brand. A blank SKU creates a product and sets its opening stock. An existing SKU updates that product; its stock is unchanged.", "خصص ورقة لكل علامة تجارية. يضيف رمز SKU الفارغ منتجاً برصيد افتتاحي. يحدّث الرمز الموجود المنتج دون تغيير مخزونه.")}</p>
         {["valid_only", "all_or_nothing"].map(m => <label key={m} className="flex gap-2"><input type="radio" checked={mode === m} onChange={() => setMode(m)} />{m === "valid_only" ? l("Valid only", "الصفوف الصالحة فقط") : l("All or nothing", "الكل أو لا شيء")}</label>)}</> :
         <p>{l("Only provided nonblank fields change. Stock stays unchanged.", "تتغير الحقول غير الفارغة فقط. لا تتغير الكميات.")}</p>}
       <button className={primaryButton} disabled={apply.isPending} onClick={() => apply.mutate()}>{apply.isPending ? l("Applying…", "جار التطبيق…") : l("Confirm and apply", "تأكيد وتطبيق")}</button>
@@ -169,6 +170,8 @@ export function ExcelPage({ kind }: { kind: "import" | "update" }) {
     {draft?.result && <section className={panelStyles + " grid gap-3 p-4"}><h2 className="text-xl font-bold">{l("Result", "النتيجة")}</h2>
       {Object.entries(draft.result).filter(([,v]) => typeof v === "number").map(([k,v]) => <p key={k}>{labelCount(k,l)} · {v}</p>)}
       <button className={primaryButton} disabled={report.isPending} onClick={() => report.mutate()}>{l("Download report", "تنزيل التقرير")}</button>
+      {kind === "import" && draft.result.created > 0 && <button className={secondaryButton} disabled={exported.isPending} onClick={() => exported.mutate()}>{l("Download catalog with SKUs", "تنزيل الكتالوج مع رموز SKU")}</button>}
+      {exported.isError && <p role="alert">{l("Catalog download failed.", "تعذر تنزيل الكتالوج.")}</p>}
       {report.isError && <p role="alert">{l("Report download failed.", "تعذر تنزيل التقرير.")}</p>}
       <button className={secondaryButton} onClick={() => setDraft(null)}>{l("Start over", "البدء من جديد")}</button>
     </section>}
@@ -179,7 +182,7 @@ function labelCount(k: string, l: (en: string, ar: string) => string) {
   return labels[k] ? l(...labels[k]) : k;
 }
 function issueSeverity(code: string) {
-  if (["NAME_REQUIRED","PRICE_INVALID","QTY_INVALID","SKU_NOT_FOUND","SKU_DUPLICATE_IN_FILE"].includes(code)) return "error";
+  if (["NAME_REQUIRED","PRICE_INVALID","QTY_INVALID","SKU_NOT_FOUND","SKU_DUPLICATE_IN_FILE","SKU_COLUMN_REQUIRED","BRAND_AMBIGUOUS","BRAND_MISMATCH"].includes(code)) return "error";
   if (["TIER_ORDER","BELOW_COST","COST_ABOVE_PUBLIC","DUPLICATE_NAME","BIG_PRICE_CHANGE"].includes(code)) return "warning";
   if (["ROUNDED","BRAND_CREATED"].includes(code)) return "info";
   return "other";

@@ -35,7 +35,7 @@ export async function diff(id: string, page: number) {
 }
 export async function applySession(kind: "import" | "update", id: string, key: string, mode: string) {
   return (await api.post<Result>("/products/" + kind + "/" + id + "/apply", kind === "import" ? {
-    mode, createBrands: true, openingStock: true, sellOnline: false, skipExistingNames: true,
+    mode, createBrands: true, openingStock: true, sellOnline: false, skipExistingNames: false,
   } : {}, { headers: { "Idempotency-Key": key }, timeout: 120000 })).data;
 }
 export async function grid(filters: Filters) {

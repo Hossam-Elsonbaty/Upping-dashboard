@@ -2140,6 +2140,7 @@ export interface components {
             skipExistingNames: boolean;
         };
         ImportIssue: {
+            sheet?: string | null;
             /** Format: int32 */
             row: number;
             column: string;
@@ -2189,6 +2190,10 @@ export interface components {
             errors: number;
         };
         ImportRow: {
+            sheet?: string | null;
+            previousBrand?: string | null;
+            /** Format: uuid */
+            targetVersion?: string | null;
             /** Format: int32 */
             row: number;
             nameAr: string;
@@ -2954,6 +2959,7 @@ export interface components {
             restock: boolean;
         };
         UpdatePlanRow: {
+            sheet?: string | null;
             /** Format: int32 */
             row: number;
             sku: string;
