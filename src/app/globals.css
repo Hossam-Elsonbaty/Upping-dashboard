@@ -120,7 +120,9 @@ body:has(.auth-page), .sidebar { background: var(--green-900); }
   border-radius: 999px;
   background-clip: padding-box;
 }
-[data-scrolling="true"]::-webkit-scrollbar-thumb {
+/* Chromium paints the viewport scrollbar using the body's pseudo-element. */
+[data-scrolling="true"]::-webkit-scrollbar-thumb,
+html[data-scrolling="true"] > body::-webkit-scrollbar-thumb {
   background-color: var(--scroll-thumb);
 }
 @supports not selector(::-webkit-scrollbar) {
