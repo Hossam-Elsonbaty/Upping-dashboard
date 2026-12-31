@@ -112,7 +112,7 @@ body:has(.auth-page), .sidebar { background: var(--green-900); }
   height: 8px;
 }
 ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner {
-  background: transparent;
+  background: var(--green-900);
 }
 ::-webkit-scrollbar-thumb {
   background: transparent;
