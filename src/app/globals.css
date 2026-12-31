@@ -101,3 +101,36 @@ body:has(.auth-page), .sidebar { background: var(--green-900); }
   html, body:has(.print-orders) { background: white; }
   body:has(.print-orders) > div { display: block; }
 }
+
+/* Scrollbars retain their space so content stays still as the thumb fades. */
+* {
+  --scroll-thumb: var(--border-input);
+  scrollbar-color: auto;
+}
+.sidebar, .sidebar *, [role="dialog"] .sidebar * {
+  --scroll-thumb: var(--gold-300);
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+[data-scrolling="true"]::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+}
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+  [data-scrolling="true"] { scrollbar-color: var(--scroll-thumb) transparent; }
+}
+@media (forced-colors: active) {
+  * { scrollbar-color: auto; }
+  ::-webkit-scrollbar-thumb { background: ButtonText; }
+}

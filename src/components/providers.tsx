@@ -14,6 +14,7 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { localeChanged, readSidebarPreference, saveStaffLocale, selectLocale, sidebarChanged, writeLocaleCookie } from "@/store/preferences";
 import { selectCurrentToast, toastAdded, toastDismissed } from "@/store/toasts";
 import { ConfirmDialog } from "./ui";
+import { Scrollbars } from "./scrollbars";
 
 type MessageKey = keyof typeof messages.en;
 const DirtyContext = createContext<{ setDirty: (dirty: boolean) => void; navigate: (path: string) => void; guardAction: (action: () => void) => void }>({
@@ -123,6 +124,7 @@ function AppProviders({ children }: { children: ReactNode }) {
   return (
     <DirtyContext.Provider value={{ setDirty, navigate, guardAction }}>
       <Toast.Provider duration={4500}>
+        <Scrollbars />
         {children}
         {toast && <Toast.Root key={toast.id} defaultOpen onOpenChange={(open) => { if (!open) dispatch(toastDismissed(toast.id)); }} className="rounded-xl bg-green-900 p-4 text-sand-100 shadow-lg">
           <Toast.Title><Info className="me-2 inline" aria-hidden="true" size={18} />{toast.message}</Toast.Title>
